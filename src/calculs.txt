@@ -1,0 +1,29 @@
+[CAL1]
+Une parcelle reçoit 8 millions de kJ. Quelle énergie représente un rendement de 1,5 % ?|120 000 kJ|12 000 kJ|1 200 000 kJ|80 000 kJ|8 000 000 × 0,015 = 120 000 kJ.
+Combien de codes différents sont possibles avec 10 bits ?|1 024|10|512|1 023|2¹⁰ = 1 024 codes, numérotés de 0 à 1 023.
+Sur un versant, la température baisse de 6 °C/km. Que reste-t-il de 24 °C après 1 500 m de montée ?|15 °C|9 °C|18 °C|33 °C|1 500 m = 1,5 km. Il faut retirer 1,5 × 6 = 9 °C de 24 °C.
+Quelle baisse prévoit un gradient de 6,5 °C/km sur 800 m de montée ?|5,2 °C|8,1 °C|52 °C|0,52 °C|0,8 × 6,5 = 5,2 °C. Le résultat est un écart.
+À 500 m, il fait 17 °C. À 1 500 m, il fait 10 °C. Quelle diminution par km ?|7 °C/km|27 °C/km|3,5 °C/km|0,7 °C/km|Le dénivelé vaut 1 km. La baisse est 17 − 10 = 7 °C.
+La fraction utile d’un rayonnement de 32 MJ est de 45 %. Combien cela représente-t-il ?|14,4 MJ|17,6 MJ|1,44 MJ|16 MJ|32 × 45 / 100 = 14,4 MJ.
+Un vitrage laisse traverser 70 % de 20 MJ. Quelle énergie traverse le vitrage ?|14 MJ|6 MJ|1,4 MJ|28 MJ|La fraction transmise vaut 0,70. Le produit 20 × 0,70 donne 14 MJ.
+Convertis 15 °C en degrés Fahrenheit.|59 °F|47 °F|27 °F|41 °F|15 × 9 / 5 + 32 = 59 °F.
+Un minimum de −3 °C et un maximum de 11 °C sont relevés le même jour. Quelle amplitude ?|14 °C|8 °C|4 °C|7 °C|11 − (−3) = 14 °C. Soustraire un nombre négatif revient à ajouter sa valeur absolue.
+Quelle moyenne approchée donnent des extrêmes de 8 °C et 23 °C ?|15,5 °C|15 °C|31 °C|7,5 °C|(8 + 23) / 2 = 15,5 °C.
+Un albédo de 0,25 reçoit un flux de 640 W/m². Quel flux est réfléchi ?|160 W/m²|480 W/m²|64 W/m²|256 W/m²|640 × 0,25 = 160 W/m². Le complément vaut 480 W/m².
+À température fixée, la pression réelle de vapeur vaut 9 hPa et la saturante 15 hPa. Quelle humidité relative ?|60 %|40 %|6 %|90 %|100 × 9 / 15 = 60 %.
+La moyenne de janvier est de −2 °C et celle de juillet de 22 °C. Ce sont les deux extrêmes mensuels. Quelle amplitude annuelle ?|24 °C|20 °C|12 °C|10 °C|22 − (−2) = 24 °C.
+
+[CAL2]
+Sur 1 m², quel volume produit une pluie de 18 mm ?|18 L|1,8 L|180 L|0,18 L|Chaque millimètre de pluie dépose un litre par mètre carré.
+Une citerne collecte 600 L sur 30 m² sans perte. Quelle hauteur de pluie ?|20 mm|2 mm|200 mm|50 mm|La hauteur en mm vaut 600 / 30 = 20.
+Quelle quantité d’eau donne une averse de 24 mm sur 50 m² ?|1 200 L|120 L|12 000 L|2 400 L|24 L/m² × 50 m² = 1 200 L.
+Sur 80 m², on récupère 75 % d’une pluie de 20 mm. Quel volume utile ?|1 200 L|1 600 L|400 L|1 500 L|80 × 20 × 0,75 = 1 200 L.
+Avec 5 750 L, combien de réservoirs de 800 L peut-on remplir entièrement ?|7|8|6|5|7 × 800 = 5 600 L. Il reste 150 L.
+Combien de temps faut-il pour parcourir 84 km à 24 km/h sans pause ?|3 h 30|3 h 50|4 h|2 h 30|84 / 24 = 3,5 h. Une demi-heure vaut 30 minutes.
+Avec un budget de 360 Gt et un débit constant de 30 Gt/an, combien d’années reste-t-il ?|12 ans|10 ans|9 ans|15 ans|360 / 30 = 12 ans.
+Un débit passe de 36 à 24 Gt/an à budget constant. Par quel facteur la durée est-elle multipliée ?|1,5|0,67|2|3|Les durées sont inversement proportionnelles aux débits. Le rapport vaut 36 / 24.
+Une trajectoire linéaire passe de 32 Gt/an à zéro en 20 ans. Quel cumul ?|320 Gt|640 Gt|160 Gt|32 Gt|Le débit moyen est (32 + 0) / 2 = 16 Gt/an. Multiplie par 20 ans.
+Un taux observé vaut 60 et le taux de fond vaut 0,5 dans les mêmes unités. Quel facteur d’accélération ?|120|30|60,5|59,5|Le rapport 60 / 0,5 donne un facteur de 120.
+Une voiture parcourt 12 000 km à 150 g CO₂e/km. Quelle empreinte ?|1,8 t CO₂e|18 t CO₂e|0,18 t CO₂e|180 t CO₂e|12 000 × 150 = 1 800 000 g. Un million de grammes vaut une tonne.
+Un logement consomme 4 000 kWh à 0,35 kg CO₂e/kWh. Quelle empreinte ?|1,4 t CO₂e|14 t CO₂e|0,14 t CO₂e|3,5 t CO₂e|4 000 × 0,35 = 1 400 kg, soit 1,4 t.
+Une activité représente 0,9 t CO₂e sur un total de 3,6 t CO₂e. Quelle est sa part ?|25 %|40 %|33 %|20 %|0,9 / 3,6 = 0,25, soit un quart du total.

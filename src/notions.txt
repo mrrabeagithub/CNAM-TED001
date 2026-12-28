@@ -1,0 +1,345 @@
+[A1]
+Auto-écologie|On étudie les besoins en lumière d’une seule espèce de fougère.
+Démécologie|On analyse les variations d’effectif d’une population de mouflons.
+Synécologie|On étudie les interactions entre les espèces d’un récif.
+Écologie du paysage|On cartographie les connexions entre des bois séparés par des cultures.
+Écophysiologie|On mesure la réponse des stomates d’une plante à un stress hydrique.
+
+Individu|L’unité observée est un seul pin marqué par une étiquette.
+Population|On recense tous les renards roux d’une vallée au cours du même hiver.
+Communauté|On considère ensemble les populations de toutes les espèces d’un étang.
+Écosystème|L’étude associe organismes, milieu physique et échanges de matière et d’énergie.
+Biosphère|L’unité considérée réunit tous les écosystèmes de la planète.
+
+Natalité|L’effectif augmente par l’apparition de jeunes issus de la reproduction.
+Immigration|Des individus venus d’une autre vallée rejoignent le groupe étudié.
+Émigration|Des adultes quittent définitivement la zone de recensement pour s’installer ailleurs.
+Mortalité|L’effectif baisse en raison des décès survenus pendant l’hiver.
+Densité de population|On exprime le nombre d’animaux recensés par kilomètre carré.
+
+[A2]
+Phytocénose|On regroupe les plantes qui coexistent dans une dune.
+Zoocénose|On inventorie conjointement les mammifères, les oiseaux et les autres animaux du site.
+Microcénose|On s’intéresse à la communauté des micro-organismes du milieu.
+Biocénose|On réunit l’ensemble des populations vivantes de la dune.
+Biotope|On caractérise le substrat, la salinité, le vent et la température du site.
+
+Facteur abiotique|L’acidité d’un lac agit sur la survie des alevins.
+Compétition|Des semis voisins se disputent une quantité limitée de lumière.
+Prédation|Une chouette capture et consomme un campagnol.
+Parasitisme|Une tique se nourrit du sang d’un hôte vivant à ses dépens.
+Mutualisme|Un insecte reçoit du nectar et la plante bénéficie du transport de pollen.
+
+Habitat|L’expression désigne le milieu dans lequel une espèce trouve les conditions nécessaires à sa vie.
+Synusie|Des espèces ayant des exigences proches occupent le même microhabitat, par exemple les mousses d’un tronc.
+Éco-complexe|Des mares, des prairies et des bois voisins sont reliés par des échanges d’eau et d’organismes.
+Biome|Une grande unité géographique se distingue par son climat et ses formations végétales dominantes.
+Fragmentation|Des aménagements morcellent une étendue forestière continue en petites parcelles isolées.
+
+[A3]
+Producteur primaire|L’organisme utilise du carbone minéral pour fabriquer de la matière organique.
+Consommateur primaire|Dans la chaîne herbe, lapin, renard, on cherche le niveau occupé par le lapin.
+Consommateur secondaire|Dans la chaîne algue, crustacé herbivore, poisson, on cherche le niveau occupé par le poisson.
+Décomposeur|Cet organisme transforme des débris organiques et libère des nutriments réutilisables.
+
+Réseau trophique|Un schéma relie plusieurs chaînes alimentaires d’un même milieu.
+Photosynthèse|Une feuille capte de l’énergie lumineuse pour fabriquer de la matière organique à partir de CO₂ et d’eau.
+Respiration cellulaire|La cellule récupère de l’énergie utilisable en oxydant des molécules organiques.
+Production primaire nette|Cette quantité correspond à la production brute des producteurs diminuée de leur propre respiration.
+
+Niche fondamentale|On décrit les conditions potentiellement compatibles avec la vie d’une espèce en l’absence d’interactions limitantes.
+Niche réalisée|On décrit les ressources effectivement exploitées après exclusion de certains sites par la compétition.
+Écophase|Le développement d’un insecte passe par un stade aquatique puis un stade terrestre.
+Station végétale|Le botaniste indique le lieu précis, avec ses conditions locales, où pousse une plante donnée.
+
+Écotope|Une unité spatiale possède un ensemble relativement homogène de conditions écologiques.
+Écotone|La lisière constitue une bande de transition entre prairie et forêt.
+Autorégulation|La baisse des ressources réduit la fécondité, ce qui ralentit la croissance d’une population.
+Résilience|Après une perturbation, un milieu retrouve progressivement une partie de ses fonctions.
+
+[A4]
+Diversité génétique|Plusieurs variétés d’une même plante diffèrent par des caractères héréditaires.
+Richesse spécifique|On compte les espèces distinctes présentes dans une parcelle.
+Équitabilité|On étudie si les effectifs sont répartis de manière équilibrée entre les espèces.
+Diversité des écosystèmes|On décrit la variété des forêts, lagunes et tourbières d’un territoire.
+Endémisme|La répartition naturelle d’une espèce est limitée à une région particulière.
+
+Service d’approvisionnement|Une forêt fournit des fruits et du bois utilisés par les habitants.
+Service de régulation|Une zone humide filtre une partie des polluants et atténue les crues.
+Service culturel|Un paysage contribue à l’identité collective et aux pratiques artistiques d’un village.
+Valeur d’option|On conserve une espèce pour ses usages futurs encore inconnus.
+Valeur d’existence|Des personnes souhaitent qu’une espèce subsiste même sans bénéfice direct pour elles.
+
+Point chaud de biodiversité|Une région riche en plantes endémiques a perdu une grande part de sa végétation naturelle.
+Récif corallien|Une structure marine bâtie par des organismes calcifiants offre des refuges à de nombreux poissons.
+Mangrove|Des arbres adaptés à l’eau salée se développent dans la zone des marées tropicales.
+Banque de semences|Des graines sont conservées hors de leur milieu naturel pour préserver des ressources génétiques.
+Conservation in situ|La protection d’une espèce s’effectue dans le milieu où elle vit naturellement.
+
+[A5]
+Fixation biologique de l’azote|Des micro-organismes convertissent le diazote atmosphérique en ammoniac.
+Nitrification|En présence d’oxygène, des micro-organismes oxydent l’ammonium en nitrites puis en nitrates.
+Dénitrification|En milieu pauvre en oxygène, des bactéries transforment des nitrates en gaz azotés.
+Ammonification|La dégradation de composés organiques azotés libère de l’ammonium.
+Assimilation végétale|La plante incorpore de l’azote minéral dans les molécules organiques de ses tissus.
+
+Ruissellement|L’eau de pluie coule à la surface d’une parcelle jusqu’au ruisseau.
+Infiltration|L’eau pénètre dans les pores du sol à partir de la surface.
+Évapotranspiration|On additionne les pertes de vapeur par les surfaces et par les plantes.
+Eutrophisation|L’enrichissement excessif en nutriments favorise une prolifération d’algues dans un lac.
+Hypoxie|Après décomposition des algues, la concentration en oxygène dissous devient très faible.
+
+Stock de carbone|On mesure à une date donnée la masse de carbone contenue dans la biomasse.
+Puits de carbone|Sur l’année, le réservoir reçoit davantage de carbone qu’il n’en restitue.
+Source nette de carbone|Sur la période étudiée, les rejets d’un réservoir dépassent ses absorptions.
+Pompe biologique océanique|Des particules organiques produites près de la surface transportent du carbone vers les profondeurs.
+Rétroaction amplificatrice|Moins de forêt réduit les pluies locales, ce qui accentue encore le recul de la forêt.
+
+[A6]
+Conversion des habitats|Une forêt naturelle est remplacée par des parcelles agricoles.
+Surexploitation|Les prises de pêche dépassent durablement la capacité de renouvellement du stock.
+Pollution|Des rejets toxiques dégradent la qualité d’un cours d’eau.
+Invasion biologique|Une espèce introduite se propage et perturbe les communautés locales.
+Changement climatique|Un réchauffement durable déplace vers les sommets les conditions favorables à une plante alpine.
+
+Extinction locale|Une espèce disparaît d’une vallée tout en subsistant dans d’autres régions.
+Extinction mondiale|Le dernier individu vivant d’une espèce meurt.
+Taux de fond|On estime le rythme habituel des extinctions en dehors des crises majeures.
+Coextinction|La disparition d’un hôte entraîne celle d’une espèce qui dépend exclusivement de cet hôte.
+Érosion génétique|La perte de variétés locales réduit la diversité héréditaire au sein d’une culture.
+
+Corridor écologique|Une bande boisée relie deux milieux et facilite les déplacements des animaux.
+Restauration écologique|Une intervention aide un site dégradé à retrouver ses fonctions écologiques.
+Artificialisation|L’aménagement d’une surface altère durablement les fonctions naturelles de son sol.
+Flux de gènes|Du pollen transporte des allèles entre deux populations capables de se croiser.
+Convention sur la diversité biologique|Le texte adopté à Nairobi en 1992 et ouvert à la signature à Rio vise notamment la conservation et le partage équitable des avantages issus des ressources génétiques.
+
+[B1]
+Troposphère|La couche qui touche le sol contient l’essentiel de la vapeur d’eau atmosphérique.
+Stratosphère|L’absorption des UV par l’ozone contribue à une hausse de température avec l’altitude dans cette couche.
+Mésosphère|Cette couche froide située au-dessus de la stratosphère abrite la désintégration de nombreux météores.
+Thermosphère|Cette couche très peu dense contient l’orbite de la station spatiale internationale vers 400 km.
+Exosphère|Les collisions deviennent extrêmement rares dans cette région de transition vers l’espace.
+
+Diazote|Ce gaz représente près de 78 % du volume de l’air sec.
+Dioxygène|Ce gaz forme environ un cinquième de l’air sec et intervient dans la respiration aérobie.
+Argon|Ce gaz noble représente presque 1 % du volume de l’air sec.
+Ozone|Une molécule formée de trois atomes d’oxygène absorbe une grande partie des UV-B.
+Vapeur d’eau|La proportion de ce gaz varie beaucoup et sa condensation donne des gouttelettes nuageuses.
+
+Tropopause|Cette limite sépare les deux couches atmosphériques les plus proches du sol.
+Inversion thermique|Dans une tranche d’air, la température augmente lorsqu’on s’élève.
+Convection|De l’air chaud peu dense s’élève tandis que de l’air plus froid descend.
+Amincissement de l’ozone|La quantité d’ozone stratosphérique baisse fortement de façon saisonnière au-dessus de l’Antarctique.
+Protocole de Montréal|Cet accord adopté en 1987 organise la réduction des substances destructrices d’ozone.
+
+[B2]
+Baromètre|L’appareil fournit une mesure de la pression de l’air en hectopascals.
+Anémomètre|On cherche la vitesse du vent à l’aide de coupelles ou d’ultrasons.
+Girouette|L’instrument indique la direction d’où vient le vent.
+Hygromètre|Cet instrument suit la teneur en vapeur d’eau, souvent exprimée en humidité relative.
+Thermomètre sous abri|Le capteur doit mesurer la température de l’air ventilé en évitant le Soleil direct.
+
+Résolution spatiale|On compare des pixels représentant 10 m et 30 m de côté au sol.
+Résolution temporelle|Le critère retenu est le délai séparant deux observations d’un même lieu.
+Résolution radiométrique|On compare la finesse de codage des intensités lumineuses reçues par le capteur.
+Résolution spectrale|On cherche à distinguer deux longueurs d’onde très voisines.
+Satellite géostationnaire|L’engin observe en continu une même région depuis une position apparente fixe au-dessus de l’équateur.
+
+Prévision numérique|Un ordinateur résout des équations physiques pour estimer l’évolution de l’atmosphère.
+Prévision d’ensemble|Plusieurs simulations proches permettent d’estimer une dispersion des futurs possibles.
+Assimilation de données|Les observations récentes corrigent l’état initial estimé par un modèle.
+Sondage atmosphérique|Une sonde emportée par un ballon mesure un profil vertical de pression et de température.
+Normale climatique|Une référence statistique calculée en général sur 30 ans permet de situer un mois par rapport au climat habituel.
+
+[B3]
+Albédo|On divise le flux solaire réfléchi par le flux solaire reçu.
+Pyranomètre|Cet appareil mesure l’éclairement énergétique solaire global reçu sur un plan.
+Rayonnement photosynthétiquement actif|Ce domaine solaire s’étend approximativement de 400 à 700 nm.
+Infrarouge thermique|La surface de la Terre à température ordinaire émet principalement dans ce domaine.
+
+Conduction|Deux matériaux en contact échangent de la chaleur sans transport macroscopique de matière.
+Convection|Un fluide en mouvement transporte de la chaleur verticalement.
+Rayonnement|L’énergie se propage sous forme d’ondes électromagnétiques et peut traverser le vide.
+Chaleur latente|Un changement d’état absorbe ou libère de l’énergie sans imposer une variation de température.
+
+Gaz à effet de serre|Ces constituants de l’air absorbent et réémettent une partie de l’infrarouge terrestre.
+Réflexion|Un rayon lumineux est renvoyé par la surface qu’il rencontre.
+Transmission|Une partie du rayonnement traverse le matériau et ressort de l’autre côté.
+Absorption|Le matériau reçoit l’énergie d’une fraction du rayonnement incident qui peut l’échauffer.
+
+Amplitude diurne|On soustrait le minimum de température au maximum du même jour.
+Amplitude annuelle|On compare les températures moyennes du mois le plus chaud et du mois le plus froid.
+Inclinaison de l’axe terrestre|Ce facteur explique l’opposition des saisons entre les hémisphères.
+Refroidissement radiatif nocturne|Par nuit calme et claire, le sol perd de l’énergie vers le ciel et se refroidit.
+
+[B4]
+Condensation liquide|La vapeur d’eau forme des gouttelettes sur une paroi froide.
+Déposition|La vapeur d’eau donne directement des cristaux de glace.
+Sublimation|Un cristal de glace passe directement à l’état de vapeur.
+Fusion|La neige fond en recevant de la chaleur et donne de l’eau liquide.
+Solidification|L’eau liquide devient de la glace et libère de la chaleur.
+
+Cirrus|Ce nuage élevé a un aspect fibreux et contient principalement des cristaux de glace.
+Cumulonimbus|Un fort développement vertical, une enclume et des éclairs signalent ce nuage.
+Stratus|Une couche basse et assez uniforme de nuages gris peut donner de la bruine.
+Brouillard|Les gouttelettes proches du sol ramènent la visibilité horizontale sous un kilomètre.
+Virga|Des traînées de précipitations disparaissent avant d’atteindre le terrain.
+
+Bruine|De très fines gouttes de diamètre généralement inférieur à 0,5 mm atteignent lentement le sol.
+Grêle|Des courants ascendants orageux entretiennent la croissance de morceaux de glace.
+Pluie verglaçante|Des gouttes liquides surfondues gèlent au contact du sol.
+Neige humide|Des flocons proches de la fusion contiennent de l’eau liquide et collent facilement.
+Pluie acide|L’oxydation de certains rejets de soufre ou d’azote abaisse le pH des précipitations.
+
+[B5]
+Front froid|Une masse d’air froide progresse sous une masse d’air plus chaude et la soulève.
+Front chaud|Une masse d’air douce progresse en glissant au-dessus d’un air plus froid qui se retire.
+Front occlus|Un front froid rattrape un front chaud et rejette l’air chaud en altitude.
+Front stationnaire|La limite entre deux masses d’air ne progresse presque plus.
+Secteur chaud|Cette région d’air doux se trouve entre le front chaud et le front froid d’une dépression.
+
+Dépression|La pression au centre est plus faible que sur les zones voisines.
+Anticyclone|La pression locale est plus élevée que celle des régions voisines.
+Isobare|Sur une carte, cette ligne relie les lieux de même pression ramenée à un niveau de référence.
+Gradient horizontal de pression|La grandeur étudiée correspond à la variation de pression par unité de distance horizontale.
+Effet de Coriolis|La rotation terrestre dévie vers la droite le mouvement de l’air dans l’hémisphère Nord.
+
+Air tropical continental|Une masse d’air issue d’un désert subtropical est typiquement chaude et sèche.
+Air polaire continental|En hiver, une masse d’air issue d’un continent aux hautes latitudes est froide et sèche.
+Air tropical maritime|L’origine est une mer chaude, ce qui favorise une masse d’air chaude et humide.
+Air polaire maritime|La masse d’air a séjourné au-dessus d’un océan froid à haute latitude et s’est chargée d’humidité.
+Ombre pluviométrique|Sous le vent d’une montagne, les précipitations sont réduites après la perte d’eau sur le versant exposé.
+
+[B6]
+Climat équatorial|Les pluies sont abondantes presque toute l’année et la variation annuelle de température est faible.
+Climat méditerranéen|Les étés sont secs tandis que la saison fraîche reçoit l’essentiel des pluies.
+Climat désertique|Les apports d’eau sont très faibles au regard de la demande évaporative, avec une végétation extrêmement rare.
+Climat semi-aride|À la transition vers le désert, les pluies permettent encore une végétation de steppe.
+Climat polaire|La température moyenne du mois le plus chaud reste inférieure à 10 °C dans cette grande catégorie de Köppen.
+
+Inertie thermique de la mer|Un large volume d’eau se réchauffe et se refroidit lentement, ce qui modère le climat du littoral.
+Dilatation thermique|Lorsque l’océan se réchauffe, une même masse d’eau occupe en général plus de volume.
+Fonte des glaces continentales|De l’eau jusque-là stockée sur les terres rejoint l’océan et élève son niveau.
+Îlot de chaleur urbain|Un centre très bâti reste plus chaud que sa périphérie rurale, surtout la nuit.
+Effet de foehn|De l’air se réchauffe et s’assèche en descendant sous le vent d’un relief.
+
+Degrés-jours de chauffage|On additionne les écarts positifs entre une base de chauffage et les températures moyennes journalières.
+Degrés-jours de refroidissement|On cumule les dépassements d’une température de référence pour estimer le besoin de climatisation.
+Drainage de l’air froid|Un verger est installé sur une pente pour éviter que l’air dense ne stagne autour des arbres.
+Aspersion antigel|Un apport d’eau maintenu durant le gel protège les bourgeons grâce à la chaleur de solidification.
+Collecte pluviale|Un toit et une citerne permettent de valoriser une hauteur de précipitation tombée sur une surface donnée.
+
+[C1]
+Holocène|Cette époque qui débute il y a environ 11 700 ans a connu un climat relativement stable propice au développement agricole.
+Limite planétaire|Un cadre de précaution fixe un niveau de pression à ne pas dépasser pour un grand processus terrestre.
+Point de bascule|Au-delà d’un seuil critique, une petite perturbation peut déclencher un changement de régime qui s’auto-entretient.
+Marge de sécurité|Une distance est conservée entre la valeur de précaution et la zone où le risque devient très élevé.
+Grande accélération|De nombreux indicateurs de production, de consommation et de pression sur la planète croissent très vite après 1950.
+
+Intégrité de la biosphère|On examine la diversité génétique du vivant et le maintien des fonctions écologiques.
+Changement d’usage des terres|On surveille notamment la part de couvert forestier subsistant par rapport au couvert initial.
+Modification des eaux douces|Les débits des rivières et l’humidité des sols sont deux variables centrales de ce processus.
+Flux biogéochimiques|On évalue les perturbations humaines des cycles de l’azote et du phosphore.
+Entités nouvelles|On examine la dispersion de substances de synthèse et de matériaux persistants dont les effets peuvent être mal connus.
+
+Acidification de l’océan|Le CO₂ dissous modifie la chimie des carbonates et abaisse le pH de l’eau de mer.
+Appauvrissement de l’ozone stratosphérique|Une moindre quantité de gaz protecteur en altitude accroît l’exposition au rayonnement UV-B.
+Charge en aérosols atmosphériques|Des particules en suspension modifient la lumière reçue et peuvent perturber les pluies régionales.
+Changement climatique|Le cadre planétaire suit notamment la concentration de CO₂ et le forçage radiatif.
+Interaction entre limites|Une action sur l’utilisation des terres modifie à la fois le cycle de l’eau, le climat et les conditions de vie des espèces.
+
+[C2]
+Budget carbone restant|Il s’agit de la quantité cumulative de CO₂ encore compatible avec une cible de température et une probabilité données.
+Flux annuel de CO₂|Les émissions d’une année sont exprimées en gigatonnes de CO₂ par an.
+Concentration atmosphérique|On exprime l’abondance du CO₂ en parties par million de molécules d’air sec.
+Zéro net de CO₂|Sur une période donnée, les rejets anthropiques de CO₂ sont compensés par les retraits anthropiques de CO₂.
+Forçage radiatif|Une perturbation du bilan énergétique de la planète se mesure en watts par mètre carré.
+
+Scénario SSP|Une trajectoire décrit des évolutions possibles de la démographie, de l’économie et des choix de société.
+SSP1-2.6|Une trajectoire axée sur la durabilité s’accompagne d’un faible forçage de 2,6 W/m² à l’horizon 2100.
+SSP2-4.5|Une trajectoire intermédiaire est associée à un forçage proche de 4,5 W/m² en fin de siècle.
+SSP3-7.0|Les rivalités régionales et la fragmentation du monde s’accompagnent d’un forçage élevé de 7 W/m².
+SSP5-8.5|La trajectoire s’appuie fortement sur les combustibles fossiles et atteint un forçage de 8,5 W/m² en 2100.
+
+GIEC|Cet organisme évalue et synthétise les connaissances scientifiques sur le changement climatique.
+Accord de Paris|Ce traité de 2015 fixe notamment l’objectif de rester nettement en dessous de 2 °C et de poursuivre les efforts vers 1,5 °C.
+Contribution déterminée au niveau national|Ce document expose l’action climatique qu’un pays entend mener dans le cadre de l’accord de 2015.
+Bilan mondial|Cet exercice collectif périodique évalue les progrès accomplis à l’échelle de tous les pays.
+Maille de modèle|Les équations physiques sont discrétisées sur cette unité spatiale de calcul.
+
+[C3]
+Adaptation|L’action vise à ajuster les pratiques aux effets présents ou attendus du climat.
+Atténuation|L’objectif direct est de réduire les émissions de gaz à effet de serre ou de renforcer leurs puits.
+Maladaptation|Une mesure conçue pour protéger un territoire augmente finalement sa vulnérabilité ou celle de ses voisins.
+Co-bénéfice|Une mesure de mobilité réduisant les émissions apporte aussi un gain de santé grâce à l’activité physique.
+Risque résiduel|Une partie des dommages reste possible après la mise en œuvre des mesures de protection.
+
+Aléa|Une vague de chaleur d’une intensité et d’une durée données peut survenir dans une région.
+Exposition|On dénombre les personnes et les biens situés dans une zone inondable.
+Vulnérabilité|Certaines personnes subissent davantage de dommages en raison de leur état de santé et de leurs ressources limitées.
+Capacité d’adaptation|On examine les moyens techniques et sociaux dont dispose une collectivité pour modifier ses pratiques face au risque.
+Système d’alerte précoce|Des observations et prévisions déclenchent l’information des habitants avant un phénomène dangereux.
+
+Toit végétalisé|Une couverture de plantes et de substrat sur un bâtiment retient une partie des pluies et rafraîchit l’air.
+Revêtement à fort albédo|Une surface claire renvoie une grande part de la lumière solaire et absorbe moins d’énergie.
+Désimperméabilisation|Le remplacement du bitume par une surface perméable permet à l’eau de pénétrer dans le sol.
+Mobilité active|La marche et le vélo remplacent des déplacements motorisés courts.
+Maladie à transmission vectorielle|Un agent pathogène est transmis à l’être humain par un organisme comme un moustique dont l’aire dépend du climat.
+
+[C4]
+Agroécologie|Les principes écologiques guident à la fois la conception des systèmes agricoles, les pratiques et la recherche.
+Rotation des cultures|Une même parcelle accueille des cultures différentes au fil des saisons ou des années.
+Association de cultures|Plusieurs plantes cultivées partagent simultanément une même parcelle.
+Agroforesterie|Des arbres sont volontairement associés à des cultures ou à des animaux d’élevage sur le même terrain.
+Couverture du sol|Des résidus ou une végétation protectrice réduisent l’impact direct de la pluie et l’érosion superficielle.
+
+Irrigation localisée|Des goutteurs alimentent directement la zone racinaire des plantes.
+Réutilisation des eaux usées traitées|Un effluent correctement épuré fournit une ressource supplémentaire pour certains usages agricoles.
+Lessivage des nitrates|L’eau qui s’infiltre entraîne des ions solubles sous la zone racinaire.
+Protoxyde d’azote|Ce gaz de formule N₂O peut être émis par les sols après l’apport d’engrais azotés.
+Méthane|Ce gaz de formule CH₄ est notamment produit par la digestion des ruminants.
+
+Biocarburant de première génération|La matière première provient de cultures alimentaires riches en sucre, amidon ou huile.
+Biocarburant de deuxième génération|On valorise notamment la cellulose de résidus végétaux et de bois.
+Biocarburant de troisième génération|Dans la classification étudiée, des microalgues servent de matière première.
+Transestérification|Une huile réagit avec un alcool pour produire des esters utilisables comme biodiesel et du glycérol.
+Hydrolyse de la cellulose|De longues chaînes végétales sont décomposées en sucres fermentescibles.
+
+[C5]
+Sobriété énergétique|On diminue la demande de services matériels ou énergétiques, par exemple les kilomètres parcourus.
+Efficacité énergétique|La même quantité de lumière utile est obtenue avec moins d’électricité.
+Électrification|Une technologie fonctionnant à l’électricité remplace un équipement à combustion directe.
+Décarbonation de l’électricité|Le système de production réduit les grammes de CO₂e émis par kilowattheure.
+Analyse du cycle de vie|On évalue les impacts d’un produit depuis l’extraction des ressources jusqu’à la fin de vie.
+
+Captage à la source|Un dispositif sépare le CO₂ des fumées d’une cimenterie avant leur rejet.
+Captage direct dans l’air|Des procédés chimiques extraient le CO₂ présent à très faible concentration dans l’atmosphère ambiante.
+BECCS|L’utilisation énergétique de biomasse est associée à la capture puis au stockage géologique du CO₂ produit.
+Reboisement|Des arbres sont réinstallés sur une surface forestière récemment déboisée.
+Risque de réversibilité|Un incendie peut rendre à l’atmosphère le carbone qui avait été stocké dans une forêt.
+
+Périmètre 1|Le bilan inclut les rejets directs de la chaudière à gaz contrôlée par l’entreprise.
+Périmètre 2|Le bilan attribue à l’utilisateur les émissions liées à la production de l’électricité qu’il achète.
+Périmètre 3|Le bilan couvre notamment la production des matières achetées et les déplacements des salariés dans leur voiture personnelle.
+Taxe carbone|La puissance publique fixe un prix par tonne émise sur les activités couvertes.
+Marché de quotas|Un plafond d’émissions détermine la quantité de droits échangeables disponibles.
+
+[C6]
+Économie circulaire|Le système cherche à garder les produits et leurs matières en usage grâce à la réparation, au réemploi et au recyclage.
+Écoconception|Les impacts environnementaux sont pris en compte dès les choix de conception d’un produit.
+Réemploi|Un objet encore fonctionnel est utilisé de nouveau pour le même usage avant de devenir un déchet.
+Recyclage|Des déchets sont transformés en matières susceptibles de servir à une nouvelle fabrication.
+Allongement de la durée de vie|Des pièces de rechange et des mises à jour permettent de garder plus longtemps le même appareil.
+
+Justice distributive|On étudie comment les coûts et les bénéfices d’une politique se répartissent entre groupes sociaux.
+Justice procédurale|On examine qui participe effectivement à la décision et comment les avis sont pris en compte.
+Précarité énergétique|Un ménage rencontre des difficultés pour assurer le chauffage ou le refroidissement nécessaire à son confort et à sa santé.
+Transition juste|La fermeture d’une installation polluante s’accompagne de formations, de soutiens financiers et de nouvelles activités locales.
+Effet régressif|Une mesure prélève une fraction plus importante du revenu des ménages modestes que de celui des ménages aisés.
+
+Option par défaut|Un contrat d’électricité renouvelable est présélectionné et l’usager peut modifier librement ce choix.
+Externalité négative|Des dommages causés à des tiers restent absents du prix de la transaction.
+Principe pollueur-payeur|Le responsable de la pollution doit supporter les frais liés à sa prévention et à sa réduction.
+Découplage absolu|La production économique augmente pendant que les émissions totales diminuent.
+Découplage relatif|Dans le cas étudié, les émissions augmentent moins vite que la production, ce qui réduit l’intensité carbone sans faire baisser les émissions totales.

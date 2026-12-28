@@ -1,0 +1,63 @@
+[VF1]
+V|Deux populations d’espèces différentes peuvent partager un même habitat.|Une même mare accueille par exemple des grenouilles et des libellules.
+F|Pour décrire une population, le nom de son espèce suffit.|Il faut délimiter la zone et la période d’observation.
+F|Un prédateur est un facteur abiotique pour sa proie.|Le prédateur est vivant et l’interaction est biotique.
+V|Un parasite appartient à la communauté du milieu où il vit.|La communauté inclut tous les organismes présents.
+V|Un sol acide peut limiter l’installation d’un végétal.|Le pH affecte la disponibilité des éléments nutritifs.
+F|La taille d’une population ne varie que par les naissances et les décès.|Il faut ajouter les arrivées et soustraire les départs.
+V|Une graine et l’arbre qui en dérive correspondent à des étapes de développement.|Le cycle de vie d’un organisme comporte des stades successifs.
+F|Les producteurs primaires sont tous des arbres.|Les algues et de nombreux micro-organismes produisent aussi de la matière organique.
+F|La matière minérale est absente d’un étang naturel.|L’eau contient notamment des sels minéraux dissous.
+V|Le recyclage des éléments nutritifs bénéficie aux producteurs.|La décomposition contribue à remettre des éléments minéraux en circulation.
+F|Les racines de toutes les plantes absorbent directement le N₂ de l’air.|Les végétaux utilisent surtout des nitrates et de l’ammonium.
+V|Un corridor peut faciliter les échanges génétiques entre deux populations.|Les individus qui se déplacent peuvent se reproduire dans une autre population.
+V|Une communauté comporte parfois plusieurs niveaux trophiques.|Producteurs, consommateurs et décomposeurs peuvent coexister.
+F|Observer une espèce suffit à caractériser toutes les relations d’une communauté.|La synécologie étudie les liens entre plusieurs populations.
+
+[VF2]
+F|Le dioxygène dépasse la moitié du volume d’air sec.|Il occupe approximativement un cinquième de ce volume.
+V|La masse d’air située au-dessus d’un randonneur diminue généralement pendant l’ascension.|Le poids de la colonne d’air diminue, tout comme la pression.
+F|La température de l’air diminue à toutes les altitudes.|Elle remonte notamment dans la stratosphère.
+V|Le refroidissement d’air humide peut le conduire à saturation.|La pression de vapeur saturante diminue quand la température baisse.
+V|On peut observer une couche de nuages depuis un satellite.|Les radiomètres mesurent des rayonnements réfléchis ou émis par les nuages.
+F|Un pixel plus petit implique toujours davantage de niveaux de gris.|La taille au sol et le codage des intensités sont deux propriétés distinctes.
+F|Un capteur sur 8 bits peut coder 8 valeurs différentes.|Avec 8 bits, il existe 2⁸ possibilités, soit 256 valeurs.
+V|L’absorption des UV par l’ozone réchauffe la stratosphère.|Une partie de l’énergie absorbée est convertie en chaleur.
+V|Un nuage peut être constitué en partie de cristaux.|La phase de l’eau dépend notamment de la température dans le nuage.
+F|Tous les gaz atmosphériques ont le même effet sur le rayonnement terrestre.|Leurs propriétés d’absorption dépendent de leur structure moléculaire.
+V|Les satellites apportent des données au-dessus des océans.|Ils observent notamment des régions éloignées des stations fixes.
+F|L’humidité relative compare la pression atmosphérique totale à sa valeur au niveau de la mer.|Elle compare la pression de vapeur réelle à celle de saturation à la même température.
+V|Une pression en baisse peut annoncer une perturbation.|L’approche d’une dépression s’accompagne souvent d’une baisse de pression.
+F|Le vent est toujours nul dès que la pression dépasse 1 013 hPa.|Le gradient de pression joue un rôle essentiel dans la formation du vent.
+
+[VF3]
+V|Des précipitations peuvent s’évaporer sous le nuage avant d’atteindre le sol.|Une virga est un exemple de ce phénomène.
+F|Un litre d’eau étalé sur 1 m² représente une lame de 1 cm.|Le volume vaut 0,001 m³, soit une hauteur de 1 mm.
+V|La neige peut perdre de la masse sans passer par l’état liquide.|La sublimation transforme la glace directement en vapeur.
+F|La condensation de vapeur en liquide consomme de la chaleur latente.|Ce changement d’état libère de la chaleur dans le milieu.
+V|De l’air forcé de franchir une montagne peut donner de la pluie sur le versant exposé.|En montant, il se détend, se refroidit et peut atteindre la saturation.
+F|La formation de grêle exige une température négative au niveau du sol.|La glace peut se former dans la partie très froide d’un orage au-dessus d’une surface chaude.
+V|Un sol couvert de bitume favorise généralement le ruissellement.|L’imperméabilisation réduit la part d’eau qui s’infiltre.
+V|La transpiration végétale participe au cycle hydrologique.|Les feuilles libèrent de la vapeur d’eau par leurs stomates.
+F|Un hiver froid dans une ville prouve une baisse de la température moyenne mondiale sur plusieurs décennies.|Une saison locale ne représente ni la planète entière ni la tendance climatique.
+F|La mer et la terre ferme changent de température à la même vitesse.|La mer possède une inertie thermique importante.
+V|Une élévation de température peut augmenter le volume de l’eau océanique.|La dilatation thermique contribue à l’élévation du niveau marin.
+V|Un ciel couvert peut limiter le gel radiatif nocturne.|Les nuages émettent de l’infrarouge vers la surface.
+F|L’air contient toujours la même quantité de vapeur d’eau.|L’évaporation, la condensation et les transports modifient sa teneur en vapeur.
+F|En climat méditerranéen, la saison la plus arrosée est habituellement l’été.|Les étés sont généralement secs et les précipitations se concentrent pendant la saison fraîche.
+
+[VF4]
+V|La diversité de variétés d’une culture peut constituer une ressource pour l’adaptation.|Certaines variétés peuvent mieux résister à la sécheresse.
+F|Un site où toutes les espèces sont rares sauf une a nécessairement une forte équitabilité.|La domination d’une seule espèce indique une distribution déséquilibrée.
+V|Une même zone humide peut contribuer à la biodiversité et à la protection contre les crues.|Elle fournit des habitats et ralentit le passage de l’eau.
+F|Une espèce introduite devient automatiquement envahissante.|Seule une partie des espèces introduites s’établit, se propage et provoque des impacts.
+F|La richesse spécifique augmente lorsqu’on ajoute dix individus d’une espèce déjà recensée.|Le nombre d’espèces distinctes reste le même.
+V|La pollinisation peut influencer la production de fruits.|Elle favorise la fécondation chez de nombreuses plantes.
+F|Une forêt ancienne contient forcément un stock de carbone nul si son bilan annuel est équilibré.|Un grand stock peut coexister avec un flux net très faible.
+V|Un feu de forêt peut réémettre une partie du carbone de la biomasse.|La combustion transforme du carbone organique en gaz, notamment en CO₂.
+V|La rénovation thermique peut réduire le besoin d’énergie pour un même confort.|Une meilleure isolation réduit les échanges de chaleur avec l’extérieur.
+F|Toute plante destinée à produire du carburant est sans effet sur l’alimentation.|L’utilisation des terres pour des cultures énergétiques peut concurrencer les productions alimentaires.
+V|La formation des travailleurs peut faciliter une transition industrielle.|Elle aide à accéder aux nouveaux emplois et à limiter les coûts sociaux.
+F|Le zéro net implique que chaque installation cesse toute émission le même jour.|Le bilan net tient compte des émissions résiduelles et des retraits durables.
+F|Une digue réduit automatiquement la quantité de CO₂ présente dans l’atmosphère.|La digue agit sur l’exposition aux inondations. Elle relève de l’adaptation.
+V|La marche peut réduire les émissions de transport et améliorer la santé.|Remplacer des trajets automobiles par des déplacements actifs peut produire les deux effets.
