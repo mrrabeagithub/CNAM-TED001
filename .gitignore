@@ -1,0 +1,9 @@
+/prive/
+/private/
+/local/
+*.local.*
+*.zip
+.env
+.env.*
+__pycache__/
+.DS_Store
