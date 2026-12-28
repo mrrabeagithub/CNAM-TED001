@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>TED001 · Révision et examens blancs</title>
+<style>
+:root{--ink:#15353b;--muted:#51686c;--green:#10624f;--line:#d8e3dc;--pale:#edf5ed;--rust:#963923;--blue:#26516d}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:var(--ink);font:16px/1.55 system-ui,sans-serif}header{background:#103e3d;color:#fff}header>div,main,footer{width:min(1030px,92%);margin:auto}
+header>div,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header>div{padding:19px 0}header b{letter-spacing:.045em;font-size:.95rem}header small{color:#d7e9e5}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.22;text-wrap:pretty}h1,h2{font-family:Georgia,serif}h1{font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-.025em}h2{font-size:clamp(1.38rem,3vw,1.8rem)}h3{font-size:1.1rem}small,.fine{font-size:.87rem;color:var(--muted)}
+main{padding-top:26px}footer{border-top:1px solid var(--line);padding:16px 0 30px;margin-top:28px;color:var(--muted);font-size:.85rem}
+button,select,input{font:inherit;color:inherit}button,select,input[type=number]{background:white;cursor:pointer;border:1px solid #bbcdc5;border-radius:10px;font-size:.95rem;padding:10px 14px;line-height:1.35;min-height:44px;max-width:100%}
+button{font-weight:650}button:hover:not(:disabled){border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}button:disabled{cursor:default;opacity:.6}
+:focus-visible{outline:3px solid #db9023;outline-offset:3px}.primary{background:var(--green);color:white;border-color:var(--green)}
+.tag{font-weight:750;text-transform:uppercase;font-size:.78rem;letter-spacing:.08em;color:var(--green)}
+.intro,.box{padding:25px;border:1px solid var(--line);border-radius:18px;background:white}
+.intro{background:#e5efe5;position:relative;overflow:hidden;padding:28px 30px;border-color:#d2e1d5}
+.intro:after{content:"";width:260px;height:260px;position:absolute;right:-64px;top:-115px;border:1px solid #52957649;border-radius:50%;box-shadow:0 0 0 19px #e5efe5,0 0 0 20px #52957649,0 0 0 39px #e5efe5,0 0 0 40px #52957649,0 0 0 59px #e5efe5,0 0 0 60px #52957649;pointer-events:none}
+.intro>*{position:relative;z-index:1}.box,.gap{margin-top:16px}.box p+*,h1+p,h2+p,.sep{margin-top:10px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cols>*{min-width:0}
+label{display:block;font-size:.88rem;font-weight:650;margin-top:13px}select,input[type=number]{width:100%;margin-top:4px;min-width:0}select{padding-right:2px} .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:20px}
+progress{accent-color:var(--green);height:12px;width:100%;display:block;margin:12px 0 0}
+#review .box{break-inside:avoid}.option{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-weight:550;margin-top:10px;padding:14px;overflow-wrap:anywhere}
+.option b{flex:none;display:grid;place-items:center;min-width:30px;height:30px;border:1px solid #bdcfc4;border-radius:8px}
+.option[aria-pressed=true]{background:#e6f0fb;color:var(--blue);border-color:#457796}
+.good,.bad,.neutral,.reason{padding:13px 16px;border-radius:11px;margin-top:10px;overflow-wrap:anywhere}
+.good{background:#e3f3e8;color:#155137}.bad{background:#ffede7;color:var(--rust)}.neutral{background:#fff1cd;color:#755006}.reason{background:#f4f6f6}
+:is(.good,.bad,.neutral,.reason) p{color:var(--ink);margin-top:5px}summary{cursor:pointer;font-weight:650}details+p,details[open]>p{margin:12px 0}
+.question{max-width:840px;margin:0 auto}.question h2{margin:22px 0}.clock{font-variant-numeric:tabular-nums;font-size:1.15rem;color:var(--rust)}
+.sidenav{width:auto;max-width:170px;margin:0}dialog{color:var(--ink);width:min(92%,460px);border:none;border-radius:16px;padding:24px}dialog::backdrop{background:#06282588}
+#err{color:var(--rust)}.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));margin-top:12px}.grid button{text-align:left;font-size:.88rem;padding:12px}.grid small{display:block;margin-top:4px}
+@media(max-width:720px){.cols{display:block}.box,.intro{padding:17px}.intro:after{opacity:.28}header>div{gap:4px;padding:12px 0}main{padding-top:12px}.sidenav{max-width:124px}.option{padding:12px 9px}.row{gap:7px}.actions button{flex:auto}}
+@media print{header,.actions,button,footer,select,#err{display:none!important}main{width:100%;padding:0}body{background:white;font-size:11pt}.box{padding:12px;border:none;border-top:1px solid #aaa;border-radius:0}.reason,.good,.bad,.neutral{padding:4px;margin-top:3px}}
+</style></head>
+<body><header><div><b>TED001　/　Transition écologique</b><small id="bankName"></small></div></header>
+<main><div id="page"></div><p role="alert" id="err"></p></main>
+<footer>Révision indépendante du cours. Ce corrigé pédagogique et le barème d’entraînement ne sont pas officiels. <span id="saveInfo"></span></footer>
+<dialog id="confirm"><h3 id="confirmTitle"></h3><p class="gap" id="confirmBody"></p><div class="actions"><button id="cancel">Annuler</button><button class="primary" id="yes">Confirmer</button></div></dialog>
+<noscript>Active JavaScript pour utiliser le quiz.</noscript>
+<script>
+const original=@@PERSONAL@@;
+const base=@@BANK@@;
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const chapters={VF:'I · Vrai ou faux', A:'II-A · Écologie et biodiversité', B:'II-B · Atmosphère et climat', C:'II-C · Transition écologique', CAL:'III · Calculs'};
+let sets, questions, memory, storeKey, personal, active, timer, current, onConfirm;
+const empty=()=>({key:'A3',scores:{},cards:{},history:[],exam:null});
+const asScore=(list,answers)=>{let good=0,total=0,miss=0,blank=0,notes=0;
+ for(const id of list){const q=questions[id];if(q.note){notes++;continue}total++;if(answers[id]===q.a)good++;else if(answers[id]==null)blank++;else miss++}
+ return {good,total,miss,blank,notes}};
+function install(items,isPersonal){
+ clearInterval(timer);sets=items;personal=isPersonal;active=null;
+ questions=Object.fromEntries(sets.flatMap(s=>s.items.map(q=>[q.id,{...q,key:s.key}])));
+ storeKey='ted001-prepa-v1-'+(personal?'cours':'notions'); memory=empty();
+ try{const prev=JSON.parse(localStorage.getItem(storeKey));if(prev&&sets.some(s=>s.key===prev.key)&&prev.history&&prev.scores)memory=prev}catch{}
+ $('bankName').textContent=personal?'Questionnaire personnel · 354 questions':'Entraînement complémentaire · 354 exercices';
+ save();home();
+}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(memory));$('saveInfo').textContent='Progression mémorisée dans ce navigateur. Les réponses restent sur cet appareil.'}
+ catch{$('saveInfo').textContent='Stockage local indisponible. Garde cette page ouverte pour conserver tes résultats.'}}
+function show(x){$('page').innerHTML=x;$('err').textContent='';window.scrollTo(0,0)}
+function btn(action,label,css='',arg=''){return '<button data-do="'+action+'" data-arg="'+esc(arg)+'" class="'+css+'">'+esc(label)+'</button>'}
+function ask(title,text,ok){onConfirm=ok;$('confirmTitle').textContent=title;$('confirmBody').textContent=text;$('confirm').showModal()}
+$('yes').onclick=()=>{$('confirm').close();onConfirm()};$('cancel').onclick=()=>$('confirm').close();
+function randomize(xs){const list=[...xs];for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list}
+function series(){return sets.find(x=>x.key===memory.key)}
+function ids(s){return s.items.map(q=>q.id)}
+function errors(){return Object.keys(memory.scores).map(Number).filter(n=>questions[n]&&!questions[n].note&&memory.scores[n]!==questions[n].a)}
+function progress(s){return s.items.filter(q=>memory.scores[q.id]!=null).length+' / '+s.items.length}
+function timeText(seconds){return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')}
+function home(){
+ clearInterval(timer);active=null;
+ if(memory.exam?.until&&Date.now()>=memory.exam.until){resume();return}
+ const s=series(),done=Object.keys(memory.scores).length,n=errors().length;
+ const menu=Object.entries(chapters).map(([tag,title])=>'<optgroup label="'+title+'">'+sets.filter(g=>g.tag===tag).map(g=>'<option value="'+g.key+'" '+(g===s?'selected':'')+'>'+g.key+' · '+esc(g.name)+'</option>').join('')+'</optgroup>').join('');
+ const sectionOptions=Object.entries(chapters).map(([tag,title])=>'<option value="'+tag+'">'+title+'</option>').join('');
+ const history=memory.history.map(h=>'<p><b>'+esc(h.label)+'</b> · '+esc(h.date)+' · '+h.good+' / '+h.total+' · '+h.blank+' sans réponse</p>').join('');
+ const details=sets.map(g=>'<button data-do="choose" data-arg="'+g.key+'">'+g.key+' · '+esc(g.name)+'<small>'+progress(g)+' traitées</small></button>').join('');
+ const importField=original?'':('<details class="box"><summary>Utiliser mon questionnaire TED001 personnalisé</summary><p>Choisis le fichier HTML du parcours intégral contenant les 354 questions. Seules les données du quiz sont lues, sans exécuter le fichier ni le transmettre.</p><input type="file" id="load" accept=".html,.json">'+(personal?btn('default','Revenir aux exercices complémentaires'):'')+'</details>');
+ show('<div class="intro"><span class="tag">24 séries · 96 cartes de rappel</span><h1>Préparer mon examen</h1><p>'+done+' / 354 questions traitées · '+Object.keys(memory.cards).length+' / 96 cartes acquises'+(personal?' · 8 questions hors barème':'')+'</p><progress max="354" value="'+done+'"></progress></div>'+
+ (memory.exam?'<div class="box row"><b>Une épreuve est en cours. Le chronomètre continue.</b>'+btn('resume','Reprendre l’épreuve','primary')+'</div>':'')+
+ '<div class="cols"><section class="box"><div class="tag">01 · Réviser</div><h2>Choisir une série</h2><label>Thème<select id="topic">'+menu+'</select></label><p class="fine sep">'+progress(s)+' questions traitées dans cette série.</p><div class="actions">'+btn('practice','S’entraîner','primary')+btn('read','Corrigé')+btn('cards','4 cartes de rappel')+'</div></section>'+
+ '<section class="box"><div class="tag">02 · Se tester</div><h2>Examen blanc</h2><label>Programme<select id="scope"><option value="all">Toutes les sections</option><option value="one">Série '+s.key+'</option>'+sectionOptions+'</select></label>'+
+ '<div class="cols"><label>Questions<select id="size"><option>10</option><option selected>20</option><option>40</option><option>60</option><option value="354">Toutes</option></select></label><label>Minutes · 0 sans limite<input type="number" min="0" max="480" step="1" value="30" id="mins"></label></div>'+
+ '<div class="actions">'+btn('exam','Commencer','primary')+'</div><p class="fine sep">Tirage sans doublon, limité au nombre de questions disponibles. Corrigé à la fin.</p></section></div>'+
+ '<section class="box"><div class="tag">03 · Consolider</div><div class="row"><h2>Mes erreurs</h2>'+btn('mistakes','Reprendre les erreurs ('+n+')')+'</div><p class="fine">La dernière réponse donnée à chaque question détermine les erreurs à revoir.</p>'+
+ (history?'<details class="gap"><summary>Derniers examens blancs</summary>'+history+'</details>':'')+'</section>'+
+ '<details class="box"><summary>Voir les 24 séries</summary><div class="grid">'+details+'</div></details>'+importField+
+ '<div class="actions">'+btn('reset','Effacer ma progression')+'</div>');
+ $('topic').onchange=e=>choose(e.target.value);
+ if($('load'))$('load').onchange=loadBank;
+}
+function choose(key){memory.key=key;save();home()}
+function cards(i){
+ current=i;const s=series(),card=s.cards[i];
+ show('<div class="box question"><div class="row">'+btn('home','← Sommaire')+'<span class="tag">'+s.key+' · Carte '+(i+1)+' / 4</span></div><h2>'+esc(card[0])+'</h2><details><summary>Révéler la réponse</summary><div class="good"><b>'+esc(card[1])+'</b><p>'+esc(card[2])+'</p></div><div class="actions">'+btn('known','Acquis','primary')+btn('again','À revoir')+'</div></details><div class="actions">'+btn('card','Précédente','',(i+3)%4)+btn('card','Suivante','',(i+1)%4)+'</div></div>');
+}
+function start(list,exam=false,minutes=0,label=''){
+ if(!list.length){$('err').textContent='Aucune erreur à reprendre pour le moment.';return}
+ active={list,exam,label,answers:{},i:0,until:minutes?Date.now()+minutes*60000:0};
+ if(exam){memory.exam=active;save()}run();
+}
+function exam(){
+ const scope=$('scope').value;const mins=$('mins').valueAsNumber;
+ if(!Number.isInteger(mins)||mins<0||mins>480){$('mins').reportValidity();$('err').textContent='Choisis une durée entière de 0 à 480 minutes.';return}
+ const selected=sets.filter(s=>scope==='all'||(scope==='one'?s===series():scope===s.tag));
+ const list=randomize(selected.flatMap(ids)).slice(0,+$('size').value);
+ const launch=()=>start(list,true,mins,scope==='all'?'Toutes les sections':scope==='one'?series().key:chapters[scope]);
+ if(memory.exam)ask('Remplacer l’épreuve en cours ?','Les réponses de cette épreuve non terminée seront perdues.',launch);else launch();
+}
+function resume(){active=memory.exam;run()}
+function run(){clearInterval(timer);if(active.until&&Date.now()>=active.until){finish(true);return}draw();
+ if(active.until)timer=setInterval(()=>{if(Date.now()>=active.until)finish(true);else if($('clock'))$('clock').textContent=left()},500)}
+function left(){return active.until?timeText(Math.max(0,Math.ceil((active.until-Date.now())/1000))):''}
+function correction(q,a){
+ const full=q.options.length>2,chosen=a!=null;
+ const style=q.note?'neutral':!chosen?'reason':a===q.a?'good':'bad';
+ const verdict=q.note?'Hors barème · Repère':!chosen?'Réponse':a===q.a?'Bonne réponse':'Réponse attendue';
+ const label=k=>(full?'ABCD'[k]+' · ':'')+esc(q.options[k]);
+ const lines=q.reasons?q.options.map((opt,j)=>{
+  let e=q.note?(j===q.a?'Repère':'Autre choix'):j===q.a?'Correcte':q.partial?.includes(j)?'Incomplète':'Incorrecte';
+  return '<div class="'+(j===q.a?(q.note?'neutral':'good'):a===j?'bad':'reason')+'"><b>'+label(j)+'</b> · '+e+(a===j?' · Ton choix':'')+'<p>'+esc(q.reasons[j])+'</p></div>'
+ }).join(''):'';
+ return '<div class="'+style+'"><b>'+verdict+' · '+label(q.a)+'</b>'+(chosen&&a!==q.a?'<p>Ton choix · '+label(a)+'</p>':'')+(!q.reasons||!q.short&&personal?'<p>'+esc(q.why)+'</p>':'')+'</div>'+lines;
+}
+function draw(){
+ const r=active,id=r.list[r.i],q=questions[id],a=r.answers[id],picked=a!=null;
+ const choices=q.options.map((o,j)=>'<button data-do="answer" data-arg="'+j+'" class="option" aria-pressed="'+(a===j)+'"><b>'+(q.options.length>2?'ABCD'[j]:j?'F':'V')+'</b>'+esc(o)+'</button>').join('');
+ const options=r.list.map((k,i)=>'<option value="'+i+'" '+(i===r.i?'selected':'')+'>'+(i+1)+' / '+r.list.length+(r.answers[k]!=null?' ✓':'')+'</option>').join('');
+ show('<div class="question"><div class="row">'+btn('home',r.exam?'Quitter et reprendre':'← Sommaire')+'<b class="clock" id="clock">'+left()+'</b><select class="sidenav" id="jump" aria-label="Question">'+options+'</select></div><div class="box"><div class="row"><span class="tag">'+q.key+' · '+(r.exam?'Examen blanc':'Entraînement')+'</span><span class="fine">'+Object.keys(r.answers).length+' / '+r.list.length+' réponses</span></div>'+
+ '<progress value="'+Object.keys(r.answers).length+'" max="'+r.list.length+'"></progress><h2>'+esc(q.text)+'</h2>'+
+ (picked&&!r.exam?correction(q,a):choices)+'<div class="actions">'+(r.i?btn('prev','Précédente'):'')+(r.i+1<r.list.length?btn('next','Suivante →','primary'):'')+btn('end',r.exam?'Rendre ma copie':'Voir le bilan',r.i+1===r.list.length?'primary':'')+'</div>'+
+ (r.exam?'<p class="fine sep">Tu peux modifier tes réponses jusqu’à la remise. Un point par bonne réponse. Une question laissée vide vaut zéro.</p>':'')+'</div></div>');
+ $('jump').onchange=e=>move(+e.target.value);
+}
+function move(i){active.i=i;if(active.exam)save();draw()}
+function answer(i){const r=active;if(r.until&&Date.now()>=r.until){finish(true);return}
+ const id=r.list[r.i];r.answers[id]=i;
+ if(!r.exam)memory.scores[id]=i;save();draw();
+}
+function finish(timeout=false){
+ clearInterval(timer);$('confirm').close();
+ const r=active;
+ if(r.exam){
+  Object.assign(memory.scores,r.answers);memory.exam=null;
+  memory.history.unshift({...asScore(r.list,r.answers),date:new Date().toLocaleDateString('fr-FR'),label:r.label});
+  memory.history=memory.history.slice(0,10);
+ }
+ save();active=null;review(r.list,r.answers,timeout);
+}
+function review(list,answers,timeout=false){
+ const quiz=answers!=null, stats=asScore(list,answers||{}),retry=quiz?list.filter(n=>!questions[n].note&&answers[n]!==questions[n].a):[];
+ current=retry;
+ const title=quiz?(timeout?'Temps écoulé · ':'Bilan · ')+stats.good+' / '+stats.total:'Corrigé de la série '+series().key;
+ const info=quiz?'<p>'+stats.miss+' incorrectes · '+stats.blank+' sans réponse · '+stats.notes+' hors barème</p>':'';
+ const controls='<div class="actions">'+btn('home','← Sommaire')+(retry.length?btn('retry','Refaire les questions manquées','primary'):'')+(!quiz&&sets.indexOf(series())+1<sets.length?btn('after','Série suivante →','primary'):'')+btn('print','Imprimer')+'</div>';
+ const rows=list.map((n,j)=>{const q=questions[n];return '<article class="box"><span class="tag">'+q.key+' · '+(j+1)+' / '+list.length+(personal?' · N° d’origine '+n:'')+'</span><h3 class="sep">'+esc(q.text)+'</h3>'+(quiz&&answers[n]==null?'<p class="fine">Sans réponse</p>':'')+correction(q,answers?.[n])+'</article>'}).join('');
+ show('<div class="question"><div class="intro"><h2>'+title+'</h2>'+info+controls+'</div><div id="review">'+rows+'</div>'+controls+'</div>');
+}
+async function loadBank(e){
+ try{
+  const f=e.target.files[0];if(!f||f.size>3000000)throw Error();
+  const t=await f.text(),raw=t.trim().startsWith('{')?t:t.split('const data=')[1].split(';\nconst $=')[0];
+  const input=JSON.parse(raw).sets;if(input.length!==24)throw Error();
+  const seen=new Set();
+  const arr=base.map((s,i)=>{
+   const group=input[i];if(group.key!==s.key||group.items.length!==s.items.length)throw Error();
+   const items=group.items.map(q=>{
+    const len=s.tag==='VF'?2:4;
+    if(!Number.isInteger(q.id)||q.id<1||q.id>354||seen.has(q.id)||typeof q.text!=='string'||typeof q.why!=='string'||!Array.isArray(q.options)||q.options.length!==len||q.options.some(t=>typeof t!=='string')||!Number.isInteger(q.a)||q.a<0||q.a>=len)throw Error();
+    if(len===4&&(!Array.isArray(q.reasons)||q.reasons.length!==4||q.reasons.some(t=>typeof t!=='string')))throw Error();
+    seen.add(q.id);
+    return {id:q.id,text:q.text,why:q.why,a:q.a,note:!!q.note,short:!!q.short,partial:Array.isArray(q.partial)?q.partial:[],options:q.options,reasons:len===4?q.reasons:null};
+   });
+   return {...s,items};
+  });
+  install(arr,true);
+ }catch{$('err').textContent='Format non reconnu. Choisis le fichier HTML du parcours intégral TED001 de 354 questions.'}
+}
+$('page').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-do]');if(!b)return;
+ const x=b.dataset.arg;
+ switch(b.dataset.do){
+ case 'choose':choose(x);break;
+ case 'home':home();break;
+ case 'practice':start(ids(series()));break;
+ case 'read':review(ids(series()));break;
+ case 'cards':cards(0);break;
+ case 'card':cards(+x);break;
+ case 'known':case 'again':{
+  const key=memory.key+'-'+current;if(b.dataset.do==='known')memory.cards[key]=1;else delete memory.cards[key];
+  save();if(current===3)home();else cards(current+1);break}
+ case 'exam':exam();break;
+ case 'resume':resume();break;
+ case 'answer':answer(+x);break;
+ case 'next':move(active.i+1);break;
+ case 'prev':move(active.i-1);break;
+ case 'end':{const todo=active.list.length-Object.keys(active.answers).length;
+  if(active.exam||todo)ask('Terminer cette session ?',todo+' question(s) sans réponse. La correction sera affichée.',()=>finish());else finish();break}
+ case 'retry':start(current);break;
+ case 'mistakes':start(errors());break;
+ case 'after':memory.key=sets[sets.indexOf(series())+1].key;save();review(ids(series()));break;
+ case 'print':window.print();break;
+ case 'default':install(base,false);break;
+ case 'reset':ask('Effacer la progression ?', 'Les notes, les cartes acquises et l’épreuve en cours seront effacées pour cette banque.',()=>{memory=empty();save();home()});break;
+ }
+});
+install(base,original);
+</script></body></html>
