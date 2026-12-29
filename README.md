@@ -2,11 +2,11 @@
 
 **354 exercices en français · 24 séries · 96 cartes de rappel**
 
-[Télécharger l’application autonome](https://github.com/mrrabeagithub/CNAM-TEDT001/raw/refs/heads/main/index.html) · [Reprendre à la série A3](series/A3.md) · [Fiches de rappel](FICHES.md) · [Formules et unités](FORMULES.md)
+[Accueil TED001](https://mrrabeagithub.github.io/CNAM-TED001/) · [Application hors connexion](entrainement.html) · [Reprendre à la série A3](series/A3.md) · [Fiches de rappel](FICHES.md) · [Formules et unités](FORMULES.md)
 
 ## Commencer en une minute
 
-Ouvre le fichier [index.html](index.html) avec le bouton **Download raw file** de GitHub, puis lance le fichier téléchargé dans un navigateur. Tout le parcours fonctionne hors connexion. Pour travailler directement sur GitHub, choisis une série dans le tableau et déplie les corrections après avoir répondu.
+Depuis le site, clique sur **Télécharger pour réviser hors connexion**. Sur GitHub, ouvre le fichier [entrainement.html](entrainement.html) avec le bouton **Download raw file** de GitHub, puis lance le fichier téléchargé dans un navigateur. Tout le parcours fonctionne hors connexion. Pour travailler directement sur GitHub, choisis une série dans le tableau et déplie les corrections après avoir répondu.
 
 | Objectif | Action |
 |---|---|
@@ -69,7 +69,7 @@ Si tu disposes du fichier **Parcours interactif intégral** de TED001, ouvre **U
 
 ## Contenu et vérification
 
-Les exercices sont modifiables dans `src/`. Les deux commandes ci-dessous utilisent uniquement la bibliothèque standard de Python 3.11 ou plus récent. La première reconstruit le HTML et les 24 séries Markdown. La seconde contrôle les énoncés, les réponses, les corrigés, les liens et la cohérence du fichier autonome.
+Les exercices sont modifiables dans `src/`. Les deux commandes ci-dessous utilisent uniquement la bibliothèque standard de Python 3.11 ou plus récent. La première reconstruit le site, l’application et les 24 séries Markdown. La seconde contrôle les énoncés, les réponses, les corrigés, les liens et la cohérence du fichier autonome.
 
 ```sh
 python3 outils/construire.py

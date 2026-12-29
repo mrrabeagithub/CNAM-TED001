@@ -32,7 +32,7 @@ progress{accent-color:var(--green);height:12px;width:100%;display:block;margin:1
 @media(max-width:720px){.cols{display:block}.box,.intro{padding:17px}.intro:after{opacity:.28}header>div{gap:4px;padding:12px 0}main{padding-top:12px}.sidenav{max-width:124px}.option{padding:12px 9px}.row{gap:7px}.actions button{flex:auto}}
 @media print{header,.actions,button,footer,select,#err{display:none!important}main{width:100%;padding:0}body{background:white;font-size:11pt}.box{padding:12px;border:none;border-top:1px solid #aaa;border-radius:0}.reason,.good,.bad,.neutral{padding:4px;margin-top:3px}}
 </style></head>
-<body><header><div><b>TED001　/　Transition écologique</b><small id="bankName"></small></div></header>
+<body><header><div><a id="portail" hidden style="color:white" href="./">← Accueil</a><b>TED001　/　Transition écologique</b><small id="bankName"></small></div></header>
 <main><div id="page"></div><p role="alert" id="err"></p></main>
 <footer>Révision indépendante du cours. Ce corrigé pédagogique et le barème d’entraînement ne sont pas officiels. <span id="saveInfo"></span></footer>
 <dialog id="confirm"><h3 id="confirmTitle"></h3><p class="gap" id="confirmBody"></p><div class="actions"><button id="cancel">Annuler</button><button class="primary" id="yes">Confirmer</button></div></dialog>
@@ -206,4 +206,20 @@ $('page').addEventListener('click',e=>{
  }
 });
 install(base,original);
+$('portail').hidden = location.protocol === 'file:';
+const params=new URLSearchParams(location.search);
+const target=sets.find(s=>s.key===params.get('serie'));
+if(target){
+ memory.key=target.key;
+ home();
+ switch(params.get('mode')){
+ case 'exercices': start(ids(target)); break;
+ case 'corriges': review(ids(target)); break;
+ case 'cartes': cards(0); break;
+ }
+}
+if(params.get('mode')==='examen'){
+ $('scope').closest('section').scrollIntoView({block:'center'});
+ $('scope').focus({preventScroll:true});
+}
 </script></body></html>

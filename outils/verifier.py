@@ -26,7 +26,7 @@ for md in [*ROOT.glob("*.md"),*ROOT.glob("series/*.md")]:
 with TemporaryDirectory() as tmp:
     out=Path(tmp)/"test.html"
     write_app(data,out)
-    assert out.read_bytes()==(ROOT/"index.html").read_bytes()
+    assert out.read_bytes()==(ROOT/"entrainement.html").read_bytes()
     html=out.read_text(encoding="utf-8")
     assert "drive.google." not in html and "@@BANK@@" not in html
 print("OK · 24 séries · 354 exercices · 96 cartes · liens et fichier autonome vérifiés")

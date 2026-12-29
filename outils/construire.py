@@ -105,5 +105,8 @@ def write_lessons(info):
 if __name__ == "__main__":
     cards = cardset()
     write_lessons(cards)
-    write_app(cards, ROOT / "index.html")
+    write_app(cards, ROOT / "entrainement.html")
     print("24 séries, 354 exercices, 96 rappels")
+
+    from portail import build
+    build(cards)
