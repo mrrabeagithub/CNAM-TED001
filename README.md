@@ -2,7 +2,7 @@
 
 **354 exercices en français · 24 séries · 96 cartes de rappel**
 
-[Accueil TED001](https://mrrabeagithub.github.io/CNAM-TED001/) · [Application hors connexion](entrainement.html) · [Reprendre à la série A3](series/A3.md) · [Fiches de rappel](FICHES.md) · [Formules et unités](FORMULES.md)
+[Accéder aux 24 séries sur GitHub](#parcours-par-thème) · [Accueil TED001](https://mrrabeagithub.github.io/CNAM-TED001/) · [Application hors connexion](entrainement.html) · [Reprendre à la série A3](series/A3.md) · [Fiches de rappel](FICHES.md) · [Formules et unités](FORMULES.md)
 
 ## Commencer en une minute
 
