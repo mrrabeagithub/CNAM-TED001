@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cnam TED001 — Fiche Interactive Chapitre 5 : Biodiversité & Limites Planétaires</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            bio: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      section { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== EN-TÊTE COLLANT & SUIVI DE SCORE ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-bio-800 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
+            CH5
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+              Cnam Liban — TED001 <span class="hidden sm:inline font-normal text-slate-500">| Chapitre 5</span>
+            </h1>
+            <p class="text-xs text-slate-500">Biodiversité, Services Écosystémiques, Liban &amp; 9 Limites Planétaires</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="bg-bio-50 border border-bio-200 rounded-xl px-3 py-1.5 flex items-center gap-2">
+            <span class="text-xs font-medium text-bio-800">Score :</span>
+            <span id="global-score-text" class="text-sm font-extrabold text-bio-900">0 / 50</span>
+            <span id="global-percent-badge" class="text-xs font-bold px-2 py-0.5 rounded-lg bg-bio-700 text-white">0%</span>
+          </div>
+          <button id="btn-print" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
+            Imprimer / PDF
+          </button>
+          <button id="btn-reset-request" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition cursor-pointer">
+            Réinitialiser
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre de progression -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="global-progress-bar" class="h-full bg-gradient-to-r from-bio-600 to-purple-600 transition-all duration-500 rounded-full" style="width: 0%;"></div>
+        </div>
+        <span id="global-answered-text" class="text-xs font-medium text-slate-500 whitespace-nowrap">0/5 modules</span>
+      </div>
+
+      <!-- Navigation rapide -->
+      <nav class="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1 text-xs" aria-label="Modules Chapitre 5">
+        <a href="#module-1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-bio-100 hover:text-bio-800 font-medium text-slate-700 whitespace-nowrap transition">1. Services &amp; Chiffres</a>
+        <a href="#module-2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-bio-100 hover:text-bio-800 font-medium text-slate-700 whitespace-nowrap transition">2. Extinction &amp; Exemples</a>
+        <a href="#module-3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-bio-100 hover:text-bio-800 font-medium text-slate-700 whitespace-nowrap transition">3. 9 Limites Planétaires</a>
+        <a href="#module-4" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-bio-100 hover:text-bio-800 font-medium text-slate-700 whitespace-nowrap transition">4. Vrai / Faux</a>
+        <a href="#module-5" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-bio-100 hover:text-bio-800 font-medium text-slate-700 whitespace-nowrap transition">5. Rédaction</a>
+        <a href="#bilan-section" class="px-3 py-1.5 rounded-lg bg-bio-50 hover:bg-bio-100 font-semibold text-bio-800 whitespace-nowrap transition">Bilan Final</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== NOTIFICATIONS TOAST ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print" aria-live="polite"></div>
+
+  <!-- ==================== MODALE DE RÉINITIALISATION (SANS CONFIRM) ==================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 no-print" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6">
+      <h2 class="text-lg font-bold text-slate-900">Réinitialiser la fiche du Chapitre 5 ?</h2>
+      <p class="mt-2 text-sm text-slate-600">Toutes vos réponses, vos classifications et votre score seront remis à zéro.</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="btn-reset-cancel" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition cursor-pointer">Annuler</button>
+        <button id="btn-reset-confirm" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl bg-rose-600 text-white hover:bg-rose-700 transition cursor-pointer">Oui, réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONTENU PRINCIPAL ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8 flex-1">
+
+    <!-- BANNIÈRE D'INTRODUCTION -->
+    <section class="bg-gradient-to-br from-bio-900 via-emerald-900 to-purple-950 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full text-bio-100">
+            Préparation Examen — Cnam TED001 (Chapitre 5)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Fiche Interactive : Biodiversité, Services Écosystémiques &amp; Limites Planétaires
+          </h2>
+          <p class="text-sm sm:text-base text-bio-100/95 leading-relaxed">
+            Évaluez votre maîtrise sur les <strong>3 niveaux de biodiversité</strong>, les <strong>4 catégories de services écosystémiques</strong>, la <strong>6<sup>e</sup> extinction et les espèces invasives</strong> (dont le Liban), et le <strong>cadre complet des 9 limites planétaires</strong>.
+          </p>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 shrink-0">
+          <p class="font-semibold text-white">Barème (50 points) :</p>
+          <p class="text-bio-100">• Module 1 : Services &amp; Ordres de grandeur (<strong>10 pts</strong>)</p>
+          <p class="text-bio-100">• Module 2 : 6<sup>e</sup> extinction &amp; Exemples clés (<strong>10 pts</strong>)</p>
+          <p class="text-bio-100">• Module 3 : Atelier 9 Limites Planétaires (<strong>12 pts</strong>)</p>
+          <p class="text-bio-100">• Module 4 : Vrai / Faux Annales (<strong>12 pts</strong>)</p>
+          <p class="text-bio-100">• Module 5 : Questions rédigées (<strong>6 pts</strong>)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 1 : SERVICES ÉCOSYSTÉMIQUES & ORDRES DE GRANDEUR                -->
+    <!-- ====================================================================== -->
+    <section id="module-1" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-bio-700">Module 1 • Fondamentaux &amp; Services</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Classification des Services Écosystémiques &amp; Chiffres clés</h3>
+        </div>
+        <span id="score-m1" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 10 pts</span>
+      </div>
+
+      <!-- 1A : Classification 4 catégories de services (6 pts) -->
+      <div class="mt-5">
+        <p class="text-sm font-bold text-slate-900 mb-3">
+          1A. Classez chaque exemple dans sa catégorie exacte de service écosystémique (Approvisionnement, Régulation, Soutien ou Culturel) (6 pts) :
+        </p>
+        <div id="m1-services-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- 1B : Chiffres clés Biomasse & Liban (4 pts) -->
+      <div class="mt-6 pt-5 border-t border-slate-100">
+        <p class="text-sm font-bold text-slate-900 mb-3">1B. Complétez les ordres de grandeur du cours (Biomasse, CDB &amp; Liban) (4 pts) :</p>
+        <div class="space-y-3 text-sm leading-7 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <p>
+            <strong>1. Biomasse des mammifères (Bar-On et al.) :</strong> Sur Terre, la masse des mammifères se répartit en 60 % bétail, 36 % humains, et seulement
+            <select id="q1-1" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-bio-500">
+              <option value="">-- choisir --</option>
+              <option value="4pct">4 % de mammifères sauvages</option>
+              <option value="25pct">25 % de mammifères sauvages</option>
+              <option value="50pct">50 % de mammifères sauvages</option>
+            </select>.
+          </p>
+          <p>
+            <strong>2. Constructions humaines vs. Biomasse :</strong> La masse de nos bâtiments et infrastructures (<strong>1 100 Gt</strong>) dépasse la biomasse vivante entière (~900 Gt végétation), et la masse du plastique (<strong>8 Gt</strong>) vaut
+            <select id="q1-2" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-bio-500">
+              <option value="">-- choisir --</option>
+              <option value="2x">le double de la biomasse animale totale (4 Gt)</option>
+              <option value="half">la moitié de la biomasse animale</option>
+              <option value="tenth">un dixième de la biomasse animale</option>
+            </select>.
+          </p>
+          <p>
+            <strong>3. Origine &amp; Convention :</strong> Le terme <em>biodiversité</em> a été inventé en 1985 par Walter G. Rosen, et la Convention sur la Diversité Biologique (CDB) a été adoptée en
+            <select id="q1-3" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-bio-500">
+              <option value="">-- choisir --</option>
+              <option value="1992">1992 au Sommet de Rio de Janeiro</option>
+              <option value="1951">1951 par l'OMM</option>
+              <option value="2015">2015 à l'Accord de Paris</option>
+            </select>.
+          </p>
+          <p>
+            <strong>4. Hotspot du Liban :</strong> Le Liban recense <strong>2 600 espèces végétales vasculaires</strong> (dont &gt;300 endémiques), <strong>573 espèces d'abeilles</strong> et un réseau national de
+            <select id="q1-4" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-bio-500">
+              <option value="">-- choisir --</option>
+              <option value="26zip">26 ZIP (16 au Mont-Liban + 10 Côte/Békaa/Anti-Liban)</option>
+              <option value="5zip">5 ZIP uniquement sur la côte</option>
+              <option value="100zip">100 ZIP dans le désert</option>
+            </select>.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <button id="btn-check-m1" type="button" class="px-5 py-2.5 rounded-xl bg-bio-700 hover:bg-bio-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Vérifier le Module 1
+        </button>
+        <div id="feedback-m1" class="text-sm font-medium hidden"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 2 : 6e EXTINCTION, CAUSES & EXEMPLES MARQUANTS DU COURS         -->
+    <!-- ====================================================================== -->
+    <section id="module-2" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-bio-700">Module 2 • Érosion &amp; Interdépendances</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Les 5 causes du déclin &amp; Exemples emblématiques</h3>
+        </div>
+        <span id="score-m2" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 10 pts</span>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button id="tab-m2a" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-bio-700 text-white transition cursor-pointer">
+          2A. Les 5 causes de la 6e extinction (5 pts)
+        </button>
+        <button id="tab-m2b" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+          2B. Études de cas : Baleines, Guêpes, Liban &amp; Santé (5 pts)
+        </button>
+      </div>
+
+      <p class="mt-3 text-xs sm:text-sm text-slate-600">
+        <strong>Consigne :</strong> Cliquez sur un élément à gauche, puis associez-le à sa description ou son chiffre clé à droite.
+      </p>
+
+      <div id="panel-m2a" class="mt-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div id="m2a-terms" class="space-y-2.5"></div>
+          <div id="m2a-defs" class="space-y-2.5"></div>
+        </div>
+        <div id="m2a-feedback" class="mt-4 text-sm font-medium hidden"></div>
+      </div>
+
+      <div id="panel-m2b" class="mt-4 hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div id="m2b-terms" class="space-y-2.5"></div>
+          <div id="m2b-defs" class="space-y-2.5"></div>
+        </div>
+        <div id="m2b-feedback" class="mt-4 text-sm font-medium hidden"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 3 : ATELIER INTERACTIF DES 9 LIMITES PLANÉTAIRES                -->
+    <!-- ====================================================================== -->
+    <section id="module-3" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-700">Module 3 • Cadre Stockholm Resilience Centre (2023)</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Atelier : Statuts et Seuils des 9 Limites Planétaires</h3>
+        </div>
+        <span id="score-m3" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 12 pts</span>
+      </div>
+
+      <!-- 3A : Statut 2023 des 9 limites (6 pts : on en teste 6 clés couvrant les 3 zones) -->
+      <div class="mt-5">
+        <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4 mb-4 text-xs sm:text-sm text-purple-950">
+          <strong>Rappel (Richardson et al., 2023) :</strong> Sur les 9 limites planétaires, <strong>6 sont déjà dépassées</strong>, <strong>1 est proche de la frontière</strong> (en passe d'être la 7<sup>e</sup> en 2024) et <strong>2 restent dans la zone de sécurité</strong>.
+        </div>
+        <p class="text-sm font-bold text-slate-900 mb-3">
+          3A. Indiquez le statut exact (2023) de chacune de ces 6 limites planétaires (6 pts) :
+        </p>
+        <div id="m3-status-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- 3B : Seuils & Valeurs actuelles (6 pts) -->
+      <div class="mt-6 pt-5 border-t border-slate-100">
+        <p class="text-sm font-bold text-slate-900 mb-3">3B. Associez chaque limite à ses valeurs exactes (seuil proposé vs. valeur actuelle du cours) (6 pts) :</p>
+        <div id="m3-thresholds-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <button id="btn-check-m3" type="button" class="px-5 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Vérifier les Limites Planétaires (Module 3)
+        </button>
+        <div id="feedback-m3" class="text-sm font-medium hidden"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 4 : VRAI / FAUX — ANNALES CNAM LIBAN                            -->
+    <!-- ====================================================================== -->
+    <section id="module-4" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-bio-700">Module 4 • Entraînement Examen</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Vrai ou Faux : Pièges du Chapitre 5 &amp; Annales Cnam</h3>
+        </div>
+        <span id="score-m4" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 12 pts</span>
+      </div>
+
+      <p class="mt-4 text-sm text-slate-600">
+        Cliquez sur <strong>VRAI</strong> ou <strong>FAUX</strong>. Plusieurs questions proviennent directement des exemples d'examen TED001.
+      </p>
+
+      <div id="m4-questions-list" class="mt-5 space-y-3"></div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 5 : QUESTIONS RÉDACTIONNELLES D'EXAMEN                          -->
+    <!-- ====================================================================== -->
+    <section id="module-5" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-bio-700">Module 5 • Rédaction Type Examen</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Questions ouvertes à fort potentiel d'examen (auto-évaluation)</h3>
+        </div>
+        <span id="score-m5" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 6 pts</span>
+      </div>
+
+      <p class="mt-4 text-sm text-slate-600">
+        Rédigez votre réponse structurée, consultez le corrigé type, puis cochez les critères validés.
+      </p>
+
+      <div id="m5-open-questions" class="mt-5 space-y-5"></div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- BILAN FINAL & DIAGNOSTIC                                               -->
+    <!-- ====================================================================== -->
+    <section id="bilan-section" class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md scroll-mt-36">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-700">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-bio-400">Tableau de bord — Chapitre 5</span>
+          <h3 class="text-2xl font-extrabold mt-1">Bilan de maîtrise : Biodiversité &amp; Limites Planétaires</h3>
+        </div>
+        <div class="text-left md:text-right">
+          <div id="bilan-level-badge" class="inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-slate-700 text-slate-200">
+            En cours d'évaluation
+          </div>
+          <p id="bilan-total-label" class="text-xs text-slate-400 mt-1">0 / 50 points validés (0%)</p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-5 gap-3" id="bilan-module-cards"></div>
+
+      <div class="mt-6 bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+        <h4 class="text-sm font-bold text-bio-300 mb-2">Notions prioritaires à revoir avant l'examen :</h4>
+        <ul id="bilan-recommendations" class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+          <li>Complétez les modules ci-dessus pour générer automatiquement votre diagnostic personnalisé.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center text-xs text-slate-400 py-6 border-t border-slate-200 bg-white no-print">
+    Cnam Liban — TED001 (Chapitre 5 : Biodiversité et Limites Planétaires) • Fiche interactive de révision en français
+  </footer>
+
+  <!-- ==================== SCRIPT INTERACTIF ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. DONNÉES PÉDAGOGIQUES (100% conformes au PDF Ch. 5 & Annales)
+         ===================================================================== */
+
+      // Module 1A : Services écosystémiques (6 pts)
+      const M1_SERVICES = [
+        { id: 'sv1', label: 'Nourriture, eau potable, bois et médicaments (aspirine, antibiotiques)', answer: 'Approvisionnement', info: 'Biens matériels prélevés dans la nature.' },
+        { id: 'sv2', label: 'Photosynthèse, formation des sols et cycles des nutriments', answer: 'Soutien', info: 'Processus de base qui rendent possibles tous les autres services.' },
+        { id: 'sv3', label: 'Pollinisation des cultures, filtration de l\'eau et régulation du climat', answer: 'Régulation', info: 'Processus naturels qui maintiennent les équilibres et protègent des risques.' },
+        { id: 'sv4', label: 'Écotourisme, randonnée, identité culturelle (ex. Cèdre du Liban) et bien-être spirituel', answer: 'Culturel', info: 'Avantages intangibles, esthétiques, récréatifs et spirituels.' },
+        { id: 'sv5', label: 'Modération des inondations par les zones humides et contrôle des parasites', answer: 'Régulation', info: 'Atténuation des événements extrêmes et régulation biologique.' },
+        { id: 'sv6', label: 'Matières premières et ressources énergétiques issues de la biomasse', answer: 'Approvisionnement', info: 'Flux de biens matériels fournis par les écosystèmes.' }
+      ];
+
+      // Module 1B : Ordres de grandeur (4 pts)
+      const M1B_ANSWERS = {
+        'q1-1': { expected: '4pct', label: 'Biomasse mammifères : 60 % bétail, 36 % humains, 4 % sauvages' },
+        'q1-2': { expected: '2x', label: 'Plastique (8 Gt) = 2× la biomasse animale (4 Gt) ; constructions = 1100 Gt' },
+        'q1-3': { expected: '1992', label: 'Convention sur la Diversité Biologique (Rio, 1992)' },
+        'q1-4': { expected: '26zip', label: 'Liban : 2 600 plantes vasculaires, >300 endémiques, 26 ZIP' }
+      };
+
+      // Module 2A : Les 5 causes de la 6e extinction (5 pts)
+      const M2A_PAIRS = [
+        { id: 'e1', term: '1. Conversion des milieux', def: '200 millions ha de forêts coupées en 40 ans, 75 % des zones humides disparues et fragmentation par les routes.' },
+        { id: 'e2', term: '2. Prélèvements / Surexploitation', def: '33 % des stocks de poissons surexploités, extraction de bois +45 % depuis 1970, trafic de >500 M d\'animaux/an.' },
+        { id: 'e3', term: '3. Changement climatique', def: 'Dysfonctionnements d\'écosystèmes entiers, incendies ; la déforestation réduit aussi les précipitations en chaîne.' },
+        { id: 'e4', term: '4. Pollution', def: '5 millions de tonnes/an de pesticides (1000× plus toxiques) et plus de 40 000 molécules de synthèse.' },
+        { id: 'e5', term: '5. Espèces exotiques envahissantes', def: '3 500 espèces envahissantes (+70 % depuis 1970), coût ~400 milliards $/an (4 ‰ PIB mondial), diffusées par les transports.' }
+      ];
+
+      // Module 2B : Études de cas marquantes (5 pts)
+      const M2B_PAIRS = [
+        { id: 'k1', term: 'Ailanthus altissima (Liban)', def: 'Arbre envahissant sur la côte libanaise et à Beyrouth libérant des substances allélopathiques qui étouffent les plantes indigènes.' },
+        { id: 'k2', term: 'Baleines (« Whale pump »)', def: 'Ingénieurs de puits de carbone fertilisant le phytoplancton (absorbe ~1/3 du CO₂ anthropique et produit 50 % de notre O₂).' },
+        { id: 'k3', term: 'Guêpes sociales (Polistes)', def: 'Pollinisatrices qui hébergent la levure Saccharomyces cerevisiae en hiver et la transmettent au raisin (vinification).' },
+        { id: 'k4', term: 'Cycle de l\'azote & Mycorhizes', def: 'Bactéries fixatrices (nodules de légumineuses) rendant N₂ assimilable et filaments de champignons symbiotiques sur les racines.' },
+        { id: 'k5', term: 'Santé humaine & Maladies', def: '25 % de notre santé dépend de l\'environnement ; depuis 2000, 1 nouvelle maladie émergente apparaît tous les 14 à 16 mois (×10).' }
+      ];
+
+      // Module 3A : Statuts 2023 des limites planétaires (6 pts)
+      const M3A_STATUS = [
+        { id: 'lp1', name: 'Dérèglement climatique', answer: 'depassee', info: 'Dépassée (417 ppm CO₂ vs seuil 350 ppm).' },
+        { id: 'lp2', name: 'Intégrité de la biosphère (Biodiversité)', answer: 'depassee', info: 'Dépassée (100–1000 E/MEA vs seuil 10 ; 30 % biomasse vs 20 %).' },
+        { id: 'lp3', name: 'Cycles biogéochimiques (Azote & Phosphore)', answer: 'depassee', info: 'Dépassée (150 MT N vs 62–82 ; 22 MT P vs 11).' },
+        { id: 'lp4', name: 'Acidification des océans', answer: 'proche', info: 'Proche de la frontière en 2023 (84 % aragonite vs seuil 80 %), en passe d\'être la 7e dépassée en 2024.' },
+        { id: 'lp5', name: 'Appauvrissement de l\'ozone stratosphérique', answer: 'sure', info: 'Dans la zone de sécurité (280–285 UD vs seuil ≥ 275 UD).' },
+        { id: 'lp6', name: 'Charge atmosphérique en aérosols', answer: 'sure', info: 'Dans la zone de sécurité (seuil global encore à déterminer).' }
+      ];
+
+      // Module 3B : Seuils & Valeurs actuelles clés (6 pts)
+      const M3B_THRESHOLDS = [
+        {
+          id: 'th1',
+          clue: 'Dérèglement climatique (CO₂) : Valeur pré-industrielle = 280 ppm. Quels sont la limite de sécurité et la valeur 2023 ?',
+          expected: 'Seuil : 350 ppm | Actuel : 417 ppm',
+          options: ['Seuil : 350 ppm | Actuel : 417 ppm', 'Seuil : 500 ppm | Actuel : 280 ppm', 'Seuil : 100 ppm | Actuel : 200 ppm']
+        },
+        {
+          id: 'th2',
+          clue: 'Changement d\'usage des sols (% du couvert forestier pré-industriel restant) :',
+          expected: 'Seuil : 75 % | Actuel : 62 %',
+          options: ['Seuil : 75 % | Actuel : 62 %', 'Seuil : 50 % | Actuel : 85 %', 'Seuil : 90 % | Actuel : 92 %']
+        },
+        {
+          id: 'th3',
+          clue: 'Cycles de l\'Azote (N) et du Phosphore (P) rejetés par an (agriculture intensive) :',
+          expected: 'N : 150 MT/an (seuil 62–82) | P : 22 MT/an (seuil 11)',
+          options: [
+            'N : 150 MT/an (seuil 62–82) | P : 22 MT/an (seuil 11)',
+            'N : 10 MT/an (seuil 100) | P : 2 MT/an (seuil 50)',
+            'N : 500 MT/an (seuil 400) | P : 100 MT/an (seuil 90)'
+          ]
+        },
+        {
+          id: 'th4',
+          clue: 'Eau douce : Quels sont les deux indicateurs utilisés pour évaluer cette limite dépassée ?',
+          expected: 'Eau bleue (rivières/nappes : 18,2 %) et Eau verte (humidité des sols : ~15 %)',
+          options: [
+            'Eau bleue (rivières/nappes : 18,2 %) et Eau verte (humidité des sols : ~15 %)',
+            'Eau salée (océans) et glaciers polaires uniquement',
+            'Vapeur stratosphérique et eau en bouteille'
+          ]
+        },
+        {
+          id: 'th5',
+          clue: 'Acidification des océans : Quel minéral (carbonate de calcium) sert à mesurer le seuil de saturation (≥ 80 %, actuel 84 %) ?',
+          expected: 'L\'aragonite',
+          options: ['L\'aragonite', 'Le mercure', 'L\'azote liquide']
+        },
+        {
+          id: 'th6',
+          clue: 'Vision systémique (Slide 55) : Pourquoi planter des monocultures d\'arbres à croissance rapide pour capter du CO₂ est-il une « fausse solution » ?',
+          expected: 'Elle aggrave d\'autres limites : engrais (N), pesticides (pollution) et perte de biodiversité',
+          options: [
+            'Elle aggrave d\'autres limites : engrais (N), pesticides (pollution) et perte de biodiversité',
+            'Parce que les arbres n\'absorbent jamais de CO₂',
+            'Parce que les monocultures détruisent la couche d\'ozone'
+          ]
+        }
+      ];
+
+      // Module 4 : 12 Vrai / Faux issus du cours et des annales Cnam (12 pts)
+      const M4_QUESTIONS = [
+        {
+          id: 'vf1', tag: 'Annale Cnam',
+          statement: 'Les plantes et les bactéries photosynthétiques transforment l\'énergie chimique en énergie solaire.',
+          answer: false,
+          explanation: 'FAUX ! Piège exact des exemples d\'examen : elles transforment l\'énergie SOLAIRE (lumineuse) en énergie CHIMIQUE (glucose).'
+        },
+        {
+          id: 'vf2', tag: 'Annale Cnam',
+          statement: 'Les plantes rejettent dans l\'air une partie de l\'eau absorbée par leurs feuilles, par le biais de la transpiration.',
+          answer: true,
+          explanation: 'VRAI. Affirmation exacte du cours (cycle de l\'eau) et des exemples d\'examen.'
+        },
+        {
+          id: 'vf3', tag: 'Annale Cnam',
+          statement: 'La biodiversité englobe la diversité génétique, la diversité des espèces et la diversité des écosystèmes.',
+          answer: true,
+          explanation: 'VRAI. Ce sont les trois niveaux fondamentaux définis par la Convention sur la Diversité Biologique (Rio, 1992).'
+        },
+        {
+          id: 'vf4', tag: 'Annale Cnam',
+          statement: 'L\'introduction d\'espèces exotiques renforce toujours la stabilité des écosystèmes locaux.',
+          answer: false,
+          explanation: 'FAUX. Les espèces exotiques envahissantes (ex. Ailanthus altissima au Liban) provoquent le déclin/l\'élimination des espèces indigènes et homogénéisent la biodiversité.'
+        },
+        {
+          id: 'vf5', tag: 'Cours Ch. 5',
+          statement: 'L\'Holocène est une époque géologique commencée il y a environ 11 700 ans, marquée par une stabilité climatique favorable aux civilisations.',
+          answer: true,
+          explanation: 'VRAI. L\'objectif des limites planétaires est précisément de maintenir la Terre dans l\'espace sûr de l\'Holocène.'
+        },
+        {
+          id: 'vf6', tag: 'Cours Ch. 5',
+          statement: 'Les deux principales causes des perturbations humaines sur le système Terre (limites planétaires) sont les énergies fossiles et l\'agriculture industrielle.',
+          answer: true,
+          explanation: 'VRAI. Ces deux moteurs de la Grande Accélération (1750–2010) sont explicitement mis en avant dans le cours.'
+        },
+        {
+          id: 'vf7', tag: 'Cours Ch. 5',
+          statement: 'Dans le cadre des 9 limites planétaires (Richardson et al., 2023), toutes les 9 limites sont déjà dépassées.',
+          answer: false,
+          explanation: 'FAUX. En 2023, 6 limites sont dépassées, 1 est proche du seuil (acidification des océans) et 2 restent en zone sûre (ozone stratosphérique et aérosols).'
+        },
+        {
+          id: 'vf8', tag: 'Cours Ch. 5',
+          statement: 'Le phosphore (P) est abondamment présent sous forme gazeuse dans l\'atmosphère, tout comme l\'azote (N₂).',
+          answer: false,
+          explanation: 'FAUX. Le cours précise explicitement que le phosphore est NON présent dans l\'atmosphère : il provient des roches sédimentaires (guano).'
+        },
+        {
+          id: 'vf9', tag: 'Cours Ch. 5',
+          statement: 'La 6e crise d\'extinction actuelle est 100 à 1 000 fois plus rapide que le taux d\'extinction de fond des temps géologiques.',
+          answer: true,
+          explanation: 'VRAI. Le taux actuel atteint 100 à 1 000 E/MEA contre un seuil de sécurité fixé à 10 E/MEA.'
+        },
+        {
+          id: 'vf10', tag: 'Cours Ch. 5',
+          statement: 'La déforestation entraîne généralement une diminution des précipitations régionales, pouvant déclencher une réaction en chaîne.',
+          answer: true,
+          explanation: 'VRAI. Les forêts dépendant des pluies qu\'elles contribuent à recycler, leur disparition accélère l\'assèchement régional.'
+        },
+        {
+          id: 'vf11', tag: 'Cours Ch. 5',
+          statement: 'Le cadre des 9 limites planétaires a été initialement proposé en 2009 par Johan Rockström et le Stockholm Resilience Centre.',
+          answer: true,
+          explanation: 'VRAI. Puis actualisé par Steffen et al. (2015) et Richardson et al. (2023).'
+        },
+        {
+          id: 'vf12', tag: 'Cours Ch. 5',
+          statement: 'Le protocole de Cartagena porte sur la régulation des mouvements transfrontaliers d\'organismes génétiquement modifiés (OGM).',
+          answer: true,
+          explanation: 'VRAI. Signé par 103 pays et entré en vigueur en 2003 (tandis que le protocole de Nagoya porte sur le partage des avantages génétiques).'
+        }
+      ];
+
+      // Module 5 : 3 Questions rédactionnelles d'examen (6 pts)
+      const M5_QUESTIONS = [
+        {
+          id: 'open1',
+          title: 'Question 1 : Définissez les services écosystémiques, présentez leurs 4 catégories avec des exemples concrets (dont le Liban), et expliquez le lien avec la biodiversité.',
+          modelAnswer: 'Les services écosystémiques sont les processus et conditions des écosystèmes naturels (générés par la biodiversité) qui soutiennent la vie et les activités humaines. On distingue 4 catégories : (1) Approvisionnement (nourriture, eau douce, bois, médicaments) ; (2) Régulation (climat, filtration de l\'eau, pollinisation, protection contre inondations/érosion) ; (3) Soutien (photosynthèse, formation des sols, cycles des nutriments) ; (4) Culturels (écotourisme, loisirs, valeurs spirituelles et identité culturelle, ex. Cèdre du Liban). Au Liban (hotspot avec 2 600 plantes vasculaires, >300 endémiques et 26 ZIP), la conservation via les réserves naturelles (Shouf, Horsh Ehden) et sites Ramsar (Aammiq) est essentielle pour maintenir ces services gratuits.',
+          criteria: [
+            { id: 'o1c1', text: 'J\'ai défini les services écosystémiques et cité correctement les 4 catégories (Approvisionnement, Régulation, Soutien, Culturels).' },
+            { id: 'o1c2', text: 'J\'ai illustré avec des exemples précis (ex. pollinisation, filtration, ou biodiversité/ZIP/réserves du Liban).' }
+          ]
+        },
+        {
+          id: 'open2',
+          title: 'Question 2 : Quelles sont les 5 causes anthropiques majeures de la 6e crise d\'extinction ? Illustrez l\'impact des espèces exotiques envahissantes avec un exemple.',
+          modelAnswer: 'La 6e extinction (100 à 1000× plus rapide que le taux naturel) résulte de 5 causes humaines : (1) la conversion/destruction des milieux (200 M ha de forêts coupées en 40 ans, 75 % des zones humides disparues) ; (2) les prélèvements/surexploitation (33 % des stocks de poissons surexploités) ; (3) le changement climatique ; (4) la pollution (pesticides, >40 000 molécules de synthèse) ; (5) les espèces exotiques envahissantes (3 500 espèces, coût ~400 Md$/an, propagées par les transports). Exemple : au Liban, l\'arbre envahissant Ailanthus altissima (côte, Beyrouth) libère par ses racines des substances allélopathiques qui empêchent la croissance des plantes indigènes et appauvrissent la biodiversité locale.',
+          criteria: [
+            { id: 'o2c1', text: 'J\'ai cité les 5 causes anthropiques exactes (conversion milieux, prélèvements, climat, pollution, espèces invasives).' },
+            { id: 'o2c2', text: 'J\'ai expliqué le mécanisme d\'une espèce envahissante avec un exemple concret (ex. Ailanthus altissima au Liban, moustique, rat).' }
+          ]
+        },
+        {
+          id: 'open3',
+          title: 'Question 3 : Expliquez le concept des 9 limites planétaires (objectif, effet de seuil, bilan 2023) et montrez pourquoi une approche systémique est indispensable (exemple des monocultures).',
+          modelAnswer: 'Proposées en 2009 par Johan Rockström (Stockholm Resilience Centre), les 9 limites planétaires définissent un « espace de fonctionnement sûr pour l\'humanité » afin de rester dans la stabilité de l\'Holocène et d\'éviter les effets de seuil non-linéaires (basculements irréversibles). Selon l\'évaluation 2023 (Richardson et al.), 6 limites sont déjà dépassées (climat à 417 ppm, biodiversité, cycles N et P, usage des sols, entités nouvelles, eau douce), 1 est proche du seuil (acidification des océans, 84 % d\'aragonite) et 2 sont en zone sûre (ozone stratosphérique, aérosols). Parce que ces processus sont interdépendants, une vision systémique est vitale : planter des monocultures d\'arbres à croissance rapide pour compenser le CO₂ aggrave en réalité d\'autres limites en exigeant des engrais (azote), des pesticides (pollution chimique) et en réduisant la biodiversité.',
+          criteria: [
+            { id: 'o3c1', text: 'J\'ai expliqué l\'objectif (espace sûr / Holocène / effet de seuil) et le bilan 2023 (6 dépassées, 1 proche, 2 sûres).' },
+            { id: 'o3c2', text: 'J\'ai illustré la nécessité d\'une vision systémique avec le contre-exemple des monocultures d\'arbres.' }
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         2. ÉTAT GLOBAL
+         ===================================================================== */
+      let state = {
+        m1ServiceChoices: {}, m1Checked: false, m1Score: 0,
+        m2aSelected: null, m2aMatches: {}, m2aScore: 0,
+        m2bSelected: null, m2bMatches: {}, m2bScore: 0,
+        m3StatusChoices: {}, m3Checked: false, m3Score: 0,
+        m4Answers: {}, m4Score: 0,
+        m5Checks: {}, m5Score: 0,
+        weakTopics: new Set()
+      };
+
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function showToast(msg, type = 'info') {
+        try {
+          const c = document.getElementById('toast-container');
+          const styles = {
+            success: 'bg-bio-800 text-white border-bio-700',
+            error: 'bg-rose-700 text-white border-rose-600',
+            info: 'bg-slate-800 text-white border-slate-700'
+          };
+          const el = document.createElement('div');
+          el.className = `px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-opacity duration-300 ${styles[type] || styles.info}`;
+          el.textContent = msg;
+          c.appendChild(el);
+          setTimeout(() => {
+            el.style.opacity = '0';
+            setTimeout(() => el.remove(), 300);
+          }, 2600);
+        } catch (e) { console.error(e); }
+      }
+
+      /* =====================================================================
+         3. MODULE 1 : SERVICES ÉCOSYSTÉMIQUES & CHIFFRES CLÉS
+         ===================================================================== */
+      function renderModule1Services() {
+        const grid = document.getElementById('m1-services-grid');
+        grid.innerHTML = '';
+        const cats = ['Approvisionnement', 'Régulation', 'Soutien', 'Culturel'];
+        M1_SERVICES.forEach((item) => {
+          const ch = state.m1ServiceChoices[item.id] || '';
+          const checked = state.m1Checked;
+          const ok = checked && ch === item.answer;
+          const bad = checked && ch !== item.answer;
+
+          const card = document.createElement('div');
+          card.className = `rounded-xl border p-3.5 transition ${ok ? 'border-bio-400 bg-bio-50' : bad ? 'border-rose-300 bg-rose-50' : 'border-slate-200 bg-slate-50/70'}`;
+          card.innerHTML = `
+            <p class="text-xs sm:text-sm font-semibold text-slate-900 mb-2">${item.label}</p>
+            <select data-sv="${item.id}" class="m1-sv-sel w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-bio-500">
+              <option value="">-- Choisir la catégorie --</option>
+              ${cats.map((c) => `<option value="${c}" ${ch === c ? 'selected' : ''}>Service de / d'${c}</option>`).join('')}
+            </select>
+            ${checked ? `<p class="mt-2 text-xs font-medium ${ok ? 'text-bio-800' : 'text-rose-700'}">${ok ? '✓ Exact :' : `✗ Attendu : ${item.answer} —`} ${item.info}</p>` : ''}
+          `;
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll('.m1-sv-sel').forEach((sel) => {
+          sel.addEventListener('change', () => {
+            state.m1ServiceChoices[sel.getAttribute('data-sv')] = sel.value;
+            state.m1Checked = false;
+          });
+        });
+      }
+
+      function checkModule1() {
+        try {
+          let pts = 0;
+          M1_SERVICES.forEach((it) => {
+            if (state.m1ServiceChoices[it.id] === it.answer) pts += 1;
+            else state.weakTopics.add(`Services écosystémiques : ${it.answer}`);
+          });
+          Object.entries(M1B_ANSWERS).forEach(([id, obj]) => {
+            const sel = document.getElementById(id);
+            sel.classList.remove('border-bio-500', 'bg-bio-50', 'text-bio-900', 'border-rose-400', 'bg-rose-50', 'text-rose-800');
+            if (sel.value === obj.expected) {
+              pts += 1;
+              sel.classList.add('border-bio-500', 'bg-bio-50', 'text-bio-900');
+            } else {
+              sel.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-800');
+              state.weakTopics.add(obj.label);
+            }
+          });
+          state.m1Checked = true;
+          state.m1Score = pts;
+          renderModule1Services();
+          const fb = document.getElementById('feedback-m1');
+          fb.classList.remove('hidden');
+          fb.className = pts === 10 ? 'text-sm font-semibold text-bio-700' : 'text-sm font-semibold text-amber-700';
+          fb.textContent = pts === 10
+            ? 'Parfait ! 10/10 — Services écosystémiques et ordres de grandeur maîtrisés.'
+            : `Score : ${pts}/10. Consultez les éléments en rouge pour corriger.`;
+          if (pts === 10) showToast('Module 1 validé : 10/10 !', 'success');
+          updateDashboard();
+        } catch (err) { console.error(err); }
+      }
+
+      /* =====================================================================
+         4. MODULE 2 : APPARIEMENTS 2A & 2B
+         ===================================================================== */
+      let m2aShuffled = shuffleArray(M2A_PAIRS);
+      let m2bShuffled = shuffleArray(M2B_PAIRS);
+
+      function renderMatchSet(key, pairs, shuffled) {
+        const termsEl = document.getElementById(`${key}-terms`);
+        const defsEl = document.getElementById(`${key}-defs`);
+        const selected = key === 'm2a' ? state.m2aSelected : state.m2bSelected;
+        const matches = key === 'm2a' ? state.m2aMatches : state.m2bMatches;
+
+        termsEl.innerHTML = '';
+        defsEl.innerHTML = '';
+
+        pairs.forEach((p) => {
+          const matched = Boolean(matches[p.id]);
+          const isSel = selected === p.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = matched;
+          btn.className = `w-full text-left p-3.5 rounded-xl border text-sm font-bold transition cursor-pointer ${
+            matched
+              ? 'bg-bio-50 border-bio-400 text-bio-900 cursor-default'
+              : isSel
+                ? 'bg-bio-700 border-bio-800 text-white shadow-md ring-2 ring-bio-300'
+                : 'bg-white border-slate-200 text-slate-800 hover:border-bio-400 hover:bg-bio-50/40'
+          }`;
+          btn.innerHTML = `<div class="flex items-center justify-between gap-2"><span>${p.term}</span>${matched ? '<span class="text-xs px-2 py-0.5 rounded-full bg-bio-700 text-white">✓</span>' : ''}</div>`;
+          btn.addEventListener('click', () => {
+            if (key === 'm2a') state.m2aSelected = p.id;
+            else state.m2bSelected = p.id;
+            renderMatchSet(key, pairs, shuffled);
+          });
+          termsEl.appendChild(btn);
+        });
+
+        shuffled.forEach((p) => {
+          const matched = Boolean(matches[p.id]);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = matched;
+          btn.className = `w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm leading-snug transition cursor-pointer ${
+            matched
+              ? 'bg-bio-50 border-bio-400 text-bio-900 cursor-default'
+              : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-bio-500 hover:bg-white'
+          }`;
+          btn.innerHTML = `<div>${p.def}</div>${matched ? `<div class="mt-1.5 text-xs font-bold text-bio-800">→ ${p.term}</div>` : ''}`;
+          btn.addEventListener('click', () => {
+            const sel = key === 'm2a' ? state.m2aSelected : state.m2bSelected;
+            const fb = document.getElementById(`${key}-feedback`);
+            if (!sel) {
+              showToast('Sélectionnez d\'abord un concept dans la colonne de gauche.', 'info');
+              return;
+            }
+            if (sel === p.id) {
+              if (key === 'm2a') {
+                state.m2aMatches[p.id] = true; state.m2aSelected = null;
+                state.m2aScore = Object.keys(state.m2aMatches).length;
+              } else {
+                state.m2bMatches[p.id] = true; state.m2bSelected = null;
+                state.m2bScore = Object.keys(state.m2bMatches).length;
+              }
+              fb.classList.remove('hidden');
+              fb.className = 'mt-4 text-sm font-semibold text-bio-700';
+              fb.textContent = `✓ Exact ! « ${p.term} » est bien associé.`;
+              renderMatchSet(key, pairs, shuffled);
+              updateDashboard();
+            } else {
+              const wrongTerm = pairs.find((x) => x.id === sel);
+              fb.classList.remove('hidden');
+              fb.className = 'mt-4 text-sm font-semibold text-rose-700';
+              fb.textContent = `✗ Ce n'est pas la bonne description pour « ${wrongTerm.term} ». Réessayez !`;
+              state.weakTopics.add(`Biodiversité & Déclin : ${wrongTerm.term}`);
+              showToast('Association incorrecte — essayez une autre case.', 'error');
+              updateDashboard();
+            }
+          });
+          defsEl.appendChild(btn);
+        });
+      }
+
+      /* =====================================================================
+         5. MODULE 3 : ATELIER 9 LIMITES PLANÉTAIRES
+         ===================================================================== */
+      function renderModule3Status() {
+        const grid = document.getElementById('m3-status-grid');
+        grid.innerHTML = '';
+        M3A_STATUS.forEach((item) => {
+          const ch = state.m3StatusChoices[item.id];
+          const checked = state.m3Checked;
+          const ok = checked && ch === item.answer;
+          const bad = checked && ch !== item.answer;
+
+          const card = document.createElement('div');
+          card.className = `rounded-xl border p-3.5 transition ${ok ? 'border-bio-400 bg-bio-50' : bad ? 'border-rose-300 bg-rose-50' : 'border-slate-200 bg-slate-50/70'}`;
+          card.innerHTML = `
+            <p class="text-xs sm:text-sm font-bold text-slate-900 mb-2.5">${item.name}</p>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-lp="${item.id}" data-st="depassee"
+                class="m3-st-btn py-1.5 px-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                  ch === 'depassee' ? 'bg-rose-600 text-white border-rose-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-rose-50'
+                }">Dépassée</button>
+              <button type="button" data-lp="${item.id}" data-st="proche"
+                class="m3-st-btn py-1.5 px-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                  ch === 'proche' ? 'bg-amber-600 text-white border-amber-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-amber-50'
+                }">Proche</button>
+              <button type="button" data-lp="${item.id}" data-st="sure"
+                class="m3-st-btn py-1.5 px-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                  ch === 'sure' ? 'bg-bio-700 text-white border-bio-800' : 'bg-white text-slate-700 border-slate-300 hover:bg-bio-50'
+                }">Zone sûre</button>
+            </div>
+            ${checked ? `<p class="mt-2 text-xs font-medium ${ok ? 'text-bio-800' : 'text-rose-700'}">${ok ? '✓' : '✗'} ${item.info}</p>` : ''}
+          `;
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll('.m3-st-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.m3StatusChoices[btn.getAttribute('data-lp')] = btn.getAttribute('data-st');
+            state.m3Checked = false;
+            renderModule3Status();
+          });
+        });
+      }
+
+      function renderModule3Thresholds() {
+        const grid = document.getElementById('m3-thresholds-grid');
+        grid.innerHTML = '';
+        M3B_THRESHOLDS.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.id = `card-${item.id}`;
+          card.className = 'rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2 transition';
+          card.innerHTML = `
+            <p class="text-xs sm:text-sm font-medium text-slate-800 leading-snug"><strong>${idx + 1}.</strong> ${item.clue}</p>
+            <select id="sel-${item.id}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-500">
+              <option value="">-- Sélectionner --</option>
+              ${item.options.map((opt) => `<option value="${opt}">${opt}</option>`).join('')}
+            </select>
+            <p id="res-${item.id}" class="hidden text-xs font-semibold"></p>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function checkModule3() {
+        try {
+          let pts = 0;
+          M3A_STATUS.forEach((it) => {
+            if (state.m3StatusChoices[it.id] === it.answer) pts += 1;
+            else state.weakTopics.add(`Statut 2023 limite planétaire : ${it.name}`);
+          });
+          M3B_THRESHOLDS.forEach((item) => {
+            const sel = document.getElementById(`sel-${item.id}`);
+            const card = document.getElementById(`card-${item.id}`);
+            const res = document.getElementById(`res-${item.id}`);
+            card.classList.remove('border-slate-200', 'bg-slate-50/70', 'border-bio-400', 'bg-bio-50', 'border-rose-300', 'bg-rose-50');
+            res.classList.remove('hidden', 'text-bio-800', 'text-rose-700');
+            if (sel.value === item.expected) {
+              pts += 1;
+              card.classList.add('border-bio-400', 'bg-bio-50');
+              res.classList.add('text-bio-800');
+              res.textContent = `✓ Exact : ${item.expected}`;
+            } else {
+              card.classList.add('border-rose-300', 'bg-rose-50');
+              res.classList.add('text-rose-700');
+              res.textContent = `✗ Attendu : ${item.expected}`;
+              state.weakTopics.add(`Seuil limite planétaire : ${item.clue.split(':')[0]}`);
+            }
+          });
+          state.m3Checked = true;
+          state.m3Score = pts;
+          renderModule3Status();
+          const fb = document.getElementById('feedback-m3');
+          fb.classList.remove('hidden');
+          fb.className = pts === 12 ? 'text-sm font-semibold text-bio-700' : 'text-sm font-semibold text-amber-700';
+          fb.textContent = pts === 12
+            ? 'Bravo ! 12/12 — Vous maîtrisez les statuts et seuils des 9 limites planétaires.'
+            : `Score : ${pts}/12. Vérifiez les corrections en rouge ci-dessus.`;
+          if (pts === 12) showToast('Atelier Limites Planétaires : 12/12 !', 'success');
+          updateDashboard();
+        } catch (err) { console.error(err); }
+      }
+
+      /* =====================================================================
+         6. MODULE 4 : VRAI / FAUX
+         ===================================================================== */
+      function renderModule4() {
+        const list = document.getElementById('m4-questions-list');
+        list.innerHTML = '';
+        M4_QUESTIONS.forEach((q, idx) => {
+          const userAns = state.m4Answers[q.id];
+          const answered = typeof userAns === 'boolean';
+          const ok = answered && userAns === q.answer;
+          const style = answered ? (ok ? 'border-bio-300 bg-bio-50/60' : 'border-rose-300 bg-rose-50/60') : 'border-slate-200 bg-white';
+
+          const div = document.createElement('div');
+          div.className = `rounded-xl border p-4 transition ${style}`;
+          div.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-md ${q.tag.includes('Annale') ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-700'}">${q.tag}</span>
+                  <span class="text-xs text-slate-400 font-semibold">Q${idx + 1}</span>
+                </div>
+                <p class="text-sm font-semibold text-slate-900">${q.statement}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-qid="${q.id}" data-val="true"
+                  class="m4-btn px-4 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                    userAns === true ? (q.answer === true ? 'bg-bio-700 text-white border-bio-800' : 'bg-rose-600 text-white border-rose-700') : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                  }">VRAI</button>
+                <button type="button" data-qid="${q.id}" data-val="false"
+                  class="m4-btn px-4 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                    userAns === false ? (q.answer === false ? 'bg-bio-700 text-white border-bio-800' : 'bg-rose-600 text-white border-rose-700') : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                  }">FAUX</button>
+              </div>
+            </div>
+            ${answered ? `<div class="mt-3 pt-2.5 border-t ${ok ? 'border-bio-200 text-bio-900' : 'border-rose-200 text-rose-900'} text-xs sm:text-sm leading-relaxed"><strong>${ok ? '✓ Bonne réponse !' : '✗ Piège repéré !'}</strong> ${q.explanation}</div>` : ''}
+          `;
+          list.appendChild(div);
+        });
+
+        list.querySelectorAll('.m4-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const qid = btn.getAttribute('data-qid');
+            const val = btn.getAttribute('data-val') === 'true';
+            state.m4Answers[qid] = val;
+            const qObj = M4_QUESTIONS.find((x) => x.id === qid);
+            if (qObj && val !== qObj.answer) {
+              state.weakTopics.add(`Vrai/Faux : ${qObj.statement.slice(0, 65)}…`);
+            }
+            state.m4Score = M4_QUESTIONS.filter((x) => state.m4Answers[x.id] === x.answer).length;
+            renderModule4();
+            updateDashboard();
+          });
+        });
+      }
+
+      /* =====================================================================
+         7. MODULE 5 : QUESTIONS RÉDACTIONNELLES
+         ===================================================================== */
+      function renderModule5() {
+        const box = document.getElementById('m5-open-questions');
+        box.innerHTML = '';
+        M5_QUESTIONS.forEach((q) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-3';
+          card.innerHTML = `
+            <h4 class="text-sm sm:text-base font-bold text-slate-900">${q.title}</h4>
+            <textarea rows="3" placeholder="Rédigez votre réponse structurée ici..." class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-bio-500"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" data-open="${q.id}" class="m5-toggle px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer">
+                Afficher / Masquer le corrigé type
+              </button>
+              <span class="text-xs text-slate-500">Auto-évaluation : 1 pt par critère</span>
+            </div>
+            <div id="corr-${q.id}" class="hidden bg-white border border-bio-200 rounded-xl p-4 space-y-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-bio-700">Corrigé type Cnam TED001</span>
+                <p class="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">${q.modelAnswer}</p>
+              </div>
+              <div class="pt-2 border-t border-slate-100 space-y-2">
+                <p class="text-xs font-bold text-slate-800">Cochez les critères réussis dans votre réponse :</p>
+                ${q.criteria.map((c) => `
+                  <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+                    <input type="checkbox" data-crit="${c.id}" ${state.m5Checks[c.id] ? 'checked' : ''} class="m5-cb mt-0.5 rounded text-bio-700 focus:ring-bio-500" />
+                    <span>${c.text}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          box.appendChild(card);
+        });
+
+        box.querySelectorAll('.m5-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const el = document.getElementById(`corr-${btn.getAttribute('data-open')}`);
+            if (el) el.classList.toggle('hidden');
+          });
+        });
+
+        box.querySelectorAll('.m5-cb').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            state.m5Checks[cb.getAttribute('data-crit')] = cb.checked;
+            state.m5Score = Object.values(state.m5Checks).filter(Boolean).length;
+            updateDashboard();
+          });
+        });
+      }
+
+      /* =====================================================================
+         8. TABLEAU DE BORD & DIAGNOSTIC
+         ===================================================================== */
+      function updateDashboard() {
+        const m2 = state.m2aScore + state.m2bScore;
+        const total = state.m1Score + m2 + state.m3Score + state.m4Score + state.m5Score;
+        const max = 50;
+        const pct = Math.round((total / max) * 100);
+
+        document.getElementById('score-m1').textContent = `${state.m1Score} / 10 pts`;
+        document.getElementById('score-m2').textContent = `${m2} / 10 pts`;
+        document.getElementById('score-m3').textContent = `${state.m3Score} / 12 pts`;
+        document.getElementById('score-m4').textContent = `${state.m4Score} / 12 pts`;
+        document.getElementById('score-m5').textContent = `${state.m5Score} / 6 pts`;
+
+        document.getElementById('global-score-text').textContent = `${total} / ${max}`;
+        document.getElementById('global-percent-badge').textContent = `${pct}%`;
+        document.getElementById('global-progress-bar').style.width = `${pct}%`;
+
+        let done = 0;
+        if (state.m1Checked) done++;
+        if (m2 === 10) done++;
+        if (state.m3Checked) done++;
+        if (Object.keys(state.m4Answers).length === 12) done++;
+        if (state.m5Score > 0) done++;
+        document.getElementById('global-answered-text').textContent = `${done}/5 modules`;
+
+        const mods = [
+          { name: '1. Services/Chiffres', s: state.m1Score, m: 10 },
+          { name: '2. 6e Extinction', s: m2, m: 10 },
+          { name: '3. 9 Limites Plan.', s: state.m3Score, m: 12 },
+          { name: '4. Vrai / Faux', s: state.m4Score, m: 12 },
+          { name: '5. Rédaction', s: state.m5Score, m: 6 }
+        ];
+        document.getElementById('bilan-module-cards').innerHTML = mods.map((x) => `
+          <div class="bg-slate-800 border border-slate-700 rounded-xl p-3.5">
+            <div class="text-xs font-semibold text-slate-300">${x.name}</div>
+            <div class="mt-1 text-lg font-extrabold text-white">${x.s} <span class="text-xs font-normal text-slate-400">/ ${x.m}</span></div>
+            <div class="mt-2 w-full h-1.5 bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full bg-bio-500 rounded-full transition-all duration-300" style="width: ${Math.round((x.s / x.m) * 100)}%"></div>
+            </div>
+          </div>
+        `).join('');
+
+        const badge = document.getElementById('bilan-level-badge');
+        document.getElementById('bilan-total-label').textContent = `${total} / ${max} points validés (${pct}%)`;
+        if (pct >= 85) {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-bio-600 text-white';
+          badge.textContent = 'Prêt pour l\'examen (Excellente maîtrise)';
+        } else if (pct >= 60) {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-purple-600 text-white';
+          badge.textContent = 'Bonne progression — Consolidez vos seuils clés';
+        } else if (total > 0) {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-amber-600 text-white';
+          badge.textContent = 'En apprentissage — Poursuivez l\'entraînement';
+        } else {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-slate-700 text-slate-200';
+          badge.textContent = 'En cours d\'évaluation';
+        }
+
+        const rec = document.getElementById('bilan-recommendations');
+        const arr = Array.from(state.weakTopics);
+        if (arr.length === 0 && total > 0) {
+          rec.innerHTML = '<li class="text-bio-300 font-medium">Aucune erreur détectée pour le moment ! Vous maîtrisez très bien le Chapitre 5.</li>';
+        } else if (arr.length > 0) {
+          rec.innerHTML = arr.slice(0, 8).map((w) => `<li>${w}</li>`).join('');
+        } else {
+          rec.innerHTML = '<li>Complétez les modules ci-dessus pour générer automatiquement votre diagnostic personnalisé.</li>';
+        }
+      }
+
+      /* =====================================================================
+         9. RÉINITIALISATION & INITIALISATION
+         ===================================================================== */
+      function resetAll() {
+        state = {
+          m1ServiceChoices: {}, m1Checked: false, m1Score: 0,
+          m2aSelected: null, m2aMatches: {}, m2aScore: 0,
+          m2bSelected: null, m2bMatches: {}, m2bScore: 0,
+          m3StatusChoices: {}, m3Checked: false, m3Score: 0,
+          m4Answers: {}, m4Score: 0,
+          m5Checks: {}, m5Score: 0,
+          weakTopics: new Set()
+        };
+        m2aShuffled = shuffleArray(M2A_PAIRS);
+        m2bShuffled = shuffleArray(M2B_PAIRS);
+
+        Object.keys(M1B_ANSWERS).forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.value = '';
+            el.classList.remove('border-bio-500', 'bg-bio-50', 'text-bio-900', 'border-rose-400', 'bg-rose-50', 'text-rose-800');
+          }
+        });
+        ['feedback-m1', 'm2a-feedback', 'm2b-feedback', 'feedback-m3'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
+
+        renderModule1Services();
+        renderMatchSet('m2a', M2A_PAIRS, m2aShuffled);
+        renderMatchSet('m2b', M2B_PAIRS, m2bShuffled);
+        renderModule3Status();
+        renderModule3Thresholds();
+        renderModule4();
+        renderModule5();
+        updateDashboard();
+        showToast('Fiche du Chapitre 5 réinitialisée !', 'info');
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderModule1Services();
+        renderMatchSet('m2a', M2A_PAIRS, m2aShuffled);
+        renderMatchSet('m2b', M2B_PAIRS, m2bShuffled);
+        renderModule3Status();
+        renderModule3Thresholds();
+        renderModule4();
+        renderModule5();
+        updateDashboard();
+
+        // Onglets Module 2
+        const tabA = document.getElementById('tab-m2a');
+        const tabB = document.getElementById('tab-m2b');
+        const pA = document.getElementById('panel-m2a');
+        const pB = document.getElementById('panel-m2b');
+        tabA.addEventListener('click', () => {
+          pA.classList.remove('hidden'); pB.classList.add('hidden');
+          tabA.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-bio-700 text-white transition cursor-pointer';
+          tabB.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+        });
+        tabB.addEventListener('click', () => {
+          pB.classList.remove('hidden'); pA.classList.add('hidden');
+          tabB.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-bio-700 text-white transition cursor-pointer';
+          tabA.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+        });
+
+        document.getElementById('btn-check-m1').addEventListener('click', checkModule1);
+        document.getElementById('btn-check-m3').addEventListener('click', checkModule3);
+        document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+        const modal = document.getElementById('reset-modal');
+        document.getElementById('btn-reset-request').addEventListener('click', () => { modal.classList.remove('hidden'); modal.classList.add('flex'); });
+        document.getElementById('btn-reset-cancel').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); });
+        document.getElementById('btn-reset-confirm').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); resetAll(); });
+      });
+    })();
+  </script>
+</body>
+</html>

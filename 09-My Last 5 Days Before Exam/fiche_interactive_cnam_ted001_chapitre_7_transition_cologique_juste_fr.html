@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cnam TED001 — Fiche Interactive Chapitre 7 : Transition écologique juste</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            just: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      section { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== EN-TÊTE COLLANT & SUIVI DE SCORE ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-just-800 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
+            CH7
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+              Cnam Liban — TED001 <span class="hidden sm:inline font-normal text-slate-500">| Chapitre 7</span>
+            </h1>
+            <p class="text-xs text-slate-500">Transition écologique juste, SfN, Agroécologie, Biocarburants &amp; Justice climatique</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="bg-just-50 border border-just-200 rounded-xl px-3 py-1.5 flex items-center gap-2">
+            <span class="text-xs font-medium text-just-800">Score :</span>
+            <span id="global-score-text" class="text-sm font-extrabold text-just-900">0 / 50</span>
+            <span id="global-percent-badge" class="text-xs font-bold px-2 py-0.5 rounded-lg bg-just-700 text-white">0%</span>
+          </div>
+          <button id="btn-print" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
+            Imprimer / PDF
+          </button>
+          <button id="btn-reset-request" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition cursor-pointer">
+            Réinitialiser
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre de progression -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="global-progress-bar" class="h-full bg-gradient-to-r from-just-600 to-amber-500 transition-all duration-500 rounded-full" style="width: 0%;"></div>
+        </div>
+        <span id="global-answered-text" class="text-xs font-medium text-slate-500 whitespace-nowrap">0/5 modules</span>
+      </div>
+
+      <!-- Navigation rapide -->
+      <nav class="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1 text-xs" aria-label="Modules Chapitre 7">
+        <a href="#module-1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-just-100 hover:text-just-800 font-medium text-slate-700 whitespace-nowrap transition">1. SfN &amp; Agroécologie</a>
+        <a href="#module-2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-just-100 hover:text-just-800 font-medium text-slate-700 whitespace-nowrap transition">2. Biocarburants &amp; Nano</a>
+        <a href="#module-3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-just-100 hover:text-just-800 font-medium text-slate-700 whitespace-nowrap transition">3. Justice &amp; Obstacles</a>
+        <a href="#module-4" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-just-100 hover:text-just-800 font-medium text-slate-700 whitespace-nowrap transition">4. Vrai / Faux</a>
+        <a href="#module-5" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-just-100 hover:text-just-800 font-medium text-slate-700 whitespace-nowrap transition">5. Rédaction</a>
+        <a href="#bilan-section" class="px-3 py-1.5 rounded-lg bg-just-50 hover:bg-just-100 font-semibold text-just-800 whitespace-nowrap transition">Bilan Final</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== NOTIFICATIONS TOAST ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print" aria-live="polite"></div>
+
+  <!-- ==================== MODALE DE RÉINITIALISATION (SANS CONFIRM) ==================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6">
+      <h2 id="reset-modal-title" class="text-lg font-bold text-slate-900">Réinitialiser la fiche du Chapitre 7 ?</h2>
+      <p class="mt-2 text-sm text-slate-600">Toutes vos réponses, associations et votre score seront remis à zéro pour recommencer un nouvel entraînement.</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="btn-reset-cancel" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition cursor-pointer">Annuler</button>
+        <button id="btn-reset-confirm" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl bg-rose-600 text-white hover:bg-rose-700 transition cursor-pointer">Oui, réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONTENU PRINCIPAL ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8 flex-1">
+
+    <!-- BANNIÈRE D'INTRODUCTION -->
+    <section class="bg-gradient-to-br from-just-900 via-teal-800 to-amber-800 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full text-just-100">
+            Préparation Examen — Cnam TED001 (Chapitre 7)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Fiche Interactive : Transition Écologique Juste &amp; Solutions
+          </h2>
+          <p class="text-sm sm:text-base text-just-100/95 leading-relaxed">
+            Entraînez-vous sur l'<strong>urbanisme soutenable (SfN)</strong>, les <strong>10 éléments de l'agroécologie (FAO)</strong>, les <strong>4 générations de biocarburants et nanotechnologies</strong> (avec comparateur énergétique), la <strong>matrice des inégalités</strong>, les <strong>4 familles d'obstacles</strong> et les <strong>pièges des annales</strong>.
+          </p>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 shrink-0">
+          <p class="font-semibold text-white">Barème (50 points) :</p>
+          <p class="text-just-100">• Module 1 : SfN &amp; Agroécologie FAO (<strong>10 pts</strong>)</p>
+          <p class="text-just-100">• Module 2 : Biocarburants &amp; Nanotech (<strong>10 pts</strong>)</p>
+          <p class="text-just-100">• Module 3 : Justice, Croissance &amp; Obstacles (<strong>12 pts</strong>)</p>
+          <p class="text-just-100">• Module 4 : Vrai / Faux Annales (<strong>12 pts</strong>)</p>
+          <p class="text-just-100">• Module 5 : Questions rédigées (<strong>6 pts</strong>)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 1 : PLANIFICATION URBAINE SOUTENABLE (SfN) & AGROÉCOLOGIE (FAO) -->
+    <!-- ====================================================================== -->
+    <section id="module-1" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-just-700">Module 1 • Aménagement &amp; Alimentation</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Urbanisme soutenable (SfN) &amp; Les 10 éléments de l'agroécologie (FAO)</h3>
+        </div>
+        <span id="score-m1" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 10 pts</span>
+      </div>
+
+      <!-- 1A : Urbanisme soutenable & SfN (5 pts) -->
+      <div class="mt-5">
+        <p class="text-sm font-bold text-slate-900 mb-3">1A. Complétez les notions d'urbanisme durable et de Solutions fondées sur la nature (SfN) (5 pts) :</p>
+        <div class="space-y-3 text-sm leading-7 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <p>
+            <strong>1. Îlot de chaleur urbain :</strong> Sur le gradient de température croissante en ville, quelle zone est généralement la <strong>plus chaude</strong> ?
+            <select id="q1-1" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-just-500">
+              <option value="">-- choisir --</option>
+              <option value="centre">Le centre-ville dense</option>
+              <option value="parc">Un grand parc urbain</option>
+              <option value="rural">La zone rurale</option>
+            </select>.
+          </p>
+          <p>
+            <strong>2. Échelles de la canopée urbaine :</strong> La canopée urbaine et les espaces publics végétalisés sont étudiés à l'échelle régionale, d'une ville, d'un district, d'un quartier et d'un
+            <select id="q1-2" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-just-500">
+              <option value="">-- choisir --</option>
+              <option value="canyon">canyon urbain</option>
+              <option value="biome">biome polaire</option>
+              <option value="cellule">organite cellulaire</option>
+            </select>.
+          </p>
+          <p>
+            <strong>3. Toitures &amp; murs végétalisés :</strong> Ces solutions fondées sur la nature sont étudiées plus spécifiquement à l'échelle
+            <select id="q1-3" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-just-500">
+              <option value="">-- choisir --</option>
+              <option value="batiment">des bâtiments et du canyon urbain</option>
+              <option value="continentale">continentale uniquement</option>
+              <option value="planetaire">de la stratosphère</option>
+            </select>.
+          </p>
+          <p>
+            <strong>4. Continuum Vert &amp; Gris :</strong> Les <em>revêtements perméables</em>, <em>fosses de plantation (tree pits)</em> et <em>toitures végétalisées</em> sont des ouvrages
+            <select id="q1-4" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-just-500">
+              <option value="">-- choisir --</option>
+              <option value="homme">créés / conçus par l'Homme (infrastructures durables)</option>
+              <option value="interdits">interdits en urbanisme soutenable</option>
+              <option value="fossiles">alimentés aux combustibles fossiles</option>
+            </select>.
+          </p>
+          <p>
+            <strong>5. Double rôle des SfN :</strong> La planification urbaine soutenable et l'agroécologie agissent à la fois comme leviers d'
+            <select id="q1-5" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-just-500">
+              <option value="">-- choisir --</option>
+              <option value="both">atténuation ET d'adaptation</option>
+              <option value="only_att">atténuation uniquement</option>
+              <option value="none">ni l'un ni l'autre</option>
+            </select>.
+          </p>
+        </div>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button id="btn-check-m1a" type="button" class="px-5 py-2.5 rounded-xl bg-just-700 hover:bg-just-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+            Vérifier la partie 1A
+          </button>
+          <div id="feedback-m1a" class="text-sm font-medium hidden"></div>
+        </div>
+      </div>
+
+      <!-- 1B : Appariement 5 éléments de l'agroécologie FAO (5 pts) -->
+      <div class="mt-6 pt-5 border-t border-slate-100">
+        <p class="text-sm font-bold text-slate-900 mb-1">1B. Associez ces 5 éléments de l'agroécologie (FAO) à leur définition exacte (5 pts) :</p>
+        <p class="text-xs text-slate-500 mb-3">Cliquez sur un élément à gauche, puis sur la description correspondante à droite.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div id="m1b-terms" class="space-y-2.5"></div>
+          <div id="m1b-defs" class="space-y-2.5"></div>
+        </div>
+        <div id="m1b-feedback" class="mt-3 text-sm font-medium hidden"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 2 : BIOCARBURANTS (4 GÉNÉRATIONS) & NANOTECHNOLOGIES            -->
+    <!-- ====================================================================== -->
+    <section id="module-2" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Module 2 • Bioénergie &amp; Innovation</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Biocarburants (4 générations, procédés) &amp; Nanotechnologies</h3>
+        </div>
+        <span id="score-m2" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 10 pts</span>
+      </div>
+
+      <!-- 2A : Biocarburants (6 pts) -->
+      <div class="mt-5">
+        <p class="text-sm font-bold text-slate-900 mb-3">2A. Maîtrisez les générations de biocarburants, le feedstock et les procédés industriels (6 pts) :</p>
+        <div id="m2a-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- 2B : Nanotechnologies (4 pts) -->
+      <div class="mt-6 pt-5 border-t border-slate-100">
+        <p class="text-sm font-bold text-slate-900 mb-3">2B. Rôle et limites des nanotechnologies dans la production de biocarburants (4 pts) :</p>
+        <div id="m2b-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <button id="btn-check-m2" type="button" class="px-5 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Vérifier le Module 2
+        </button>
+        <div id="feedback-m2" class="text-sm font-medium hidden"></div>
+      </div>
+
+      <!-- Outil libre : Comparateur 4 générations & Calculateur Biogaz -->
+      <div class="mt-6 pt-5 border-t border-slate-100">
+        <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-bold text-amber-300">Laboratoire libre : Biogaz vs. Gaz naturel &amp; Fiche des 4 générations</h4>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300">Chiffres exacts du cours</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Calculateur Biogaz -->
+            <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3.5 space-y-2.5">
+              <p class="text-xs font-bold text-just-300">Convertisseur Biogaz (1 m³ → 2 kWh élec. + 2,5 kWh chaleur)</p>
+              <div class="flex items-end gap-2">
+                <div class="flex-1">
+                  <label for="sim-biogas-m3" class="block text-[11px] text-slate-300 mb-1">Volume (m³)</label>
+                  <input id="sim-biogas-m3" type="number" min="1" max="100000" value="10" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-600 text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-just-500" />
+                </div>
+                <button id="btn-sim-biogas" type="button" class="px-3.5 py-2 rounded-lg bg-just-600 hover:bg-just-500 text-white text-xs font-bold transition cursor-pointer">Calculer</button>
+              </div>
+              <div id="sim-biogas-out" class="text-xs text-slate-200 leading-relaxed">
+                <strong>10 m³ de biogaz</strong> = <strong>20 kWh élec. + 25 kWh chaleur</strong> (contre <strong>30 à 45 kWh élec.</strong> pour 10 m³ de gaz naturel).
+              </div>
+            </div>
+
+            <!-- Explorateur 4 générations -->
+            <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3.5 space-y-2.5">
+              <p class="text-xs font-bold text-amber-300">Explorateur express des 4 générations</p>
+              <div class="grid grid-cols-4 gap-1.5">
+                <button type="button" data-gen="1" class="gen-btn py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white cursor-pointer">1re gén.</button>
+                <button type="button" data-gen="2" class="gen-btn py-1.5 rounded-lg text-xs font-bold bg-slate-700 text-slate-200 hover:bg-slate-600 cursor-pointer">2e gén.</button>
+                <button type="button" data-gen="3" class="gen-btn py-1.5 rounded-lg text-xs font-bold bg-slate-700 text-slate-200 hover:bg-slate-600 cursor-pointer">3e gén.</button>
+                <button type="button" data-gen="4" class="gen-btn py-1.5 rounded-lg text-xs font-bold bg-slate-700 text-slate-200 hover:bg-slate-600 cursor-pointer">4e gén.</button>
+              </div>
+              <div id="gen-info-out" class="text-xs text-slate-200 leading-relaxed">
+                <strong>1re gén. (Mature) :</strong> Cultures alimentaires (maïs, soja, canne, colza, palme). Coût : <strong>0,5–0,7 €/L</strong> | CO₂ : <strong>−20 à 60 %</strong>. Limite : concurrence alimentaire et déforestation.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 3 : JUSTICE CLIMATIQUE, CROISSANCE/DÉCROISSANCE & OBSTACLES     -->
+    <!-- ====================================================================== -->
+    <section id="module-3" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-just-700">Module 3 • Gouvernance, Économie &amp; Société</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Croissance verte vs Décroissance, 4 Obstacles &amp; Matrice des Inégalités</h3>
+        </div>
+        <span id="score-m3" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 12 pts</span>
+      </div>
+
+      <!-- 3A : Croissance verte vs Décroissance (4 pts) -->
+      <div class="mt-5">
+        <p class="text-sm font-bold text-slate-900 mb-2">
+          3A. Classez chaque proposition en <span class="text-just-700">Croissance verte</span> ou <span class="text-purple-700">Décroissance</span> (4 pts) :
+        </p>
+        <div id="m3a-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- 3B : 4 familles d'obstacles (4 pts) -->
+      <div class="mt-6 pt-5 border-t border-slate-100">
+        <p class="text-sm font-bold text-slate-900 mb-3">3B. Identifiez la famille d'obstacle (Politique, Économique, Psychologique, Social/Culturel) (4 pts) :</p>
+        <div id="m3b-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- 3C : Matrice des inégalités (Q1-Q4) & Outils (4 pts) -->
+      <div class="mt-6 pt-5 border-t border-slate-100">
+        <p class="text-sm font-bold text-slate-900 mb-3">3C. Matrice des inégalités environnementales, tarification carbone et nudges (4 pts) :</p>
+        <div id="m3c-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <button id="btn-check-m3" type="button" class="px-5 py-2.5 rounded-xl bg-just-700 hover:bg-just-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Vérifier le Module 3
+        </button>
+        <div id="feedback-m3" class="text-sm font-medium hidden"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 4 : VRAI / FAUX — ANNALES & PIÈGES DU CHAPITRE 7                -->
+    <!-- ====================================================================== -->
+    <section id="module-4" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-just-700">Module 4 • Entraînement Examen</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Vrai ou Faux : Pièges du Chapitre 7 &amp; Annales Cnam Liban</h3>
+        </div>
+        <span id="score-m4" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 12 pts</span>
+      </div>
+
+      <p class="mt-4 text-sm text-slate-600">
+        Cliquez sur <strong>VRAI</strong> ou <strong>FAUX</strong>. Chaque réponse affiche immédiatement l'explication exacte du cours.
+      </p>
+
+      <div id="m4-questions-list" class="mt-5 space-y-3"></div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 5 : QUESTIONS RÉDACTIONNELLES D'EXAMEN                          -->
+    <!-- ====================================================================== -->
+    <section id="module-5" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-just-700">Module 5 • Rédaction Type Examen</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Questions ouvertes à fort potentiel d'examen (auto-évaluation)</h3>
+        </div>
+        <span id="score-m5" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 6 pts</span>
+      </div>
+
+      <p class="mt-4 text-sm text-slate-600">
+        Rédigez votre réponse structurée, consultez le corrigé type Cnam TED001, puis cochez les critères validés.
+      </p>
+
+      <div id="m5-open-questions" class="mt-5 space-y-5"></div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- BILAN FINAL & DIAGNOSTIC                                               -->
+    <!-- ====================================================================== -->
+    <section id="bilan-section" class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md scroll-mt-36">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-700">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-just-400">Tableau de bord — Chapitre 7</span>
+          <h3 class="text-2xl font-extrabold mt-1">Bilan de maîtrise : Transition Écologique Juste</h3>
+        </div>
+        <div class="text-left md:text-right">
+          <div id="bilan-level-badge" class="inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-slate-700 text-slate-200">
+            En cours d'évaluation
+          </div>
+          <p id="bilan-total-label" class="text-xs text-slate-400 mt-1">0 / 50 points validés (0%)</p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-5 gap-3" id="bilan-module-cards"></div>
+
+      <div class="mt-6 bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+        <h4 class="text-sm font-bold text-just-300 mb-2">Notions prioritaires à revoir avant l'examen :</h4>
+        <ul id="bilan-recommendations" class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+          <li>Complétez les modules ci-dessus pour générer automatiquement votre diagnostic personnalisé.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center text-xs text-slate-400 py-6 border-t border-slate-200 bg-white no-print">
+    Cnam Liban — TED001 (Chapitre 7 : Transition écologique juste) • Fiche interactive de révision en français
+  </footer>
+
+  <!-- ==================== SCRIPT INTERACTIF ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. DONNÉES PÉDAGOGIQUES (100% conformes au PDF Ch. 7 & Annales)
+         ===================================================================== */
+
+      // Module 1A : Urbanisme soutenable & SfN (5 pts)
+      const M1A_ANSWERS = {
+        'q1-1': { expected: 'centre', label: 'Îlot de chaleur urbain : température maximale au centre-ville' },
+        'q1-2': { expected: 'canyon', label: 'Échelles canopée urbaine (incl. canyon urbain)' },
+        'q1-3': { expected: 'batiment', label: 'Toits et murs verts étudiés à l\'échelle des bâtiments et du canyon urbain' },
+        'q1-4': { expected: 'homme', label: 'Continuum Vert & Gris : ouvrages durables créés par l\'Homme' },
+        'q1-5': { expected: 'both', label: 'Planification urbaine & Agroécologie = Atténuation ET Adaptation' }
+      };
+
+      // Module 1B : 5 éléments clés de l'agroécologie FAO (5 pts)
+      const M1B_PAIRS = [
+        { id: 'ag1', term: 'Diversité', def: 'Accroître la variété des espèces, génétique et des activités pour renforcer résilience, nutrition et services écosystémiques.' },
+        { id: 'ag2', term: 'Co-création des connaissances', def: 'Associer recherche scientifique formelle et savoirs traditionnels, autochtones et locaux via une éducation participative.' },
+        { id: 'ag3', term: 'Synergies', def: 'Concevoir des interactions positives entre plantes, animaux, arbres, sol et eau (ex. élevage--cultures, agroforesterie).' },
+        { id: 'ag4', term: 'Recyclage', def: 'Boucler les cycles nutriments, eau et biomasse dans la ferme (déchets transformés en compost ou alimentation animale).' },
+        { id: 'ag5', term: 'Économie circulaire et solidaire', def: 'Rapprocher producteurs et consommateurs via marchés locaux équitables et chaînes de valeur courtes.' }
+      ];
+
+      // Module 2A : Biocarburants (6 pts)
+      const M2A_ITEMS = [
+        {
+          id: 'bf1',
+          clue: 'Annale Rattrapage 2025 : De quelle ressource est issue la DEUXIÈME génération (2e gén.) de biocarburants ?',
+          expected: 'Résidus non alimentaires (déchets agricoles, forestiers, huiles usagées)',
+          options: [
+            'Cultures alimentaires (maïs, soja, canne à sucre)',
+            'Résidus non alimentaires (déchets agricoles, forestiers, huiles usagées)',
+            'Micro-algues (spiruline, diatomées)',
+            'Algues OGM modifiées'
+          ]
+        },
+        {
+          id: 'bf2',
+          clue: 'Annale Rattrapage 2025 : Quelle est la source utilisée pour produire les biocarburants de TROISIÈME génération (3e gén.) ?',
+          expected: 'Micro-algues (et macroalgues)',
+          options: [
+            'Déchets alimentaires',
+            'Micro-algues (et macroalgues)',
+            'Blé et betterave sucrière',
+            'Charbon liquéfié'
+          ]
+        },
+        {
+          id: 'bf3',
+          clue: 'Dans le contexte des biocarburants, que désigne exactement le terme « feedstock » ?',
+          expected: 'La matière première (biomasse) utilisée pour produire de l\'énergie',
+          options: [
+            'Un type de panneau photovoltaïque',
+            'La matière première (biomasse) utilisée pour produire de l\'énergie',
+            'Un catalyseur métallique magnétique',
+            'Le bordereau de suivi des déchets dangereux'
+          ]
+        },
+        {
+          id: 'bf4',
+          clue: 'Quel est le poids respectif de l\'agriculture et du recyclage dans la production mondiale de biocarburants (2023, AIE) ?',
+          expected: '90 % agriculture (163,3 Mrd L) | 10 % recyclage (19,1 Mrd L)',
+          options: [
+            '90 % agriculture (163,3 Mrd L) | 10 % recyclage (19,1 Mrd L)',
+            '50 % agriculture | 50 % recyclage',
+            '10 % agriculture | 90 % recyclage'
+          ]
+        },
+        {
+          id: 'bf5',
+          clue: 'Dans la fabrication de l\'essence à l\'éthanol, en quel composé transforme-t-on chimiquement l\'éthanol pour le rendre compatible avec l\'essence ?',
+          expected: 'ETBE (éthyltertiobutyléther)',
+          options: ['ETBE (éthyltertiobutyléther)', 'FAMEs (esters méthyliques)', 'Ammoniac (NH₃)']
+        },
+        {
+          id: 'bf6',
+          clue: 'Dans une unité HVO (Huile Végétale Hydrotraitée), quel est le rôle de la section HDI (hydroisomérisation) ?',
+          expected: 'Améliorer la tenue au froid du carburant',
+          options: [
+            'Améliorer la tenue au froid du carburant',
+            'Fermenter les sucres de la canne',
+            'Dégommer et décolorer la biomasse solide'
+          ]
+        }
+      ];
+
+      // Module 2B : Nanotechnologies (4 pts)
+      const M2B_ITEMS = [
+        {
+          id: 'nt1',
+          clue: 'Pourquoi les nanoparticules (1–100 nm) améliorent-elles fortement la catalyse lors de la production de biocarburants ?',
+          expected: 'Très grand rapport surface / volume (plus de surface d\'interaction)',
+          options: [
+            'Très grand rapport surface / volume (plus de surface d\'interaction)',
+            'Parce qu\'elles sont plus grandes qu\'une bactérie',
+            'Parce qu\'elles suppriment le besoin d\'énergie'
+          ]
+        },
+        {
+          id: 'nt2',
+          clue: 'Quel est le principal intérêt économique de l\'immobilisation des enzymes (cellulases, lipases) sur des nanoparticules ?',
+          expected: 'Améliorer stabilité/durée d\'activité et permettre leur réutilisation (baisse des coûts)',
+          options: [
+            'Améliorer stabilité/durée d\'activité et permettre leur réutilisation (baisse des coûts)',
+            'Détruire les enzymes dès le premier usage',
+            'Transformer directement les plastiques en pétrole'
+          ]
+        },
+        {
+          id: 'nt3',
+          clue: 'Quel procédé chimique transforme les huiles végétales / graisses animales en biodiesel (esters d\'acides gras) avec des nanocatalyseurs (ex. Fe₃O₄, CaO, NiO) ?',
+          expected: 'La transestérification',
+          options: ['La transestérification', 'La photolyse', 'La sublimation']
+        },
+        {
+          id: 'nt4',
+          clue: 'Quelle est la limite importante signalée dans le cours concernant l\'effet des nanoparticules sur les microalgues ?',
+          expected: 'Elles peuvent être toxiques à fortes concentrations (risque de pollution secondaire)',
+          options: [
+            'Elles peuvent être toxiques à fortes concentrations (risque de pollution secondaire)',
+            'Elles ne dépassent jamais 10 % de rendement en biodiesel',
+            'Elles ne peuvent jamais être récupérées magnétiquement'
+          ]
+        }
+      ];
+
+      // Explorateur 4 générations
+      const GEN_DATA = {
+        1: '<strong>1re gén. (Mature) :</strong> Cultures alimentaires (soja, maïs, colza, canne, betterave, blé, palme). Coût : <strong>0,5–0,7 €/L</strong> | CO₂ : <strong>−20 à 60 %</strong>. Limite : concurrence alimentaire, prix, déforestation.',
+        2: '<strong>2e gén. (Émergent) :</strong> Résidus non alimentaires (paille, bois, herbe, déchets végétaux, huiles usagées). Coût : <strong>0,8–1,2 €/L</strong> | CO₂ : <strong>−70 à 90 %</strong>. Atout : pas de concurrence alimentaire. Limite : procédé complexe et coûteux.',
+        3: '<strong>3e gén. (Expérimental) :</strong> Micro-algues (spiruline, diatomées, phytoplancton). Coût : <strong>&gt; 2 €/L</strong> | CO₂ : <strong>−80 à 90 %</strong>. Atout : peu de foncier, forte teneur en lipides (FAMEs). Limite : coût prohibitif, eau/nutriments.',
+        4: '<strong>4e gén. (Théorique) :</strong> Algues OGM / plantes modifiées pour capter le CO₂ (pyrolyse, gazéification, solar-to-fuel). Coût : <strong>Inconnu</strong> | CO₂ : <strong>−60 à 100 %</strong>. Limite : enjeu éthique et percées R&D requises.'
+      };
+
+      // Module 3A : Croissance verte vs Décroissance (4 pts)
+      const M3A_ECON = [
+        { id: 'ec1', label: 'Continuer à développer l\'économie en misant sur les technologies propres et l\'efficacité énergétique', answer: 'vert', info: 'C\'est le cœur de la croissance verte (découplage technologique).' },
+        { id: 'ec2', label: 'Réduire certaines productions et consommations pour respecter strictement les limites écologiques', answer: 'dec', info: 'C\'est le principe fondamental de la décroissance.' },
+        { id: 'ec3', label: 'Privilégier les besoins essentiels, la réparation, la réutilisation et la qualité de vie', answer: 'dec', info: 'Approche décroissance centrée sur la sobriété et les besoins essentiels.' },
+        { id: 'ec4', label: 'Maintenir la croissance économique tout en développant recyclage et énergies renouvelables', answer: 'vert', info: 'Approche croissance verte.' }
+      ];
+
+      // Module 3B : 4 familles d'obstacles (4 pts)
+      const M3B_OBSTACLES = [
+        {
+          id: 'ob1',
+          clue: 'Un produit vendu 10 € ne reflète pas les coûts de pollution pour la santé et l\'environnement supportés par la collectivité (externalités), et les fossiles restent subventionnés :',
+          expected: 'Obstacle économique',
+          options: ['Obstacle politique', 'Obstacle économique', 'Obstacle psychologique', 'Obstacle social et culturel']
+        },
+        {
+          id: 'ob2',
+          clue: 'Je veux protéger l\'environnement mais je continue à acheter des objets superflus (dissonance cognitive), ou je me sens impuissant (éco-anxiété) :',
+          expected: 'Obstacle psychologique',
+          options: ['Obstacle politique', 'Obstacle économique', 'Obstacle psychologique', 'Obstacle social et culturel']
+        },
+        {
+          id: 'ob3',
+          clue: 'Des responsables privilégient les résultats visibles avant les prochaines élections (court-termisme) sous l\'influence du lobbying :',
+          expected: 'Obstacle politique',
+          options: ['Obstacle politique', 'Obstacle économique', 'Obstacle psychologique', 'Obstacle social et culturel']
+        },
+        {
+          id: 'ob4',
+          clue: 'La réussite sociale est associée à l\'achat fréquent et les réseaux sociaux enferment dans des bulles informationnelles / désinformation :',
+          expected: 'Obstacle social et culturel',
+          options: ['Obstacle politique', 'Obstacle économique', 'Obstacle psychologique', 'Obstacle social et culturel']
+        }
+      ];
+
+      // Module 3C : Matrice inégalités & Instruments (4 pts)
+      const M3C_JUSTICE = [
+        {
+          id: 'ju1',
+          clue: 'Q1 (Responsabilités — Oxfam 2020) : Quel est le rapport entre les émissions de GES des 1 % les plus riches et des 50 % les plus pauvres ?',
+          expected: 'Les 1 % les plus riches émettent 2× plus que les 50 % les plus pauvres',
+          options: [
+            'Les 1 % les plus riches émettent 2× plus que les 50 % les plus pauvres',
+            'Émissions strictement identiques',
+            'Les 50 % les plus pauvres émettent 4× plus que les 1 %'
+          ]
+        },
+        {
+          id: 'ju2',
+          clue: 'Q3 & Q4 (Efforts et Bénéfices) : Que montrent les exemples de l\'Inde (100k–600k personnes) et d\'Abancay (Andes péruviennes) ?',
+          expected: 'Déplacements forcés pour créer des parcs naturels (efforts) et conflits d\'usage pour l\'eau (bénéfices)',
+          options: [
+            'Déplacements forcés pour créer des parcs naturels (efforts) et conflits d\'usage pour l\'eau (bénéfices)',
+            'Succès de la géothermie urbaine et du biogaz',
+            'Disparition des îlots de chaleur urbains'
+          ]
+        },
+        {
+          id: 'ju3',
+          clue: 'Quel outil propose une électricité renouvelable par défaut ou un triage visible pour encourager un geste écologique SANS l\'imposer ?',
+          expected: 'Un nudge vert',
+          options: ['Un nudge vert', 'Un marché de quotas obligatoires', 'Une politique régressive']
+        },
+        {
+          id: 'ju4',
+          clue: 'Comment qualifie-t-on le fait que certaines communautés marginalisées soient davantage exposées aux usines polluantes, décharges et îlots de chaleur ?',
+          expected: 'Racisme environnemental',
+          options: ['Racisme environnemental', 'Dissonance cognitive', 'Hydroisomérisation']
+        }
+      ];
+
+      // Module 4 : 12 Vrai / Faux (12 pts)
+      const M4_QUESTIONS = [
+        {
+          id: 'vf1', tag: 'Cours Ch. 7',
+          statement: 'L\'agroécologie selon la FAO associe la recherche scientifique formelle aux savoirs traditionnels, autochtones et locaux.',
+          answer: true,
+          explanation: 'VRAI. C\'est le 2e élément de la FAO : la co-création et le partage des connaissances par une éducation participative.'
+        },
+        {
+          id: 'vf2', tag: 'Annale Rattrapage 2025',
+          statement: 'La deuxième génération de biocarburants est produite à partir de cultures alimentaires comme le maïs ou la canne à sucre.',
+          answer: false,
+          explanation: 'FAUX ! Question tombée au Rattrapage 2025 : les cultures alimentaires correspondent à la 1re génération. La 2e génération utilise des résidus NON alimentaires (déchets agricoles/forestiers, paille, bois, huiles usagées).'
+        },
+        {
+          id: 'vf3', tag: 'Annale Rattrapage 2025',
+          statement: 'Les biocarburants de troisième génération (3e gén.) sont produits à partir de micro-algues.',
+          answer: true,
+          explanation: 'VRAI. Les micro-algues (spiruline, diatomées, phytoplancton) ont une forte teneur en lipides (FAMEs) et nécessitent peu de foncier, bien que leur coût reste > 2 €/L.'
+        },
+        {
+          id: 'vf4', tag: 'Cours Ch. 7',
+          statement: 'Un mètre cube (1 m³) de biogaz produit autant d\'électricité qu\'un mètre cube de gaz naturel.',
+          answer: false,
+          explanation: 'FAUX. 1 m³ de biogaz produit 2 kWh d\'électricité + 2,5 kWh de chaleur, contre 3 à 4,5 kWh d\'électricité pour 1 m³ de gaz naturel.'
+        },
+        {
+          id: 'vf5', tag: 'Cours Ch. 7',
+          statement: 'La valorisation des huiles alimentaires usées peut réduire les coûts de production du biodiesel de 60 à 90 %.',
+          answer: true,
+          explanation: 'VRAI. Elle s\'inscrit dans l\'économie circulaire et réduit fortement le coût de la matière première tout en protégeant l\'environnement.'
+        },
+        {
+          id: 'vf6', tag: 'Piège technique',
+          statement: 'Les nanoparticules améliorent toujours la croissance des microalgues et ne sont jamais toxiques, même à très forte concentration.',
+          answer: false,
+          explanation: 'FAUX. Le cours met explicitement en garde : certaines nanoparticules deviennent toxiques à fortes concentrations (risque de pollution secondaire).'
+        },
+        {
+          id: 'vf7', tag: 'Cours Ch. 7',
+          statement: 'Dans la production de bioéthanol, l\'immobilisation des enzymes sur des nanoparticules permet de les réutiliser plusieurs fois et de réduire les coûts.',
+          answer: true,
+          explanation: 'VRAI. Le coût des enzymes (cellulases, hémicellulases, lipases) étant élevé, les fixer sur des NP améliore leur stabilité thermique/pH et leur réutilisation.'
+        },
+        {
+          id: 'vf8', tag: 'Piège Ch. 7',
+          statement: 'En France, l\'empreinte carbone des 10 % les plus aisés est environ 4 fois supérieure à celle des 10 % les plus modestes.',
+          answer: true,
+          explanation: 'VRAI. Ce rapport de 1 à 4 illustre l\'inégalité de responsabilité (axe Q1 de la matrice).'
+        },
+        {
+          id: 'vf9', tag: 'Cours Ch. 7',
+          statement: 'Une taxe carbone non accompagnée de mesures de compensation pour les ménages modestes est une politique régressive.',
+          answer: true,
+          explanation: 'VRAI. Elle pèse proportionnellement plus lourd sur le budget des ménages modestes ; d\'où la nécessité d\'aides ciblées et de transports publics accessibles.'
+        },
+        {
+          id: 'vf10', tag: 'Piège classique',
+          statement: 'Un « nudge vert » est une interdiction légale obligatoire assortie d\'une sanction financière.',
+          answer: false,
+          explanation: 'FAUX. Un nudge vert ENCOURAGE un comportement écologique SANS l\'imposer (ex. offre renouvelable par défaut, triage visible, mobilité simple).'
+        },
+        {
+          id: 'vf11', tag: 'Cours Ch. 7',
+          statement: 'Dans un marché de quotas carbone, un plafond d\'émissions est fixé et les entreprises peuvent échanger des quotas dans les limites du système.',
+          answer: true,
+          explanation: 'VRAI. C\'est le second grand mécanisme de tarification du carbone avec la taxe carbone.'
+        },
+        {
+          id: 'vf12', tag: 'Cours Ch. 7',
+          statement: 'Le risque climatique final dépend uniquement de la météorologie, indépendamment du capital social ou des infrastructures.',
+          answer: false,
+          explanation: 'FAUX. Risque Final = Aléa climatique + Exposition géographique + Vulnérabilité sociale (précarité, manque d\'infrastructures ou d\'assurances).'
+        }
+      ];
+
+      // Module 5 : 3 Questions rédactionnelles d'examen (6 pts)
+      const M5_QUESTIONS = [
+        {
+          id: 'open1',
+          title: 'Question 1 : Qu\'est-ce que la planification urbaine soutenable (avec des exemples de Solutions fondées sur la nature) et comment l\'agroécologie (FAO) complète-t-elle la transition ?',
+          modelAnswer: 'La planification urbaine soutenable organise la croissance urbaine et les infrastructures pour concilier besoins environnementaux, sociaux et économiques à long terme (réduire l\'empreinte et lutter contre l\'îlot de chaleur urbain). Elle mobilise des Solutions fondées sur la nature (SfN) vertes et bleues : canopée/forêts urbaines, parcs, toitures et murs végétalisés, revêtements perméables, fosses de plantation, zones humides artificielles et bassins de rétention. L\'agroécologie (recherche scientifique + pratiques agricoles + mouvements sociaux) complète cette démarche en transformant les systèmes alimentaires autour des 10 éléments de la FAO : diversité, synergies (agroforesterie), efficacité (moins d\'intrants chimiques), recyclage (compost), résilience, co-création des savoirs, valeurs sociales, culture alimentaire, gouvernance responsable et économie circulaire/solidaire.',
+          criteria: [
+            { id: 'o1c1', text: 'J\'ai défini l\'urbanisme durable et cité au moins 3 SfN vertes/bleues (toits verts, revêtements perméables, zones humides, canopée...).' },
+            { id: 'o1c2', text: 'J\'ai défini l\'agroécologie et cité au moins 4 des 10 éléments de la FAO (ex. diversité, synergies, recyclage, efficacité, résilience...).' }
+          ]
+        },
+        {
+          id: 'open2',
+          title: 'Question 2 : Comparez les 4 générations de biocarburants (matière, avantages, limites) et expliquez l\'intérêt et les précautions liées aux nanotechnologies.',
+          modelAnswer: 'Les biocarburants valorisent la biomasse (feedstock) : 1re gén. (cultures alimentaires : maïs, soja, canne ; mature, 0,5–0,7 €/L, −20 à 60 % CO₂, mais concurrence alimentaire et déforestation) ; 2e gén. (résidus non alimentaires : paille, bois, huiles usagées ; émergent, 0,8–1,2 €/L, −70 à 90 % CO₂, sans concurrence alimentaire mais procédés complexes) ; 3e gén. (micro-algues riches en lipides/FAMEs ; expérimental, > 2 €/L, −80 à 90 % CO₂, peu de foncier mais coût/eau/nutriments élevés) ; 4e gén. (algues OGM ; théorique, −60 à 100 % CO₂, enjeux éthiques). Les nanotechnologies (1–100 nm) offrent un fort rapport surface/volume : immobilisation des enzymes pour le bioéthanol (stabilité et réutilisation) et nanocatalyseurs (Fe₃O₄, CaO, NiO) en transestérification pour le biodiesel (jusqu\'à 98 % de rendement). Précautions : toxicité potentielle à forte dose sur les microalgues, pollution secondaire et bilan du cycle de vie complet.',
+          criteria: [
+            { id: 'o2c1', text: 'J\'ai distingué les 4 générations avec matières premières et limites (concurrence alimentaire 1re, coût 3e, éthique 4e).' },
+            { id: 'o2c2', text: 'J\'ai expliqué le rôle des NP (rapport surface/volume, immobilisation enzymes, transestérification) et au moins une limite (toxicité/cycle de vie).' }
+          ]
+        },
+        {
+          id: 'open3',
+          title: 'Question 3 : Expliquez ce qu\'est une « transition écologique juste », les 4 axes de la matrice des inégalités environnementales, les 4 familles d\'obstacles et deux outils pour les surmonter.',
+          modelAnswer: 'Une transition écologique juste vise une économie sobre en carbone et résiliente tout en protégeant les travailleurs (reconversion, protection sociale, ex. fermeture de centrale à charbon) et les populations vulnérables (adaptation locale, équité, inclusion). La matrice des inégalités comprend 4 axes : (Q1) Responsabilités (1 % riches = 2× les 50 % pauvres, Oxfam 2020 ; France 1 à 4) ; (Q2) Vulnérabilités (aléa + exposition + précarité) ; (Q3) Efforts (900k à 14M de personnes déplacées pour des parcs naturels, Inde) ; (Q4) Bénéfices (conflits d\'usage pour l\'eau, ex. Abancay au Pérou). Quatre familles d\'obstacles freinent l\'action : politiques (court-termisme, lobbying), économiques (externalités, subventions fossiles, coûts initiaux), psychologiques (dissonance cognitive, éco-anxiété) et sociaux/culturels (surconsommation, bulles/désinformation). Pour agir : tarification carbone accompagnée d\'aides sociales (taxe carbone ou marché de quotas, évitant un effet régressif) et nudges verts (mobilité simple, triage visible, option renouvelable par défaut).',
+          criteria: [
+            { id: 'o3c1', text: 'J\'ai défini la transition juste (protection travailleurs/vulnérables) et cité les 4 axes (Q1–Q4) avec au moins un exemple ou chiffre.' },
+            { id: 'o3c2', text: 'J\'ai nommé les 4 familles d\'obstacles et proposé deux solutions (ex. taxe carbone avec compensation + nudges verts sans contrainte).' }
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         2. ÉTAT GLOBAL
+         ===================================================================== */
+      let state = {
+        m1aChecked: false, m1aScore: 0,
+        m1bSelected: null, m1bMatches: {}, m1bScore: 0,
+        m2Checked: false, m2Score: 0,
+        m3aChoices: {}, m3Checked: false, m3Score: 0,
+        m4Answers: {}, m4Score: 0,
+        m5Checks: {}, m5Score: 0,
+        weakTopics: new Set()
+      };
+
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function showToast(msg, type = 'info') {
+        try {
+          const c = document.getElementById('toast-container');
+          const styles = {
+            success: 'bg-just-800 text-white border-just-700',
+            error: 'bg-rose-700 text-white border-rose-600',
+            info: 'bg-slate-800 text-white border-slate-700'
+          };
+          const el = document.createElement('div');
+          el.className = `px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-opacity duration-300 ${styles[type] || styles.info}`;
+          el.textContent = msg;
+          c.appendChild(el);
+          setTimeout(() => {
+            el.style.opacity = '0';
+            setTimeout(() => el.remove(), 300);
+          }, 2600);
+        } catch (e) { console.error(e); }
+      }
+
+      /* =====================================================================
+         3. MODULE 1 : SfN (1A) & AGROÉCOLOGIE FAO (1B)
+         ===================================================================== */
+      function checkModule1A() {
+        try {
+          let pts = 0;
+          Object.entries(M1A_ANSWERS).forEach(([id, obj]) => {
+            const sel = document.getElementById(id);
+            sel.classList.remove('border-just-500', 'bg-just-50', 'text-just-900', 'border-rose-400', 'bg-rose-50', 'text-rose-800');
+            if (sel.value === obj.expected) {
+              pts += 1;
+              sel.classList.add('border-just-500', 'bg-just-50', 'text-just-900');
+            } else {
+              sel.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-800');
+              state.weakTopics.add(obj.label);
+            }
+          });
+          state.m1aChecked = true;
+          state.m1aScore = pts;
+          const fb = document.getElementById('feedback-m1a');
+          fb.classList.remove('hidden');
+          fb.className = pts === 5 ? 'text-sm font-semibold text-just-700' : 'text-sm font-semibold text-amber-700';
+          fb.textContent = pts === 5
+            ? 'Parfait ! 5/5 sur l\'urbanisme soutenable et les SfN.'
+            : `Score partie 1A : ${pts}/5. Corrigez les champs en rouge.`;
+          if (pts === 5) showToast('Partie 1A validée : 5/5 !', 'success');
+          updateDashboard();
+        } catch (err) { console.error(err); }
+      }
+
+      let m1bShuffled = shuffleArray(M1B_PAIRS);
+
+      function renderModule1B() {
+        const termsEl = document.getElementById('m1b-terms');
+        const defsEl = document.getElementById('m1b-defs');
+        termsEl.innerHTML = '';
+        defsEl.innerHTML = '';
+
+        M1B_PAIRS.forEach((p) => {
+          const matched = Boolean(state.m1bMatches[p.id]);
+          const isSel = state.m1bSelected === p.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = matched;
+          btn.className = `w-full text-left p-3.5 rounded-xl border text-sm font-bold transition cursor-pointer ${
+            matched
+              ? 'bg-just-50 border-just-400 text-just-900 cursor-default'
+              : isSel
+                ? 'bg-just-700 border-just-800 text-white shadow-md ring-2 ring-just-300'
+                : 'bg-white border-slate-200 text-slate-800 hover:border-just-400 hover:bg-just-50/40'
+          }`;
+          btn.innerHTML = `<div class="flex items-center justify-between gap-2"><span>${p.term}</span>${matched ? '<span class="text-xs px-2 py-0.5 rounded-full bg-just-700 text-white">✓</span>' : ''}</div>`;
+          btn.addEventListener('click', () => {
+            state.m1bSelected = p.id;
+            renderModule1B();
+          });
+          termsEl.appendChild(btn);
+        });
+
+        m1bShuffled.forEach((p) => {
+          const matched = Boolean(state.m1bMatches[p.id]);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = matched;
+          btn.className = `w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm leading-snug transition cursor-pointer ${
+            matched
+              ? 'bg-just-50 border-just-400 text-just-900 cursor-default'
+              : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-just-500 hover:bg-white'
+          }`;
+          btn.innerHTML = `<div>${p.def}</div>${matched ? `<div class="mt-1.5 text-xs font-bold text-just-800">→ ${p.term}</div>` : ''}`;
+          btn.addEventListener('click', () => {
+            const fb = document.getElementById('m1b-feedback');
+            if (!state.m1bSelected) {
+              showToast('Sélectionnez d\'abord un élément FAO dans la colonne de gauche.', 'info');
+              return;
+            }
+            if (state.m1bSelected === p.id) {
+              state.m1bMatches[p.id] = true;
+              state.m1bSelected = null;
+              state.m1bScore = Object.keys(state.m1bMatches).length;
+              fb.classList.remove('hidden');
+              fb.className = 'mt-3 text-sm font-semibold text-just-700';
+              fb.textContent = `✓ Exact ! « ${p.term} » est bien associé.`;
+              renderModule1B();
+              updateDashboard();
+            } else {
+              const wrong = M1B_PAIRS.find((x) => x.id === state.m1bSelected);
+              fb.classList.remove('hidden');
+              fb.className = 'mt-3 text-sm font-semibold text-rose-700';
+              fb.textContent = `✗ Définition incorrecte pour « ${wrong.term} ». Réessayez !`;
+              state.weakTopics.add(`Agroécologie FAO : ${wrong.term}`);
+              showToast('Association incorrecte — essayez une autre définition.', 'error');
+              updateDashboard();
+            }
+          });
+          defsEl.appendChild(btn);
+        });
+      }
+
+      /* =====================================================================
+         4. MODULE 2 : BIOCARBURANTS, NANOTECH & SIMULATEURS
+         ===================================================================== */
+      function renderSelectCards(containerId, items, ringClass) {
+        const grid = document.getElementById(containerId);
+        grid.innerHTML = '';
+        items.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.id = `card-${item.id}`;
+          card.className = 'rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2 transition';
+
+          const p = document.createElement('p');
+          p.className = 'text-xs sm:text-sm font-medium text-slate-800 leading-snug';
+          const strong = document.createElement('strong');
+          strong.textContent = `${idx + 1}. `;
+          p.appendChild(strong);
+          p.appendChild(document.createTextNode(item.clue));
+
+          const select = document.createElement('select');
+          select.id = `sel-${item.id}`;
+          select.className = `w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 ${ringClass}`;
+          const defOpt = document.createElement('option');
+          defOpt.value = '';
+          defOpt.textContent = '-- Choisir la bonne réponse --';
+          select.appendChild(defOpt);
+          item.options.forEach((optText) => {
+            const opt = document.createElement('option');
+            opt.value = optText;
+            opt.textContent = optText;
+            select.appendChild(opt);
+          });
+
+          const res = document.createElement('p');
+          res.id = `res-${item.id}`;
+          res.className = 'hidden text-xs font-semibold';
+
+          card.appendChild(p);
+          card.appendChild(select);
+          card.appendChild(res);
+          grid.appendChild(card);
+        });
+      }
+
+      function checkModule2() {
+        try {
+          let pts = 0;
+          [...M2A_ITEMS, ...M2B_ITEMS].forEach((item) => {
+            const sel = document.getElementById(`sel-${item.id}`);
+            const card = document.getElementById(`card-${item.id}`);
+            const res = document.getElementById(`res-${item.id}`);
+            card.classList.remove('border-slate-200', 'bg-slate-50/70', 'border-just-400', 'bg-just-50', 'border-rose-300', 'bg-rose-50');
+            res.classList.remove('hidden', 'text-just-800', 'text-rose-700');
+            if (sel.value === item.expected) {
+              pts += 1;
+              card.classList.add('border-just-400', 'bg-just-50');
+              res.classList.add('text-just-800');
+              res.textContent = `✓ Exact : ${item.expected}`;
+            } else {
+              card.classList.add('border-rose-300', 'bg-rose-50');
+              res.classList.add('text-rose-700');
+              res.textContent = `✗ Attendu : ${item.expected}`;
+              state.weakTopics.add(`Biocarburants / Nanotech : ${item.expected.slice(0, 52)}`);
+            }
+          });
+          state.m2Checked = true;
+          state.m2Score = pts;
+          const fb = document.getElementById('feedback-m2');
+          fb.classList.remove('hidden');
+          fb.className = pts === 10 ? 'text-sm font-semibold text-just-700' : 'text-sm font-semibold text-amber-700';
+          fb.textContent = pts === 10
+            ? 'Bravo ! 10/10 — Biocarburants et nanotechnologies parfaitement maîtrisés.'
+            : `Score : ${pts}/10. Vérifiez les corrections en rouge ci-dessus.`;
+          if (pts === 10) showToast('Module 2 validé : 10/10 !', 'success');
+          updateDashboard();
+        } catch (err) { console.error(err); }
+      }
+
+      function runBiogasCalc() {
+        const vol = parseFloat(document.getElementById('sim-biogas-m3').value);
+        const out = document.getElementById('sim-biogas-out');
+        if (Number.isNaN(vol) || vol <= 0) {
+          out.textContent = 'Veuillez saisir un volume strictement positif en m³.';
+          return;
+        }
+        const elec = (vol * 2).toLocaleString('fr-FR');
+        const heat = (vol * 2.5).toLocaleString('fr-FR');
+        const ngMin = (vol * 3).toLocaleString('fr-FR');
+        const ngMax = (vol * 4.5).toLocaleString('fr-FR');
+        out.innerHTML = `<strong>${vol.toLocaleString('fr-FR')} m³ de biogaz</strong> = <strong>${elec} kWh élec. + ${heat} kWh chaleur</strong> (contre <strong>${ngMin} à ${ngMax} kWh élec.</strong> pour du gaz naturel).`;
+      }
+
+      /* =====================================================================
+         5. MODULE 3 : CROISSANCE/DÉCROISSANCE, OBSTACLES & INÉGALITÉS
+         ===================================================================== */
+      function renderModule3A() {
+        const grid = document.getElementById('m3a-grid');
+        grid.innerHTML = '';
+        M3A_ECON.forEach((item) => {
+          const ch = state.m3aChoices[item.id];
+          const checked = state.m3Checked;
+          const ok = checked && ch === item.answer;
+          const bad = checked && ch !== item.answer;
+
+          const card = document.createElement('div');
+          card.className = `rounded-xl border p-3.5 transition ${ok ? 'border-just-400 bg-just-50' : bad ? 'border-rose-300 bg-rose-50' : 'border-slate-200 bg-slate-50/70'}`;
+          card.innerHTML = `
+            <p class="text-xs sm:text-sm font-semibold text-slate-900 mb-2.5">${item.label}</p>
+            <div class="flex gap-2">
+              <button type="button" data-id="${item.id}" data-val="vert"
+                class="m3a-btn flex-1 py-2 px-2 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                  ch === 'vert' ? 'bg-just-700 text-white border-just-800' : 'bg-white text-slate-700 border-slate-300 hover:bg-just-50'
+                }">Croissance verte</button>
+              <button type="button" data-id="${item.id}" data-val="dec"
+                class="m3a-btn flex-1 py-2 px-2 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                  ch === 'dec' ? 'bg-purple-700 text-white border-purple-800' : 'bg-white text-slate-700 border-slate-300 hover:bg-purple-50'
+                }">Décroissance</button>
+            </div>
+            ${checked ? `<p class="mt-2 text-xs font-medium ${ok ? 'text-just-800' : 'text-rose-700'}">${ok ? '✓ Exact :' : `✗ Attendu : ${item.answer === 'vert' ? 'Croissance verte' : 'Décroissance'} —`} ${item.info}</p>` : ''}
+          `;
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll('.m3a-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.m3aChoices[btn.getAttribute('data-id')] = btn.getAttribute('data-val');
+            state.m3Checked = false;
+            renderModule3A();
+          });
+        });
+      }
+
+      function checkModule3() {
+        try {
+          let pts = 0;
+          let econErr = false;
+          M3A_ECON.forEach((it) => {
+            if (state.m3aChoices[it.id] === it.answer) pts += 1;
+            else econErr = true;
+          });
+          if (econErr) state.weakTopics.add('Distinction Croissance verte vs. Décroissance');
+
+          [...M3B_OBSTACLES, ...M3C_JUSTICE].forEach((item) => {
+            const sel = document.getElementById(`sel-${item.id}`);
+            const card = document.getElementById(`card-${item.id}`);
+            const res = document.getElementById(`res-${item.id}`);
+            card.classList.remove('border-slate-200', 'bg-slate-50/70', 'border-just-400', 'bg-just-50', 'border-rose-300', 'bg-rose-50');
+            res.classList.remove('hidden', 'text-just-800', 'text-rose-700');
+            if (sel.value === item.expected) {
+              pts += 1;
+              card.classList.add('border-just-400', 'bg-just-50');
+              res.classList.add('text-just-800');
+              res.textContent = `✓ Exact : ${item.expected}`;
+            } else {
+              card.classList.add('border-rose-300', 'bg-rose-50');
+              res.classList.add('text-rose-700');
+              res.textContent = `✗ Attendu : ${item.expected}`;
+              state.weakTopics.add(`Justice / Obstacles : ${item.expected.slice(0, 50)}`);
+            }
+          });
+
+          state.m3Checked = true;
+          state.m3Score = pts;
+          renderModule3A();
+          const fb = document.getElementById('feedback-m3');
+          fb.classList.remove('hidden');
+          fb.className = pts === 12 ? 'text-sm font-semibold text-just-700' : 'text-sm font-semibold text-amber-700';
+          fb.textContent = pts === 12
+            ? 'Excellent ! 12/12 — Justice climatique, modèles économiques et obstacles maîtrisés.'
+            : `Score : ${pts}/12. Vérifiez les corrections en rouge ci-dessus.`;
+          if (pts === 12) showToast('Module 3 validé : 12/12 !', 'success');
+          updateDashboard();
+        } catch (err) { console.error(err); }
+      }
+
+      /* =====================================================================
+         6. MODULE 4 : VRAI / FAUX
+         ===================================================================== */
+      function renderModule4() {
+        const list = document.getElementById('m4-questions-list');
+        list.innerHTML = '';
+        M4_QUESTIONS.forEach((q, idx) => {
+          const userAns = state.m4Answers[q.id];
+          const answered = typeof userAns === 'boolean';
+          const ok = answered && userAns === q.answer;
+          const style = answered ? (ok ? 'border-just-300 bg-just-50/60' : 'border-rose-300 bg-rose-50/60') : 'border-slate-200 bg-white';
+
+          const div = document.createElement('div');
+          div.className = `rounded-xl border p-4 transition ${style}`;
+          div.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-md ${q.tag.includes('Annale') || q.tag.includes('Piège') ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-700'}">${q.tag}</span>
+                  <span class="text-xs text-slate-400 font-semibold">Q${idx + 1}</span>
+                </div>
+                <p class="text-sm font-semibold text-slate-900">${q.statement}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-qid="${q.id}" data-val="true"
+                  class="m4-btn px-4 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                    userAns === true ? (q.answer === true ? 'bg-just-700 text-white border-just-800' : 'bg-rose-600 text-white border-rose-700') : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                  }">VRAI</button>
+                <button type="button" data-qid="${q.id}" data-val="false"
+                  class="m4-btn px-4 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                    userAns === false ? (q.answer === false ? 'bg-just-700 text-white border-just-800' : 'bg-rose-600 text-white border-rose-700') : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                  }">FAUX</button>
+              </div>
+            </div>
+            ${answered ? `<div class="mt-3 pt-2.5 border-t ${ok ? 'border-just-200 text-just-900' : 'border-rose-200 text-rose-900'} text-xs sm:text-sm leading-relaxed"><strong>${ok ? '✓ Bonne réponse !' : '✗ Piège repéré !'}</strong> ${q.explanation}</div>` : ''}
+          `;
+          list.appendChild(div);
+        });
+
+        list.querySelectorAll('.m4-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const qid = btn.getAttribute('data-qid');
+            const val = btn.getAttribute('data-val') === 'true';
+            state.m4Answers[qid] = val;
+            const qObj = M4_QUESTIONS.find((x) => x.id === qid);
+            if (qObj && val !== qObj.answer) {
+              state.weakTopics.add(`Vrai/Faux : ${qObj.statement.slice(0, 65)}…`);
+            }
+            state.m4Score = M4_QUESTIONS.filter((x) => state.m4Answers[x.id] === x.answer).length;
+            renderModule4();
+            updateDashboard();
+          });
+        });
+      }
+
+      /* =====================================================================
+         7. MODULE 5 : QUESTIONS RÉDACTIONNELLES
+         ===================================================================== */
+      function renderModule5() {
+        const box = document.getElementById('m5-open-questions');
+        box.innerHTML = '';
+        M5_QUESTIONS.forEach((q) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-3';
+          card.innerHTML = `
+            <h4 class="text-sm sm:text-base font-bold text-slate-900">${q.title}</h4>
+            <textarea rows="3" placeholder="Rédigez votre réponse structurée ici..." class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-just-500"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" data-open="${q.id}" class="m5-toggle px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer">
+                Afficher / Masquer le corrigé type
+              </button>
+              <span class="text-xs text-slate-500">Auto-évaluation : 1 pt par critère</span>
+            </div>
+            <div id="corr-${q.id}" class="hidden bg-white border border-just-200 rounded-xl p-4 space-y-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-just-700">Corrigé type Cnam TED001</span>
+                <p class="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">${q.modelAnswer}</p>
+              </div>
+              <div class="pt-2 border-t border-slate-100 space-y-2">
+                <p class="text-xs font-bold text-slate-800">Cochez les critères réussis dans votre réponse :</p>
+                ${q.criteria.map((c) => `
+                  <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+                    <input type="checkbox" data-crit="${c.id}" ${state.m5Checks[c.id] ? 'checked' : ''} class="m5-cb mt-0.5 rounded text-just-700 focus:ring-just-500" />
+                    <span>${c.text}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          box.appendChild(card);
+        });
+
+        box.querySelectorAll('.m5-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const el = document.getElementById(`corr-${btn.getAttribute('data-open')}`);
+            if (el) el.classList.toggle('hidden');
+          });
+        });
+
+        box.querySelectorAll('.m5-cb').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            state.m5Checks[cb.getAttribute('data-crit')] = cb.checked;
+            state.m5Score = Object.values(state.m5Checks).filter(Boolean).length;
+            updateDashboard();
+          });
+        });
+      }
+
+      /* =====================================================================
+         8. TABLEAU DE BORD & DIAGNOSTIC
+         ===================================================================== */
+      function updateDashboard() {
+        const m1 = state.m1aScore + state.m1bScore;
+        const total = m1 + state.m2Score + state.m3Score + state.m4Score + state.m5Score;
+        const max = 50;
+        const pct = Math.round((total / max) * 100);
+
+        document.getElementById('score-m1').textContent = `${m1} / 10 pts`;
+        document.getElementById('score-m2').textContent = `${state.m2Score} / 10 pts`;
+        document.getElementById('score-m3').textContent = `${state.m3Score} / 12 pts`;
+        document.getElementById('score-m4').textContent = `${state.m4Score} / 12 pts`;
+        document.getElementById('score-m5').textContent = `${state.m5Score} / 6 pts`;
+
+        document.getElementById('global-score-text').textContent = `${total} / ${max}`;
+        document.getElementById('global-percent-badge').textContent = `${pct}%`;
+        document.getElementById('global-progress-bar').style.width = `${pct}%`;
+
+        let done = 0;
+        if (state.m1aChecked && state.m1bScore === 5) done++;
+        if (state.m2Checked) done++;
+        if (state.m3Checked) done++;
+        if (Object.keys(state.m4Answers).length === 12) done++;
+        if (state.m5Score > 0) done++;
+        document.getElementById('global-answered-text').textContent = `${done}/5 modules`;
+
+        const mods = [
+          { name: '1. SfN & Agroéco.', s: m1, m: 10 },
+          { name: '2. Biocarb. & Nano', s: state.m2Score, m: 10 },
+          { name: '3. Justice & Obst.', s: state.m3Score, m: 12 },
+          { name: '4. Vrai / Faux', s: state.m4Score, m: 12 },
+          { name: '5. Rédaction', s: state.m5Score, m: 6 }
+        ];
+        document.getElementById('bilan-module-cards').innerHTML = mods.map((x) => `
+          <div class="bg-slate-800 border border-slate-700 rounded-xl p-3.5">
+            <div class="text-xs font-semibold text-slate-300">${x.name}</div>
+            <div class="mt-1 text-lg font-extrabold text-white">${x.s} <span class="text-xs font-normal text-slate-400">/ ${x.m}</span></div>
+            <div class="mt-2 w-full h-1.5 bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full bg-just-500 rounded-full transition-all duration-300" style="width: ${Math.round((x.s / x.m) * 100)}%"></div>
+            </div>
+          </div>
+        `).join('');
+
+        const badge = document.getElementById('bilan-level-badge');
+        document.getElementById('bilan-total-label').textContent = `${total} / ${max} points validés (${pct}%)`;
+        if (pct >= 85) {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-just-600 text-white';
+          badge.textContent = 'Prêt pour l\'examen (Excellente maîtrise)';
+        } else if (pct >= 60) {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-amber-600 text-white';
+          badge.textContent = 'Bonne progression — Consolidez vos points faibles';
+        } else if (total > 0) {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-orange-600 text-white';
+          badge.textContent = 'En apprentissage — Poursuivez l\'entraînement';
+        } else {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-slate-700 text-slate-200';
+          badge.textContent = 'En cours d\'évaluation';
+        }
+
+        const rec = document.getElementById('bilan-recommendations');
+        const arr = Array.from(state.weakTopics);
+        if (arr.length === 0 && total > 0) {
+          rec.innerHTML = '<li class="text-just-300 font-medium">Aucune erreur détectée pour le moment ! Vous maîtrisez très bien le Chapitre 7.</li>';
+        } else if (arr.length > 0) {
+          rec.innerHTML = arr.slice(0, 8).map((w) => `<li>${w}</li>`).join('');
+        } else {
+          rec.innerHTML = '<li>Complétez les modules ci-dessus pour générer automatiquement votre diagnostic personnalisé.</li>';
+        }
+      }
+
+      /* =====================================================================
+         9. RÉINITIALISATION & INITIALISATION
+         ===================================================================== */
+      function resetAll() {
+        state = {
+          m1aChecked: false, m1aScore: 0,
+          m1bSelected: null, m1bMatches: {}, m1bScore: 0,
+          m2Checked: false, m2Score: 0,
+          m3aChoices: {}, m3Checked: false, m3Score: 0,
+          m4Answers: {}, m4Score: 0,
+          m5Checks: {}, m5Score: 0,
+          weakTopics: new Set()
+        };
+        m1bShuffled = shuffleArray(M1B_PAIRS);
+
+        Object.keys(M1A_ANSWERS).forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.value = '';
+            el.classList.remove('border-just-500', 'bg-just-50', 'text-just-900', 'border-rose-400', 'bg-rose-50', 'text-rose-800');
+          }
+        });
+        ['feedback-m1a', 'm1b-feedback', 'feedback-m2', 'feedback-m3'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
+
+        renderModule1B();
+        renderSelectCards('m2a-grid', M2A_ITEMS, 'focus:ring-amber-500');
+        renderSelectCards('m2b-grid', M2B_ITEMS, 'focus:ring-amber-500');
+        renderModule3A();
+        renderSelectCards('m3b-grid', M3B_OBSTACLES, 'focus:ring-just-500');
+        renderSelectCards('m3c-grid', M3C_JUSTICE, 'focus:ring-just-500');
+        renderModule4();
+        renderModule5();
+        updateDashboard();
+        showToast('Fiche du Chapitre 7 réinitialisée !', 'info');
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        try {
+          renderModule1B();
+          renderSelectCards('m2a-grid', M2A_ITEMS, 'focus:ring-amber-500');
+          renderSelectCards('m2b-grid', M2B_ITEMS, 'focus:ring-amber-500');
+          renderModule3A();
+          renderSelectCards('m3b-grid', M3B_OBSTACLES, 'focus:ring-just-500');
+          renderSelectCards('m3c-grid', M3C_JUSTICE, 'focus:ring-just-500');
+          renderModule4();
+          renderModule5();
+          updateDashboard();
+
+          document.getElementById('btn-check-m1a').addEventListener('click', checkModule1A);
+          document.getElementById('btn-check-m2').addEventListener('click', checkModule2);
+          document.getElementById('btn-sim-biogas').addEventListener('click', runBiogasCalc);
+          document.getElementById('btn-check-m3').addEventListener('click', checkModule3);
+          document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+          // Explorateur des 4 générations
+          document.querySelectorAll('.gen-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const g = btn.getAttribute('data-gen');
+              document.getElementById('gen-info-out').innerHTML = GEN_DATA[g];
+              document.querySelectorAll('.gen-btn').forEach((b) => {
+                b.className = b === btn
+                  ? 'gen-btn py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white cursor-pointer'
+                  : 'gen-btn py-1.5 rounded-lg text-xs font-bold bg-slate-700 text-slate-200 hover:bg-slate-600 cursor-pointer';
+              });
+            });
+          });
+
+          const modal = document.getElementById('reset-modal');
+          document.getElementById('btn-reset-request').addEventListener('click', () => { modal.classList.remove('hidden'); modal.classList.add('flex'); });
+          document.getElementById('btn-reset-cancel').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); });
+          document.getElementById('btn-reset-confirm').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); resetAll(); });
+        } catch (err) {
+          console.error('Erreur initialisation Chapitre 7:', err);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

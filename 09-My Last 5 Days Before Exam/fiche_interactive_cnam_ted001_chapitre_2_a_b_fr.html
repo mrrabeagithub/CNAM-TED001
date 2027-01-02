@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cnam TED001 — Fiche Interactive Chapitre 2 (A & B)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            atmo: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              200: '#bae0fd',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      section { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== EN-TÊTE COLLANT & SUIVI DE SCORE ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-atmo-800 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
+            CH2
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+              Cnam Liban — TED001 <span class="hidden sm:inline font-normal text-slate-500">| Chapitre 2 (A &amp; B)</span>
+            </h1>
+            <p class="text-xs text-slate-500">Météorologie, Atmosphère, Rayonnement, Température, Humidité &amp; Nuages</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="bg-atmo-50 border border-atmo-200 rounded-xl px-3 py-1.5 flex items-center gap-2">
+            <span class="text-xs font-medium text-atmo-800">Score :</span>
+            <span id="global-score-text" class="text-sm font-extrabold text-atmo-900">0 / 50</span>
+            <span id="global-percent-badge" class="text-xs font-bold px-2 py-0.5 rounded-lg bg-atmo-700 text-white">0%</span>
+          </div>
+          <button id="btn-print" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
+            Imprimer / PDF
+          </button>
+          <button id="btn-reset-request" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition cursor-pointer">
+            Réinitialiser
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre de progression -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="global-progress-bar" class="h-full bg-gradient-to-r from-atmo-600 to-teal-500 transition-all duration-500 rounded-full" style="width: 0%;"></div>
+        </div>
+        <span id="global-answered-text" class="text-xs font-medium text-slate-500 whitespace-nowrap">0/5 modules</span>
+      </div>
+
+      <!-- Navigation rapide -->
+      <nav class="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1 text-xs" aria-label="Modules Chapitre 2">
+        <a href="#module-1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-atmo-100 hover:text-atmo-800 font-medium text-slate-700 whitespace-nowrap transition">1. Atmosphère &amp; Télédétection</a>
+        <a href="#module-2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-atmo-100 hover:text-atmo-800 font-medium text-slate-700 whitespace-nowrap transition">2. Calculs &amp; GDD</a>
+        <a href="#module-3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-atmo-100 hover:text-atmo-800 font-medium text-slate-700 whitespace-nowrap transition">3. Lumière &amp; Nuages</a>
+        <a href="#module-4" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-atmo-100 hover:text-atmo-800 font-medium text-slate-700 whitespace-nowrap transition">4. Vrai / Faux</a>
+        <a href="#module-5" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-atmo-100 hover:text-atmo-800 font-medium text-slate-700 whitespace-nowrap transition">5. Rédaction</a>
+        <a href="#bilan-section" class="px-3 py-1.5 rounded-lg bg-atmo-50 hover:bg-atmo-100 font-semibold text-atmo-800 whitespace-nowrap transition">Bilan Final</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== NOTIFICATIONS TOAST ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print" aria-live="polite"></div>
+
+  <!-- ==================== MODALE DE RÉINITIALISATION (SANS CONFIRM) ==================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 no-print" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6">
+      <h2 class="text-lg font-bold text-slate-900">Réinitialiser la fiche du Chapitre 2 ?</h2>
+      <p class="mt-2 text-sm text-slate-600">Toutes vos réponses, calculs et scores seront remis à zéro pour recommencer un nouvel entraînement.</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="btn-reset-cancel" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition cursor-pointer">Annuler</button>
+        <button id="btn-reset-confirm" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl bg-rose-600 text-white hover:bg-rose-700 transition cursor-pointer">Oui, réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONTENU PRINCIPAL ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8 flex-1">
+
+    <!-- BANNIÈRE D'INTRODUCTION -->
+    <section class="bg-gradient-to-br from-atmo-900 via-atmo-800 to-teal-900 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full text-atmo-100">
+            Préparation Examen — Cnam TED001 (Chapitres 2A &amp; 2B)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Fiche Interactive : Physique Atmosphérique &amp; Météorologie
+          </h2>
+          <p class="text-sm sm:text-base text-atmo-100/95 leading-relaxed">
+            Maîtrisez les notions clés et les exercices pratiques : <strong>couches atmosphériques</strong>, <strong>4 résolutions satellitaires</strong>, <strong>conversions thermiques &amp; GDD</strong>, <strong>psychromètre</strong>, <strong>classification des nuages</strong>, <strong>pièges des annales</strong> et <strong>rédaction type examen</strong>.
+          </p>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 shrink-0">
+          <p class="font-semibold text-white">Barème (50 points) :</p>
+          <p class="text-atmo-100">• Module 1 : Atmosphère &amp; Télédétection (<strong>10 pts</strong>)</p>
+          <p class="text-atmo-100">• Module 2 : Calculs &amp; GDD (<strong>10 pts</strong>)</p>
+          <p class="text-atmo-100">• Module 3 : Lumière, Nuages &amp; Octas (<strong>12 pts</strong>)</p>
+          <p class="text-atmo-100">• Module 4 : Vrai / Faux Annales (<strong>12 pts</strong>)</p>
+          <p class="text-atmo-100">• Module 5 : Questions d'examen (<strong>6 pts</strong>)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 1 : ATMOSPHÈRE, COUCHES & 4 RÉSOLUTIONS                         -->
+    <!-- ====================================================================== -->
+    <section id="module-1" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-atmo-700">Module 1 • Chapitre 2A</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Structure de l'atmosphère &amp; Télédétection spatiale</h3>
+        </div>
+        <span id="score-m1" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 10 pts</span>
+      </div>
+
+      <!-- Onglets 1A / 1B -->
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button id="tab-m1a" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-atmo-700 text-white transition cursor-pointer">
+          1A. Couches atmosphériques &amp; Ozone (5 pts)
+        </button>
+        <button id="tab-m1b" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+          1B. Les 4 résolutions &amp; Satellites (5 pts)
+        </button>
+      </div>
+
+      <p class="mt-3 text-xs sm:text-sm text-slate-600">
+        <strong>Consigne :</strong> Cliquez d'abord sur un <strong>concept</strong> dans la colonne de gauche, puis sur sa <strong>caractéristique exacte</strong> à droite.
+      </p>
+
+      <!-- Panel 1A -->
+      <div id="panel-m1a" class="mt-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div id="m1a-terms" class="space-y-2.5"></div>
+          <div id="m1a-defs" class="space-y-2.5"></div>
+        </div>
+        <div id="m1a-feedback" class="mt-4 text-sm font-medium hidden"></div>
+      </div>
+
+      <!-- Panel 1B -->
+      <div id="panel-m1b" class="mt-4 hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div id="m1b-terms" class="space-y-2.5"></div>
+          <div id="m1b-defs" class="space-y-2.5"></div>
+        </div>
+        <div id="m1b-feedback" class="mt-4 text-sm font-medium hidden"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 2 : CALCULS PRATIQUES (TEMPÉRATURE, GDD, BAROMÈTRE, HUMIDITÉ)   -->
+    <!-- ====================================================================== -->
+    <section id="module-2" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-atmo-700">Module 2 • Applications Quantitatives</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Calculs d'examen : Températures, GDD, Pression &amp; Psychromètre</h3>
+        </div>
+        <span id="score-m2" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 10 pts</span>
+      </div>
+
+      <!-- Rappels de formules -->
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs bg-atmo-50 border border-atmo-200 rounded-xl p-3.5 text-atmo-900">
+        <div><strong>Température :</strong> °C = 5/9 (°F − 32) | K = °C + 273</div>
+        <div><strong>GDD :</strong> [(T<sub>max</sub> + T<sub>min</sub>) / 2] − T<sub>B</sub> <span class="text-atmo-700">(contraintes T<sub>min</sub>&lt;T<sub>B</sub> et T<sub>max</sub>&gt;30)</span></div>
+        <div><strong>Humidité &amp; Altitude :</strong> U = 100 × e/e<sub>max</sub> | −6,5 °C/km</div>
+      </div>
+
+      <!-- 10 Questions de calcul / application -->
+      <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4" id="m2-calc-grid">
+        <!-- Injecté par JS -->
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <button id="btn-check-m2" type="button" class="px-5 py-2.5 rounded-xl bg-atmo-700 hover:bg-atmo-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Vérifier mes calculs (Module 2)
+        </button>
+        <div id="feedback-m2" class="text-sm font-medium hidden"></div>
+      </div>
+
+      <!-- Mini-Simulateur interactif GDD pour s'entraîner librement -->
+      <div class="mt-6 pt-5 border-t border-slate-100">
+        <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h4 class="text-sm font-bold text-atmo-200">Simulateur libre de GDD (Degrés-Jours de Croissance avec contraintes du cours)</h4>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300">Outil d'entraînement</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+            <div>
+              <label for="sim-tmax" class="block text-xs text-slate-300 mb-1">T<sub>max</sub> (°C)</label>
+              <input id="sim-tmax" type="number" step="0.5" value="15" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-atmo-500" />
+            </div>
+            <div>
+              <label for="sim-tmin" class="block text-xs text-slate-300 mb-1">T<sub>min</sub> (°C)</label>
+              <input id="sim-tmin" type="number" step="0.5" value="2" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-atmo-500" />
+            </div>
+            <div>
+              <label for="sim-tb" class="block text-xs text-slate-300 mb-1">T<sub>base</sub> (T<sub>B</sub>, °C)</label>
+              <input id="sim-tb" type="number" step="0.5" value="5" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-atmo-500" />
+            </div>
+            <button id="btn-sim-gdd" type="button" class="px-4 py-2 rounded-xl bg-atmo-600 hover:bg-atmo-500 text-white text-sm font-bold transition cursor-pointer">
+              Calculer GDD
+            </button>
+          </div>
+          <div id="sim-gdd-result" class="mt-3 text-xs sm:text-sm text-atmo-200 bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+            Exemple du cerisier : T<sub>min</sub> (2 °C) &lt; T<sub>B</sub> (5 °C) → ajusté à 5 °C. Moyenne = (15 + 5)/2 = 10 °C → <strong>5 GDD/jour</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 3 : LUMIÈRE, RÉFLECTANCE, NUAGES & OCTAS                        -->
+    <!-- ====================================================================== -->
+    <section id="module-3" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-atmo-700">Module 3 • Rayonnement &amp; Néphologie</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Spectre lumineux, Réflectance foliaire, Nuages &amp; Octas</h3>
+        </div>
+        <span id="score-m3" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 12 pts</span>
+      </div>
+
+      <!-- 3A : Spectre & Capteurs (4 pts) -->
+      <div class="mt-5">
+        <p class="text-sm font-bold text-slate-900 mb-3">3A. Rayonnement solaire, réflectance d'une feuille verte et capteurs (4 pts) :</p>
+        <div class="space-y-3 text-sm leading-7 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <p>
+            <strong>1. Réflectance d'une feuille saine :</strong> Dans le <strong>proche infrarouge (700–1300 nm)</strong>, la réflectance atteint 40 à 50 % grâce à la structure cellulaire (mésophylle spongieux), ce qui est utilisé pour calculer l'indice de santé végétale
+            <select id="q3-1" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-atmo-500">
+              <option value="">-- choisir --</option>
+              <option value="ndvi">NDVI</option>
+              <option value="gdd">GDD</option>
+              <option value="asos">ASOS</option>
+            </select>.
+          </p>
+          <p>
+            <strong>2. Choix du capteur :</strong> Pour mesurer uniquement le rayonnement photosynthétiquement actif (<strong>400–700 nm</strong>) en comptant les photons dans une serre agricole, on utilise un
+            <select id="q3-2" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-atmo-500">
+              <option value="">-- choisir --</option>
+              <option value="pyranometre">Pyranomètre (310–2800 nm)</option>
+              <option value="quantique">Capteur quantique PAR</option>
+              <option value="celometre">Célomètre</option>
+            </select>.
+          </p>
+          <p>
+            <strong>3. Rayons Ultraviolets :</strong> Les rayons UV les plus courts et les plus dangereux, pratiquement <strong>entièrement bloqués</strong> par la couche d'ozone, sont les
+            <select id="q3-3" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-atmo-500">
+              <option value="">-- choisir --</option>
+              <option value="uva">UV-A (315–400 nm)</option>
+              <option value="uvb">UV-B (280–315 nm)</option>
+              <option value="uvc">UV-C (100–280 nm)</option>
+            </select>.
+          </p>
+          <p>
+            <strong>4. Bilan solaire global :</strong> Sur 100 % du rayonnement solaire incident (342 W/m<sup>2</sup> en moyenne terrestre), environ <strong>30 %</strong> est réfléchi (albédo), ~19–20 % absorbé par l'atmosphère/nuages, et environ
+            <select id="q3-4" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-atmo-500">
+              <option value="">-- choisir --</option>
+              <option value="50">50 à 51 %</option>
+              <option value="15">15 %</option>
+              <option value="84">84 %</option>
+            </select>
+            est absorbé par la surface terrestre.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3B : Identification des nuages & Octas (8 pts) -->
+      <div class="mt-6 pt-5 border-t border-slate-100">
+        <p class="text-sm font-bold text-slate-900 mb-3">3B. Identifiez le genre de nuage ou le code d'octas correspondant à chaque indice (8 pts) :</p>
+        <div id="m3-clouds-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Injecté par JS -->
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <button id="btn-check-m3" type="button" class="px-5 py-2.5 rounded-xl bg-atmo-700 hover:bg-atmo-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Vérifier le Module 3
+        </button>
+        <div id="feedback-m3" class="text-sm font-medium hidden"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 4 : VRAI / FAUX — ANNALES CNAM LIBAN                            -->
+    <!-- ====================================================================== -->
+    <section id="module-4" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-atmo-700">Module 4 • Entraînement Examen</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Vrai ou Faux : Les pièges du Chapitre 2 (Annales Cnam Liban)</h3>
+        </div>
+        <span id="score-m4" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 12 pts</span>
+      </div>
+
+      <p class="mt-4 text-sm text-slate-600">
+        Répondez par <strong>VRAI</strong> ou <strong>FAUX</strong> pour chaque affirmation. La correction expliquée s'affiche instantanément.
+      </p>
+
+      <div id="m4-questions-list" class="mt-5 space-y-3">
+        <!-- Injecté par JS -->
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 5 : QUESTIONS RÉDACTIONNELLES D'EXAMEN                          -->
+    <!-- ====================================================================== -->
+    <section id="module-5" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-atmo-700">Module 5 • Rédaction Type Examen</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Questions ouvertes des annales (auto-évaluation guidée)</h3>
+        </div>
+        <span id="score-m5" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 6 pts</span>
+      </div>
+
+      <p class="mt-4 text-sm text-slate-600">
+        Les questions 1 et 2 ci-dessous tombent régulièrement à l'examen du Cnam Liban. Rédigez vos idées, comparez avec le corrigé type, puis cochez vos critères réussis.
+      </p>
+
+      <div id="m5-open-questions" class="mt-5 space-y-5">
+        <!-- Injecté par JS -->
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- BILAN FINAL & PLAN DE RÉVISION CIBLÉ                                   -->
+    <!-- ====================================================================== -->
+    <section id="bilan-section" class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md scroll-mt-36">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-700">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-atmo-400">Tableau de bord — Chapitre 2</span>
+          <h3 class="text-2xl font-extrabold mt-1">Bilan de maîtrise (Parties 2A &amp; 2B)</h3>
+        </div>
+        <div class="text-left md:text-right">
+          <div id="bilan-level-badge" class="inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-slate-700 text-slate-200">
+            En cours d'évaluation
+          </div>
+          <p id="bilan-total-label" class="text-xs text-slate-400 mt-1">0 / 50 points validés (0%)</p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-5 gap-3" id="bilan-module-cards"></div>
+
+      <div class="mt-6 bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+        <h4 class="text-sm font-bold text-atmo-300 mb-2">Notions prioritaires à revoir avant l'examen :</h4>
+        <ul id="bilan-recommendations" class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+          <li>Complétez les modules ci-dessus pour générer automatiquement votre diagnostic personnalisé.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center text-xs text-slate-400 py-6 border-t border-slate-200 bg-white no-print">
+    Cnam Liban — TED001 (Chapitre 2A &amp; 2B) • Fiche interactive de révision en français
+  </footer>
+
+  <!-- ==================== SCRIPT INTERACTIF ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. DONNÉES PÉDAGOGIQUES (100% conformes aux PDF Ch. 2A & 2B + Annales)
+         ===================================================================== */
+
+      // Module 1A : Couches atmosphériques & Ozone (5 pts)
+      const M1A_PAIRS = [
+        { id: 'a1', term: 'Troposphère (0–12 km)', def: 'Couche la plus dense (75 % de la masse), quasi toute la vapeur d\'eau et tous les phénomènes météo ; T° baisse de 0,60 °C/100 m.' },
+        { id: 'a2', term: 'Stratosphère (12–50 km)', def: 'T° augmente avec l\'altitude (jusqu\'à ~0 °C) grâce à l\'ozone ; très stable, sans nuages, idéale pour les vols longue distance.' },
+        { id: 'a3', term: 'Mésosphère (50–80 km)', def: 'Couche la plus froide de l\'atmosphère (jusqu\'à −100 °C) ; nuages de glace et combustion des météorites.' },
+        { id: 'a4', term: 'Thermosphère (90–1280 km)', def: 'Pression quasi nulle, T° très élevée (300 à 1600 °C selon l\'activité solaire) ; absorption des UV très courts (100–200 nm).' },
+        { id: 'a5', term: 'Photolyse (Couche d\'ozone)', def: 'Processus où les UV énergétiques (< 240 nm) divisent O₂ en deux atomes d\'oxygène qui se combinent à O₂ pour former O₃ (19–30 km).' }
+      ];
+
+      // Module 1B : 4 Résolutions & Satellites (5 pts)
+      const M1B_PAIRS = [
+        { id: 'b1', term: 'Résolution spatiale', def: 'Taille d\'un pixel au sol (détail visuel) : ex. orthophoto 0,5 m, IKONOS 4 m, Landsat 30 m.' },
+        { id: 'b2', term: 'Résolution spectrale', def: 'Nombre et largeur des bandes de longueurs d\'onde (RVB, multispectral, hyperspectral) pour identifier végétation et minéraux.' },
+        { id: 'b3', term: 'Résolution radiométrique', def: 'Sensibilité du capteur aux variations d\'énergie, exprimée en profondeur de bits (4 bits = 16 nuances, 16 bits = 65 536 nuances).' },
+        { id: 'b4', term: 'Résolution temporelle', def: 'Fréquence de passage (revisite) au-dessus d\'une zone, vitale pour suivre un incendie, un cyclone ou une inondation en temps réel.' },
+        { id: 'b5', term: 'Orbite géostationnaire vs polaire', def: 'Géostationnaire : fixe au-dessus d\'un point équatorial (suivi temps réel) ; Polaire : balayage continu couvrant tout le globe (ex. TIROS-1).' }
+      ];
+
+      // Module 2 : 10 exercices quantitatifs / pratiques (10 pts)
+      const M2_CALCS = [
+        {
+          id: 'c1', label: '1. Conversion °F → °C : Combien font 68 °F en degrés Celsius ? (Formule : 5/9 × (°F − 32))',
+          type: 'number', expected: 20, tol: 0.2, unit: '°C',
+          hint: '5/9 × (68 − 32) = 5/9 × 36 = 20 °C.'
+        },
+        {
+          id: 'c2', label: '2. Conversion °C → Kelvin : Combien font 27 °C en Kelvin ? (K = °C + 273)',
+          type: 'number', expected: 300, tol: 0.5, unit: 'K',
+          hint: '27 + 273 = 300 K.'
+        },
+        {
+          id: 'c3', label: '3. Point commun °C / °F : À quelle température les échelles Celsius et Fahrenheit indiquent-elles la même valeur ?',
+          type: 'number', expected: -40, tol: 0.1, unit: '°C = °F',
+          hint: '−40 °C = −40 °F (à retenir par cœur !).'
+        },
+        {
+          id: 'c4', label: '4. GDD (Cas du cerisier) : Tmax = 15 °C, Tmin = 2 °C, TB = 5 °C. Combien de GDD cette journée rapporte-t-elle ?',
+          type: 'number', expected: 5, tol: 0.1, unit: 'GDD',
+          hint: 'Comme Tmin (2) < TB (5), on remplace Tmin par 5. Moyenne = (15 + 5)/2 = 10 °C. GDD = 10 − 5 = 5.'
+        },
+        {
+          id: 'c5', label: '5. GDD avec plafond (> 30 °C) : Tmax = 34 °C, Tmin = 16 °C, TB = 10 °C. Calculez les GDD du jour.',
+          type: 'number', expected: 9, tol: 0.1, unit: 'GDD',
+          hint: 'Contrainte plafond : Tmax ajusté = 30 − 2×(34 − 30) = 22 °C. Moyenne = (22 + 16)/2 = 19 °C. GDD = 19 − 10 = 9.'
+        },
+        {
+          id: 'c6', label: '6. Baromètre de Torricelli : Au niveau de la mer (1013 hPa), quelle est la hauteur de la colonne de mercure ?',
+          type: 'select',
+          options: [
+            { val: '', text: '-- choisir --' },
+            { val: '760', text: '760 mm de mercure' },
+            { val: '100', text: '100 mm de mercure' },
+            { val: '1368', text: '1368 mm de mercure' }
+          ],
+          expected: '760',
+          hint: 'Patm = 1013 hPa correspond à h = 760,0 mm Hg (k = 1,333 hPa/mm).'
+        },
+        {
+          id: 'c7', label: '7. Altitude : Il fait 23 °C sur le littoral (0 m). Quelle température fait-il à 2 000 m d\'altitude (−6,5 °C/km) ?',
+          type: 'number', expected: 10, tol: 0.2, unit: '°C',
+          hint: '2 km × 6,5 °C/km = 13 °C de baisse → 23 − 13 = 10 °C.'
+        },
+        {
+          id: 'c8', label: '8. Humidité relative : Si e = 15 hPa et emax = 20 hPa à la même température, que vaut l\'humidité relative U (%) ?',
+          type: 'number', expected: 75, tol: 0.5, unit: '%',
+          hint: 'U = 100 × (e / emax) = 100 × (15 / 20) = 75 %.'
+        },
+        {
+          id: 'c9', label: '9. Psychromètre : Dans quel cas le thermomètre sec et le thermomètre mouillé affichent-ils la MÊME température ?',
+          type: 'select',
+          options: [
+            { val: '', text: '-- choisir --' },
+            { val: 'sec', text: 'Air très sec (évaporation rapide)' },
+            { val: 'sature', text: 'Air saturé à 100 % d\'humidité (ex. brouillard)' },
+            { val: 'chaud', text: 'Air désertique au-dessus de 40 °C' }
+          ],
+          expected: 'sature',
+          hint: 'À 100 % d\'humidité, l\'évaporation sur la mousseline est impossible : aucun refroidissement, Td = Tw.'
+        },
+        {
+          id: 'c10', label: '10. Décalage thermique : À quel moment de la journée la température maximale de surface est-elle généralement atteinte ?',
+          type: 'select',
+          options: [
+            { val: '', text: '-- choisir --' },
+            { val: 'midi', text: 'Exactement à midi solaire' },
+            { val: 'aprem', text: 'En fin d\'après-midi (quand énergie entrante = sortante)' },
+            { val: 'lever', text: 'Au lever du soleil' }
+          ],
+          expected: 'aprem',
+          hint: 'L\'air continue de se réchauffer après midi tant que le flux solaire entrant dépasse le flux terrestre sortant.'
+        }
+      ];
+
+      // Module 3A : réponses (4 pts)
+      const M3A_ANSWERS = {
+        'q3-1': { expected: 'ndvi', label: 'Indice de santé végétale proche IR (NDVI)' },
+        'q3-2': { expected: 'quantique', label: 'Capteur quantique PAR (400–700 nm) vs Pyranomètre' },
+        'q3-3': { expected: 'uvc', label: 'UV-C (100–280 nm) bloqués par la couche d\'ozone' },
+        'q3-4': { expected: '50', label: 'Part du rayonnement solaire absorbée par la surface (50–51 %)' }
+      };
+
+      // Module 3B : Nuages & Octas (8 pts)
+      const M3B_CLOUDS = [
+        {
+          id: 'cl1',
+          clue: 'Étage supérieur (> 6 km, glace) : voile blanchâtre fibreux créant des HALOS autour du Soleil ou de la Lune.',
+          expected: 'Cirrostratus',
+          options: ['Cirrus', 'Cirrostratus', 'Altostratus', 'Stratus']
+        },
+        {
+          id: 'cl2',
+          clue: 'Étage supérieur : filaments blancs détachés et fibreux ; annoncent un changement de temps sous 36 h s\'ils sont suivis de Cirrostratus.',
+          expected: 'Cirrus',
+          options: ['Cirrus', 'Cirrocumulus', 'Cumulus', 'Nimbostratus']
+        },
+        {
+          id: 'cl3',
+          clue: 'Étage moyen (2–6 km) : ciel « pommelé » en galets/rouleaux produisant une COURONNE colorée (vert dedans, rouge dehors) autour de la Lune.',
+          expected: 'Altocumulus',
+          options: ['Altocumulus', 'Altostratus', 'Stratocumulus', 'Cirrocumulus']
+        },
+        {
+          id: 'cl4',
+          clue: 'Étage moyen : nappe grisâtre/bleuâtre laissant voir le soleil comme à travers un VERRE DÉPOLI (sans halo), approche d\'un front chaud.',
+          expected: 'Altostratus',
+          options: ['Cirrostratus', 'Altostratus', 'Nimbostratus', 'Stratus']
+        },
+        {
+          id: 'cl5',
+          clue: 'Étage inférieur : couche grise sombre masquant totalement le soleil et apportant des PLUIES ou NEIGES CONTINUES.',
+          expected: 'Nimbostratus',
+          options: ['Stratocumulus', 'Stratus', 'Nimbostratus', 'Cumulus']
+        },
+        {
+          id: 'cl6',
+          clue: 'Étage inférieur : couche grise uniforme appelée BROUILLARD lorsqu\'elle touche le sol (peut donner de la bruine légère).',
+          expected: 'Stratus',
+          options: ['Stratus', 'Cirrus', 'Altocumulus', 'Cumulonimbus']
+        },
+        {
+          id: 'cl7',
+          clue: 'Développement vertical : tour gigantesque (jusqu\'à 18 km, bloquée à la tropopause) responsable des ORAGES, GRÊLE, FOUDRE et TORNADES.',
+          expected: 'Cumulonimbus',
+          options: ['Cumulus', 'Cumulonimbus', 'Nimbostratus', 'Stratocumulus']
+        },
+        {
+          id: 'cl8',
+          clue: 'Code METAR / Octas : Que signifie le code « OVC » (8/8 octas) et quel instrument ASOS mesure la hauteur de la base des nuages ?',
+          expected: 'OVC = Ciel totalement couvert ; Célomètre',
+          options: [
+            'OVC = Ciel dégagé ; Anémomètre',
+            'OVC = Ciel totalement couvert ; Célomètre',
+            'OVC = Ciel à moitié couvert ; Baromètre',
+            'OVC = Nuages épars ; Pyranomètre'
+          ]
+        }
+      ];
+
+      // Module 4 : 12 Vrai / Faux issus du cours et des annales Cnam Liban (12 pts)
+      const M4_QUESTIONS = [
+        {
+          id: 'vf1', tag: 'Annale Cnam',
+          statement: 'Un baromètre mesure la température de l\'air.',
+          answer: false,
+          explanation: 'FAUX. Inventé par Torricelli en 1643, le baromètre mesure la PRESSION atmosphérique (en hPa ou mm Hg). La température est mesurée par un thermomètre.'
+        },
+        {
+          id: 'vf2', tag: 'Annale Cnam',
+          statement: 'Les gouttelettes d\'eau dans les nuages se forment par évaporation de la vapeur d\'eau autour de noyaux de condensation.',
+          answer: false,
+          explanation: 'FAUX. Piège classique ! Elles se forment par CONDENSATION de la vapeur d\'eau (air saturé à 100 %) autour des noyaux de condensation.'
+        },
+        {
+          id: 'vf3', tag: 'Annale Cnam',
+          statement: 'La troposphère contient la majeure partie de la vapeur d\'eau présente dans l\'atmosphère.',
+          answer: true,
+          explanation: 'VRAI. Elle contient presque toute la vapeur d\'eau, jusqu\'à 75 % de la masse atmosphérique et la quasi-totalité des phénomènes météo.'
+        },
+        {
+          id: 'vf4', tag: 'Annale Cnam',
+          statement: 'La température et l\'humidité de l\'air ne dépendent pas des caractéristiques de la surface sous-jacente.',
+          answer: false,
+          explanation: 'FAUX. La surface (océan réservoir de chaleur, neige à albédo 84 %, sol végétalisé ou désertique) influence fortement température et humidité.'
+        },
+        {
+          id: 'vf5', tag: 'Cours 2A',
+          statement: 'La mésosphère (50 à 80 km) est la couche la plus froide de l\'atmosphère terrestre.',
+          answer: true,
+          explanation: 'VRAI. Sa température chute jusqu\'à environ −100 °C, plus froid que l\'Antarctique.'
+        },
+        {
+          id: 'vf6', tag: 'Cours 2A',
+          statement: 'Le dioxyde de carbone (CO₂) représente environ 21 % de la composition de l\'air atmosphérique.',
+          answer: false,
+          explanation: 'FAUX. 21 % c\'est l\'OXYGÈNE (O₂) et 78 % l\'azote (N₂). Le CO₂ ne représente qu\'environ 0,035 %, malgré son rôle majeur dans l\'effet de serre.'
+        },
+        {
+          id: 'vf7', tag: 'Cours 2A',
+          statement: 'La différence fondamentale entre « temps » (météo) et « climat » réside dans l\'échelle temporelle.',
+          answer: true,
+          explanation: 'VRAI. Tous deux reposent sur les mêmes éléments (T°, vent, pluie…), mais le temps est à court terme (instant/jours) et le climat sur plusieurs décennies.'
+        },
+        {
+          id: 'vf8', tag: 'Cours 2A',
+          statement: 'Dans la stratosphère, la température diminue fortement avec l\'altitude.',
+          answer: false,
+          explanation: 'FAUX. La température AUGMENTE avec l\'altitude dans la stratosphère (jusqu\'à ~0 °C) à cause de l\'absorption des UV par la couche d\'ozone.'
+        },
+        {
+          id: 'vf9', tag: 'Cours 2B',
+          statement: 'Lors d\'une gelée, la vapeur d\'eau passe directement de l\'état gazeux à l\'état solide, favorisée par un ciel dégagé et des vents calmes.',
+          answer: true,
+          explanation: 'VRAI. La gelée saute l\'état liquide et requiert T ≤ 0 °C, ciel dégagé (refroidissement radiatif) et vents calmes (absence de brassage).'
+        },
+        {
+          id: 'vf10', tag: 'Cours 2B',
+          statement: 'L\'utilisation d\'éoliennes et d\'appareils de chauffage pour protéger les cultures contre le gel sont des méthodes passives.',
+          answer: false,
+          explanation: 'FAUX. Ce sont des méthodes ACTIVES (avec l\'irrigation). Les méthodes PASSIVES sont la sélection du site et le choix de variétés résistantes.'
+        },
+        {
+          id: 'vf11', tag: 'Cours 2B',
+          statement: 'En écologie, les valeurs moyennes de température sont plus importantes que l\'amplitude des variations de température.',
+          answer: false,
+          explanation: 'FAUX. Le cours souligne explicitement qu\'en écologie, l\'AMPLITUDE des variations de température est plus importante que les valeurs moyennes.'
+        },
+        {
+          id: 'vf12', tag: 'Cours 2B',
+          statement: 'Dans une station météo, l\'abri des thermomètres est ventilé et placé à plus de 1,5 m du sol sur un terrain gazonné.',
+          answer: true,
+          explanation: 'VRAI. L\'air étant un mauvais conducteur de chaleur, cet abri protège du rayonnement solaire direct et limite l\'influence thermique du sol.'
+        }
+      ];
+
+      // Module 5 : 3 Questions rédactionnelles d'examen (6 pts)
+      const M5_QUESTIONS = [
+        {
+          id: 'open1',
+          title: 'Question 1 (Annale Cnam Liban — Très fréquente !) : Expliquez comment la couverture nuageuse (nébulosité) influence les variations de température. Analysez ciel couvert vs. ciel dégagé en distinguant le jour et la nuit.',
+          modelAnswer: 'Ciel couvert : Pendant la journée, les nuages réfléchissent et bloquent une partie du rayonnement solaire direct, ce qui limite le réchauffement du sol (journée plus fraîche). Pendant la nuit, la couverture nuageuse absorbe une partie du rayonnement infrarouge réémis par la Terre et le renvoie vers la surface (effet de serre local), freinant le refroidissement (nuit plus douce). Résultat : faible amplitude diurne (ex. régions équatoriales). Ciel dégagé : Le jour, l\'insolation est maximale et le sol se réchauffe fortement ; la nuit, les infrarouges s\'échappent librement vers l\'espace, entraînant un refroidissement rapide jusqu\'au lever du soleil. Résultat : forte amplitude diurne (ex. déserts).',
+          criteria: [
+            { id: 'o1c1', text: 'J\'ai bien distingué les effets du ciel couvert le jour (moins chaud) et la nuit (IR piégés, plus doux) → faible amplitude.' },
+            { id: 'o1c2', text: 'J\'ai expliqué le ciel dégagé (chaud le jour, refroidissement radiatif la nuit → forte amplitude) avec un exemple (équateur/désert).' }
+          ]
+        },
+        {
+          id: 'open2',
+          title: 'Question 2 (Annale Cnam Liban) : Quels sont les rôles écologiques et climatiques de la vapeur d\'eau (H₂O) et du dioxyde de carbone (CO₂) dans l\'atmosphère ? Expliquez leur impact sur l\'effet de serre.',
+          modelAnswer: 'La vapeur d\'eau (0–4 %, concentrée dans la troposphère) est à l\'origine de tous les hydrométéores (nuages, pluie, neige) qui régissent le temps. Elle est le principal gaz absorbant le rayonnement infrarouge terrestre (effet de serre) : sans elle, la température nocturne chuterait jusqu\'à −100 °C. Le CO₂ (~0,035 %, issu du volcanisme, de la respiration et des combustions ; stocké en partie par les océans en bicarbonates) complète l\'absorption des infrarouges : sa disparition ferait baisser la température globale de 21 °C, tandis que son doublement entraînerait un réchauffement majeur (+8 °C selon le cours). Ensemble, ils rendent la Terre habitable, mais l\'excès anthropique de CO₂ intensifie l\'effet de serre et provoque le changement climatique.',
+          criteria: [
+            { id: 'o2c1', text: 'J\'ai expliqué le double rôle de H₂O (hydrométéores + absorption IR / −100 °C sans elle) dans la troposphère.' },
+            { id: 'o2c2', text: 'J\'ai précisé le rôle du CO₂ dans l\'effet de serre (sources, lien climat/réchauffement, −21 °C ou doublement).' }
+          ]
+        },
+        {
+          id: 'open3',
+          title: 'Question 3 (Chapitre 2A) : Expliquez la formation de la couche d\'ozone stratosphérique (photolyse), la cause principale de son « trou » (CFC) et son rôle vis-à-vis des UV-A, UV-B et UV-C.',
+          modelAnswer: 'Située entre 19 et 30 km dans la stratosphère, la couche d\'ozone se forme par photolyse : le rayonnement UV énergétique (< 240 nm) divise une molécule de dioxygène (O₂) en deux atomes d\'oxygène qui se combinent ensuite à d\'autres O₂ pour former l\'ozone (O₃). L\'amincissement (« trou » d\'ozone) survient lorsque des composés synthétiques comme les CFC (réfrigérateurs, anciens aérosols) libèrent sous l\'action des UV des atomes de chlore (Cl) qui détruisent O₃ en formant du monoxyde de chlore (ClO) et O₂, surtout aux pôles. La couche d\'ozone bloque pratiquement tous les UV-C (les plus dangereux) et la majorité des UV-B (cancers cutanés, cataractes), tandis que les UV-A ne sont pas absorbés.',
+          criteria: [
+            { id: 'o3c1', text: 'J\'ai décrit la photolyse (O₂ → O + O puis O + O₂ → O₃) et la destruction par le chlore des CFC (Cl + O₃ → ClO + O₂).' },
+            { id: 'o3c2', text: 'J\'ai distingué UV-C (bloqués), UV-B (majoritairement absorbés, dangereux si amincissement) et UV-A (non absorbés).' }
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         2. ÉTAT GLOBAL
+         ===================================================================== */
+      let state = {
+        m1aSelectedTerm: null, m1aMatches: {}, m1aScore: 0,
+        m1bSelectedTerm: null, m1bMatches: {}, m1bScore: 0,
+        m2Checked: false, m2Score: 0,
+        m3Checked: false, m3Score: 0,
+        m4Answers: {}, m4Score: 0,
+        m5Checks: {}, m5Score: 0,
+        weakTopics: new Set()
+      };
+
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function showToast(msg, type = 'info') {
+        try {
+          const c = document.getElementById('toast-container');
+          const styles = {
+            success: 'bg-teal-800 text-white border-teal-700',
+            error: 'bg-rose-700 text-white border-rose-600',
+            info: 'bg-slate-800 text-white border-slate-700'
+          };
+          const el = document.createElement('div');
+          el.className = `px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-opacity duration-300 ${styles[type] || styles.info}`;
+          el.textContent = msg;
+          c.appendChild(el);
+          setTimeout(() => {
+            el.style.opacity = '0';
+            setTimeout(() => el.remove(), 300);
+          }, 2600);
+        } catch (e) { console.error(e); }
+      }
+
+      /* =====================================================================
+         3. MODULE 1 : APPARIEMENTS (1A & 1B)
+         ===================================================================== */
+      let m1aShuffled = shuffleArray(M1A_PAIRS);
+      let m1bShuffled = shuffleArray(M1B_PAIRS);
+
+      function renderMatchSet(key, pairs, shuffled) {
+        const termsEl = document.getElementById(`${key}-terms`);
+        const defsEl = document.getElementById(`${key}-defs`);
+        const selected = key === 'm1a' ? state.m1aSelectedTerm : state.m1bSelectedTerm;
+        const matches = key === 'm1a' ? state.m1aMatches : state.m1bMatches;
+
+        termsEl.innerHTML = '';
+        defsEl.innerHTML = '';
+
+        pairs.forEach((p) => {
+          const matched = Boolean(matches[p.id]);
+          const isSel = selected === p.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = matched;
+          btn.className = `w-full text-left p-3.5 rounded-xl border text-sm font-bold transition cursor-pointer ${
+            matched
+              ? 'bg-teal-50 border-teal-400 text-teal-900 cursor-default'
+              : isSel
+                ? 'bg-atmo-700 border-atmo-800 text-white shadow-md ring-2 ring-atmo-300'
+                : 'bg-white border-slate-200 text-slate-800 hover:border-atmo-400 hover:bg-atmo-50/40'
+          }`;
+          btn.innerHTML = `<div class="flex items-center justify-between gap-2"><span>${p.term}</span>${matched ? '<span class="text-xs px-2 py-0.5 rounded-full bg-teal-700 text-white">✓</span>' : ''}</div>`;
+          btn.addEventListener('click', () => {
+            if (key === 'm1a') state.m1aSelectedTerm = p.id;
+            else state.m1bSelectedTerm = p.id;
+            renderMatchSet(key, pairs, shuffled);
+          });
+          termsEl.appendChild(btn);
+        });
+
+        shuffled.forEach((p) => {
+          const matched = Boolean(matches[p.id]);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = matched;
+          btn.className = `w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm leading-snug transition cursor-pointer ${
+            matched
+              ? 'bg-teal-50 border-teal-400 text-teal-900 cursor-default'
+              : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-atmo-500 hover:bg-white'
+          }`;
+          btn.innerHTML = `<div>${p.def}</div>${matched ? `<div class="mt-1.5 text-xs font-bold text-teal-800">→ ${p.term}</div>` : ''}`;
+          btn.addEventListener('click', () => {
+            const sel = key === 'm1a' ? state.m1aSelectedTerm : state.m1bSelectedTerm;
+            const fb = document.getElementById(`${key}-feedback`);
+            if (!sel) {
+              showToast('Sélectionnez d\'abord un concept dans la colonne de gauche.', 'info');
+              return;
+            }
+            if (sel === p.id) {
+              if (key === 'm1a') {
+                state.m1aMatches[p.id] = true; state.m1aSelectedTerm = null;
+                state.m1aScore = Object.keys(state.m1aMatches).length;
+              } else {
+                state.m1bMatches[p.id] = true; state.m1bSelectedTerm = null;
+                state.m1bScore = Object.keys(state.m1bMatches).length;
+              }
+              fb.classList.remove('hidden');
+              fb.className = 'mt-4 text-sm font-semibold text-teal-700';
+              fb.textContent = `✓ Exact ! « ${p.term} » est bien associé.`;
+              renderMatchSet(key, pairs, shuffled);
+              updateDashboard();
+            } else {
+              const wrongTerm = pairs.find((x) => x.id === sel);
+              fb.classList.remove('hidden');
+              fb.className = 'mt-4 text-sm font-semibold text-rose-700';
+              fb.textContent = `✗ Ce n'est pas la bonne description pour « ${wrongTerm.term} ». Réessayez !`;
+              state.weakTopics.add(`Notions Ch. 2A : ${wrongTerm.term}`);
+              showToast('Association incorrecte — réessayez !', 'error');
+              updateDashboard();
+            }
+          });
+          defsEl.appendChild(btn);
+        });
+      }
+
+      /* =====================================================================
+         4. MODULE 2 : CALCULS & SIMULATEUR GDD
+         ===================================================================== */
+      function renderModule2() {
+        const grid = document.getElementById('m2-calc-grid');
+        grid.innerHTML = '';
+        M2_CALCS.forEach((q) => {
+          const card = document.createElement('div');
+          card.id = `card-${q.id}`;
+          card.className = 'rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5 transition';
+          let inputHtml = '';
+          if (q.type === 'number') {
+            inputHtml = `
+              <div class="flex items-center gap-2">
+                <input id="inp-${q.id}" type="number" step="0.1" placeholder="Votre réponse..."
+                  class="w-36 px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-atmo-500" />
+                <span class="text-xs font-semibold text-slate-500">${q.unit}</span>
+              </div>`;
+          } else {
+            inputHtml = `
+              <select id="inp-${q.id}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-atmo-500">
+                ${q.options.map((o) => `<option value="${o.val}">${o.text}</option>`).join('')}
+              </select>`;
+          }
+          card.innerHTML = `
+            <p class="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">${q.label}</p>
+            ${inputHtml}
+            <p id="hint-${q.id}" class="hidden text-xs font-medium"></p>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function checkModule2() {
+        try {
+          let pts = 0;
+          M2_CALCS.forEach((q) => {
+            const inp = document.getElementById(`inp-${q.id}`);
+            const card = document.getElementById(`card-${q.id}`);
+            const hint = document.getElementById(`hint-${q.id}`);
+            let ok = false;
+
+            if (q.type === 'number') {
+              const raw = inp.value.trim();
+              if (raw !== '') {
+                const num = parseFloat(raw);
+                ok = !Number.isNaN(num) && Math.abs(num - q.expected) <= q.tol;
+              }
+            } else {
+              ok = inp.value === q.expected;
+            }
+
+            card.classList.remove('border-slate-200', 'bg-slate-50/70', 'border-teal-400', 'bg-teal-50', 'border-rose-300', 'bg-rose-50');
+            hint.classList.remove('hidden', 'text-teal-800', 'text-rose-700');
+
+            if (ok) {
+              pts += 1;
+              card.classList.add('border-teal-400', 'bg-teal-50');
+              hint.classList.add('text-teal-800');
+              hint.textContent = `✓ Correct ! ${q.hint}`;
+            } else {
+              card.classList.add('border-rose-300', 'bg-rose-50');
+              hint.classList.add('text-rose-700');
+              hint.textContent = `✗ Correction : ${q.hint}`;
+              state.weakTopics.add(`Calcul pratique : ${q.label.split(':')[0]}`);
+            }
+          });
+
+          state.m2Checked = true;
+          state.m2Score = pts;
+          const fb = document.getElementById('feedback-m2');
+          fb.classList.remove('hidden');
+          fb.className = pts === 10 ? 'text-sm font-semibold text-teal-700' : 'text-sm font-semibold text-amber-700';
+          fb.textContent = pts === 10
+            ? 'Bravo ! 10/10 — Vous maîtrisez tous les calculs du Chapitre 2.'
+            : `Score : ${pts}/10. Vérifiez les formules et contraintes en rouge ci-dessus.`;
+          if (pts === 10) showToast('Module 2 parfait : 10/10 !', 'success');
+          updateDashboard();
+        } catch (err) { console.error(err); }
+      }
+
+      function runGddSimulator() {
+        const tmaxRaw = parseFloat(document.getElementById('sim-tmax').value);
+        const tminRaw = parseFloat(document.getElementById('sim-tmin').value);
+        const tb = parseFloat(document.getElementById('sim-tb').value);
+        const out = document.getElementById('sim-gdd-result');
+        if (Number.isNaN(tmaxRaw) || Number.isNaN(tminRaw) || Number.isNaN(tb)) {
+          out.textContent = 'Veuillez saisir trois valeurs numériques valides.';
+          return;
+        }
+        let tmax = tmaxRaw;
+        let tmin = tminRaw;
+        const notes = [];
+        if (tmin < tb) {
+          tmin = tb;
+          notes.push(`Tmin (${tminRaw} °C) < TB (${tb} °C) → ajusté à ${tb} °C`);
+        }
+        if (tmax > 30) {
+          tmax = 30 - 2 * (tmaxRaw - 30);
+          notes.push(`Tmax (${tmaxRaw} °C) > 30 °C → plafond [30 − 2(${tmaxRaw}−30)] = ${tmax.toFixed(1)} °C`);
+        }
+        const avg = (tmax + tmin) / 2;
+        const gdd = Math.max(0, avg - tb);
+        out.innerHTML = `${notes.length ? notes.join(' ; ') + '. ' : 'Aucune contrainte déclenchée. '}Moyenne = (${tmax.toFixed(1)} + ${tmin.toFixed(1)})/2 = <strong>${avg.toFixed(1)} °C</strong> → <strong>${gdd.toFixed(1)} GDD</strong> pour cette journée.`;
+      }
+
+      /* =====================================================================
+         5. MODULE 3 : LUMIÈRE, NUAGES & OCTAS
+         ===================================================================== */
+      function renderModule3Clouds() {
+        const grid = document.getElementById('m3-clouds-grid');
+        grid.innerHTML = '';
+        M3B_CLOUDS.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.id = `card-${item.id}`;
+          card.className = 'rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2 transition';
+          card.innerHTML = `
+            <p class="text-xs sm:text-sm font-medium text-slate-800 leading-snug"><strong>${idx + 1}.</strong> ${item.clue}</p>
+            <select id="sel-${item.id}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-atmo-500">
+              <option value="">-- Identifier --</option>
+              ${item.options.map((opt) => `<option value="${opt}">${opt}</option>`).join('')}
+            </select>
+            <p id="res-${item.id}" class="hidden text-xs font-semibold"></p>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function checkModule3() {
+        try {
+          let pts = 0;
+          // 3A
+          Object.entries(M3A_ANSWERS).forEach(([id, obj]) => {
+            const sel = document.getElementById(id);
+            sel.classList.remove('border-teal-500', 'bg-teal-50', 'text-teal-900', 'border-rose-400', 'bg-rose-50', 'text-rose-800');
+            if (sel.value === obj.expected) {
+              pts += 1;
+              sel.classList.add('border-teal-500', 'bg-teal-50', 'text-teal-900');
+            } else {
+              sel.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-800');
+              state.weakTopics.add(obj.label);
+            }
+          });
+          // 3B
+          M3B_CLOUDS.forEach((item) => {
+            const sel = document.getElementById(`sel-${item.id}`);
+            const card = document.getElementById(`card-${item.id}`);
+            const res = document.getElementById(`res-${item.id}`);
+            card.classList.remove('border-slate-200', 'bg-slate-50/70', 'border-teal-400', 'bg-teal-50', 'border-rose-300', 'bg-rose-50');
+            res.classList.remove('hidden', 'text-teal-800', 'text-rose-700');
+            if (sel.value === item.expected) {
+              pts += 1;
+              card.classList.add('border-teal-400', 'bg-teal-50');
+              res.classList.add('text-teal-800');
+              res.textContent = `✓ Exact : ${item.expected}`;
+            } else {
+              card.classList.add('border-rose-300', 'bg-rose-50');
+              res.classList.add('text-rose-700');
+              res.textContent = `✗ Attendu : ${item.expected}`;
+              state.weakTopics.add(`Classification des nuages / Octas : ${item.expected}`);
+            }
+          });
+
+          state.m3Checked = true;
+          state.m3Score = pts;
+          const fb = document.getElementById('feedback-m3');
+          fb.classList.remove('hidden');
+          fb.className = pts === 12 ? 'text-sm font-semibold text-teal-700' : 'text-sm font-semibold text-amber-700';
+          fb.textContent = pts === 12
+            ? 'Excellent ! 12/12 — Spectre lumineux, capteurs et classification des nuages maîtrisés.'
+            : `Score : ${pts}/12. Consultez les réponses attendues en rouge ci-dessus.`;
+          if (pts === 12) showToast('Module 3 validé : 12/12 !', 'success');
+          updateDashboard();
+        } catch (err) { console.error(err); }
+      }
+
+      /* =====================================================================
+         6. MODULE 4 : VRAI / FAUX ANNALES
+         ===================================================================== */
+      function renderModule4() {
+        const list = document.getElementById('m4-questions-list');
+        list.innerHTML = '';
+
+        M4_QUESTIONS.forEach((q, idx) => {
+          const userAns = state.m4Answers[q.id];
+          const answered = typeof userAns === 'boolean';
+          const ok = answered && userAns === q.answer;
+          const style = answered ? (ok ? 'border-teal-300 bg-teal-50/60' : 'border-rose-300 bg-rose-50/60') : 'border-slate-200 bg-white';
+
+          const div = document.createElement('div');
+          div.className = `rounded-xl border p-4 transition ${style}`;
+          div.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-md ${q.tag.includes('Annale') ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-700'}">${q.tag}</span>
+                  <span class="text-xs text-slate-400 font-semibold">Q${idx + 1}</span>
+                </div>
+                <p class="text-sm font-semibold text-slate-900">${q.statement}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-qid="${q.id}" data-val="true"
+                  class="m4-btn px-4 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                    userAns === true ? (q.answer === true ? 'bg-teal-700 text-white border-teal-800' : 'bg-rose-600 text-white border-rose-700') : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                  }">VRAI</button>
+                <button type="button" data-qid="${q.id}" data-val="false"
+                  class="m4-btn px-4 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                    userAns === false ? (q.answer === false ? 'bg-teal-700 text-white border-teal-800' : 'bg-rose-600 text-white border-rose-700') : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                  }">FAUX</button>
+              </div>
+            </div>
+            ${answered ? `<div class="mt-3 pt-2.5 border-t ${ok ? 'border-teal-200 text-teal-900' : 'border-rose-200 text-rose-900'} text-xs sm:text-sm leading-relaxed"><strong>${ok ? '✓ Bonne réponse !' : '✗ Piège repéré !'}</strong> ${q.explanation}</div>` : ''}
+          `;
+          list.appendChild(div);
+        });
+
+        list.querySelectorAll('.m4-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const qid = btn.getAttribute('data-qid');
+            const val = btn.getAttribute('data-val') === 'true';
+            state.m4Answers[qid] = val;
+            const qObj = M4_QUESTIONS.find((x) => x.id === qid);
+            if (qObj && val !== qObj.answer) {
+              state.weakTopics.add(`Vrai/Faux : ${qObj.statement.slice(0, 65)}…`);
+            }
+            state.m4Score = M4_QUESTIONS.filter((x) => state.m4Answers[x.id] === x.answer).length;
+            renderModule4();
+            updateDashboard();
+          });
+        });
+      }
+
+      /* =====================================================================
+         7. MODULE 5 : QUESTIONS RÉDACTIONNELLES
+         ===================================================================== */
+      function renderModule5() {
+        const box = document.getElementById('m5-open-questions');
+        box.innerHTML = '';
+        M5_QUESTIONS.forEach((q) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-3';
+          card.innerHTML = `
+            <h4 class="text-sm sm:text-base font-bold text-slate-900">${q.title}</h4>
+            <textarea rows="3" placeholder="Rédigez votre réponse structurée ici..." class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-atmo-500"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" data-open="${q.id}" class="m5-toggle px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer">
+                Afficher / Masquer le corrigé type
+              </button>
+              <span class="text-xs text-slate-500">Auto-évaluation : 1 pt par critère</span>
+            </div>
+            <div id="corr-${q.id}" class="hidden bg-white border border-atmo-200 rounded-xl p-4 space-y-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-atmo-700">Corrigé type Cnam TED001</span>
+                <p class="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">${q.modelAnswer}</p>
+              </div>
+              <div class="pt-2 border-t border-slate-100 space-y-2">
+                <p class="text-xs font-bold text-slate-800">Cochez les éléments présents dans votre réponse :</p>
+                ${q.criteria.map((c) => `
+                  <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+                    <input type="checkbox" data-crit="${c.id}" ${state.m5Checks[c.id] ? 'checked' : ''} class="m5-cb mt-0.5 rounded text-atmo-700 focus:ring-atmo-500" />
+                    <span>${c.text}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          box.appendChild(card);
+        });
+
+        box.querySelectorAll('.m5-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const el = document.getElementById(`corr-${btn.getAttribute('data-open')}`);
+            if (el) el.classList.toggle('hidden');
+          });
+        });
+
+        box.querySelectorAll('.m5-cb').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            state.m5Checks[cb.getAttribute('data-crit')] = cb.checked;
+            state.m5Score = Object.values(state.m5Checks).filter(Boolean).length;
+            updateDashboard();
+          });
+        });
+      }
+
+      /* =====================================================================
+         8. TABLEAU DE BORD & DIAGNOSTIC
+         ===================================================================== */
+      function updateDashboard() {
+        const m1 = state.m1aScore + state.m1bScore;
+        const total = m1 + state.m2Score + state.m3Score + state.m4Score + state.m5Score;
+        const max = 50;
+        const pct = Math.round((total / max) * 100);
+
+        document.getElementById('score-m1').textContent = `${m1} / 10 pts`;
+        document.getElementById('score-m2').textContent = `${state.m2Score} / 10 pts`;
+        document.getElementById('score-m3').textContent = `${state.m3Score} / 12 pts`;
+        document.getElementById('score-m4').textContent = `${state.m4Score} / 12 pts`;
+        document.getElementById('score-m5').textContent = `${state.m5Score} / 6 pts`;
+
+        document.getElementById('global-score-text').textContent = `${total} / ${max}`;
+        document.getElementById('global-percent-badge').textContent = `${pct}%`;
+        document.getElementById('global-progress-bar').style.width = `${pct}%`;
+
+        let done = 0;
+        if (m1 === 10) done++;
+        if (state.m2Checked) done++;
+        if (state.m3Checked) done++;
+        if (Object.keys(state.m4Answers).length === 12) done++;
+        if (state.m5Score > 0) done++;
+        document.getElementById('global-answered-text').textContent = `${done}/5 modules`;
+
+        const mods = [
+          { name: '1. Atmosphère/SAT', s: m1, m: 10 },
+          { name: '2. Calculs & GDD', s: state.m2Score, m: 10 },
+          { name: '3. Lumière/Nuages', s: state.m3Score, m: 12 },
+          { name: '4. Vrai / Faux', s: state.m4Score, m: 12 },
+          { name: '5. Rédaction', s: state.m5Score, m: 6 }
+        ];
+        document.getElementById('bilan-module-cards').innerHTML = mods.map((x) => `
+          <div class="bg-slate-800 border border-slate-700 rounded-xl p-3.5">
+            <div class="text-xs font-semibold text-slate-300">${x.name}</div>
+            <div class="mt-1 text-lg font-extrabold text-white">${x.s} <span class="text-xs font-normal text-slate-400">/ ${x.m}</span></div>
+            <div class="mt-2 w-full h-1.5 bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full bg-atmo-500 rounded-full transition-all duration-300" style="width: ${Math.round((x.s / x.m) * 100)}%"></div>
+            </div>
+          </div>
+        `).join('');
+
+        const badge = document.getElementById('bilan-level-badge');
+        document.getElementById('bilan-total-label').textContent = `${total} / ${max} points validés (${pct}%)`;
+        if (pct >= 85) {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-teal-600 text-white';
+          badge.textContent = 'Prêt pour l\'examen (Excellente maîtrise)';
+        } else if (pct >= 60) {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-atmo-600 text-white';
+          badge.textContent = 'Bonne progression — Consolidez vos calculs et pièges';
+        } else if (total > 0) {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-amber-600 text-white';
+          badge.textContent = 'En apprentissage — Poursuivez l\'entraînement';
+        } else {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-slate-700 text-slate-200';
+          badge.textContent = 'En cours d\'évaluation';
+        }
+
+        const rec = document.getElementById('bilan-recommendations');
+        const arr = Array.from(state.weakTopics);
+        if (arr.length === 0 && total > 0) {
+          rec.innerHTML = '<li class="text-teal-300 font-medium">Aucune erreur détectée pour le moment ! Vous maîtrisez très bien le Chapitre 2.</li>';
+        } else if (arr.length > 0) {
+          rec.innerHTML = arr.slice(0, 8).map((w) => `<li>${w}</li>`).join('');
+        } else {
+          rec.innerHTML = '<li>Complétez les modules ci-dessus pour générer automatiquement votre diagnostic personnalisé.</li>';
+        }
+      }
+
+      /* =====================================================================
+         9. RÉINITIALISATION & INITIALISATION
+         ===================================================================== */
+      function resetAll() {
+        state = {
+          m1aSelectedTerm: null, m1aMatches: {}, m1aScore: 0,
+          m1bSelectedTerm: null, m1bMatches: {}, m1bScore: 0,
+          m2Checked: false, m2Score: 0,
+          m3Checked: false, m3Score: 0,
+          m4Answers: {}, m4Score: 0,
+          m5Checks: {}, m5Score: 0,
+          weakTopics: new Set()
+        };
+        m1aShuffled = shuffleArray(M1A_PAIRS);
+        m1bShuffled = shuffleArray(M1B_PAIRS);
+
+        Object.keys(M3A_ANSWERS).forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.value = '';
+            el.classList.remove('border-teal-500', 'bg-teal-50', 'text-teal-900', 'border-rose-400', 'bg-rose-50', 'text-rose-800');
+          }
+        });
+        ['m1a-feedback', 'm1b-feedback', 'feedback-m2', 'feedback-m3'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
+
+        renderMatchSet('m1a', M1A_PAIRS, m1aShuffled);
+        renderMatchSet('m1b', M1B_PAIRS, m1bShuffled);
+        renderModule2();
+        renderModule3Clouds();
+        renderModule4();
+        renderModule5();
+        updateDashboard();
+        showToast('Fiche du Chapitre 2 réinitialisée !', 'info');
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderMatchSet('m1a', M1A_PAIRS, m1aShuffled);
+        renderMatchSet('m1b', M1B_PAIRS, m1bShuffled);
+        renderModule2();
+        renderModule3Clouds();
+        renderModule4();
+        renderModule5();
+        updateDashboard();
+
+        // Onglets Module 1
+        const tabA = document.getElementById('tab-m1a');
+        const tabB = document.getElementById('tab-m1b');
+        const pA = document.getElementById('panel-m1a');
+        const pB = document.getElementById('panel-m1b');
+        tabA.addEventListener('click', () => {
+          pA.classList.remove('hidden'); pB.classList.add('hidden');
+          tabA.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-atmo-700 text-white transition cursor-pointer';
+          tabB.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+        });
+        tabB.addEventListener('click', () => {
+          pB.classList.remove('hidden'); pA.classList.add('hidden');
+          tabB.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-atmo-700 text-white transition cursor-pointer';
+          tabA.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+        });
+
+        document.getElementById('btn-check-m2').addEventListener('click', checkModule2);
+        document.getElementById('btn-sim-gdd').addEventListener('click', runGddSimulator);
+        document.getElementById('btn-check-m3').addEventListener('click', checkModule3);
+        document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+        const modal = document.getElementById('reset-modal');
+        document.getElementById('btn-reset-request').addEventListener('click', () => { modal.classList.remove('hidden'); modal.classList.add('flex'); });
+        document.getElementById('btn-reset-cancel').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); });
+        document.getElementById('btn-reset-confirm').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); resetAll(); });
+      });
+    })();
+  </script>
+</body>
+</html>
