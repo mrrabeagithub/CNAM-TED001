@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Accès à la fiche interactive de révision TED001, chapitre 1.">
-  <title>Révision TED001 — Chapitre 1</title>
+  <title>09 · My Last 5 Days Before Exam — TED001</title>
   <style>
     :root {
       color-scheme: light;
@@ -52,14 +52,57 @@
       text-decoration: none;
     }
     a:hover, a:focus-visible { background: #105437; }
+    .resources {
+      display: grid;
+      gap: .75rem;
+      margin-top: 1.25rem;
+      text-align: left;
+    }
+    a.resource {
+      display: block;
+      margin: 0;
+      padding: 1rem 1.1rem;
+      border: 1px solid #d5e5db;
+      background: #f7fbf8;
+      color: #17352b;
+    }
+    a.resource span {
+      display: block;
+      margin-top: .25rem;
+      color: #496258;
+      font-size: .95rem;
+      font-weight: 400;
+    }
+    a.resource:hover, a.resource:focus-visible {
+      border-color: #26734d;
+      background: #f0fdf7;
+    }
+    a.back {
+      margin-top: 1.25rem;
+      padding: 0;
+      background: transparent;
+      color: #26734d;
+      text-decoration: underline;
+    }
+    a.back:hover, a.back:focus-visible { background: transparent; color: #105437; }
   </style>
 </head>
 <body>
   <main>
     <div class="eyebrow">CNAM · TED001</div>
-    <h1>Révision avant l’examen</h1>
-    <p>Fiche interactive du chapitre 1 : fondamentaux de l’écologie et évaluation type examen.</p>
-    <a href="./fiche_interactive_cnam_ted001_chapitre_1_valuation_fr.html">Ouvrir la fiche interactive</a>
+    <h1>09 · My Last 5 Days Before Exam</h1>
+    <p>Choisissez une ressource de révision TED001.</p>
+    <nav class="resources" aria-label="Ressources du dossier">
+      <a class="resource" href="./fiche_interactive_cnam_ted001_chapitre_1_valuation_fr.html">
+        Fiche interactive — Chapitre 1
+        <span>Les cinq modules et l’évaluation interactive.</span>
+      </a>
+      <a class="resource" href="./My%20Summaries/">
+        My Summaries
+        <span>Ouvrir le sous-dossier de vos résumés.</span>
+      </a>
+    </nav>
+    <a class="back" href="../">Retour à l’accueil TED001</a>
   </main>
 </body>
 </html>
