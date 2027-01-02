@@ -37,6 +37,33 @@
     }
     h1 { margin: .75rem 0; font-size: clamp(1.8rem, 6vw, 2.5rem); }
     p { color: #496258; line-height: 1.6; }
+    .resources {
+      display: grid;
+      gap: .75rem;
+      margin-top: 1.25rem;
+      text-align: left;
+    }
+    a.resource {
+      display: block;
+      margin: 0;
+      padding: 1rem 1.1rem;
+      border: 1px solid #d5e5db;
+      border-radius: .75rem;
+      background: #f7fbf8;
+      color: #17352b;
+      text-decoration: none;
+    }
+    a.resource span {
+      display: block;
+      margin-top: .25rem;
+      color: #496258;
+      font-size: .95rem;
+      font-weight: 400;
+    }
+    a.resource:hover, a.resource:focus-visible {
+      border-color: #26734d;
+      background: #f0fdf7;
+    }
     a {
       display: inline-block;
       margin-top: 1rem;
@@ -50,7 +77,15 @@
   <main>
     <div class="eyebrow">CNAM · TED001</div>
     <h1>My Summaries</h1>
-    <p>Your TED001 exam summaries will be organized here.</p>
+    <p>Open a chapter summary PDF:</p>
+    <nav class="resources" aria-label="TED001 summary PDFs">
+      <a class="resource" href="./R%C3%A9sum%C3%A9%20Cnam%20TED001%20-%20Chapitre%201%20(FR).pdf">Chapter 1 summary <span>PDF · Français</span></a>
+      <a class="resource" href="./R%C3%A9sum%C3%A9%20Cnam%20TED001%20-%20Chapitre%202%20(A%20%26%20B)%20(FR).pdf">Chapter 2 (A &amp; B) summary <span>PDF · Français</span></a>
+      <a class="resource" href="./R%C3%A9sum%C3%A9%20Cnam%20TED001%20-%20Chapitre%204%20%20%20Pr%C3%A9cipitations%20et%20Climats%20(FR).pdf">Chapter 4 — Precipitations and climates <span>PDF · Français</span></a>
+      <a class="resource" href="./R%C3%A9sum%C3%A9%20Cnam%20TED001%20-%20Chapitre%205%20%20%20Biodiversit%C3%A9%20%26%20Limites%20Plan%C3%A9taires%20(FR).pdf">Chapter 5 — Biodiversity and planetary boundaries <span>PDF · Français</span></a>
+      <a class="resource" href="./R%C3%A9sum%C3%A9%20Cnam%20TED001%20-%20Chapitre%206%20%20%20Mod%C3%A8les%20climatiques%20mondiaux%20(FR).pdf">Chapter 6 — Global climate models <span>PDF · Français</span></a>
+      <a class="resource" href="./R%C3%A9sum%C3%A9%20Cnam%20TED001%20-%20Chapitre%207%20%20%20Transition%20%C3%A9cologique%20juste%20(FR).pdf">Chapter 7 — Just ecological transition <span>PDF · Français</span></a>
+    </nav>
     <a href="../">Back to 09 · My Last 5 Days Before Exam</a>
   </main>
 </body>
