@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cnam TED001 — Fiche Interactive d'Apprentissage et d'Évaluation</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            eco: {
+              50: '#f0fdf7',
+              100: '#dcfce9',
+              200: '#bbf7d5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Styles complémentaires légers pour l'impression et les transitions fluides */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      section { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== BARRE DE NAVIGATION & SUIVI DE PROGRESSION ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Identité du cours -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-eco-800 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
+            TED
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+              Cnam Liban — TED001 <span class="hidden sm:inline font-normal text-slate-500">| Fiche Interactive (FR)</span>
+            </h1>
+            <p class="text-xs text-slate-500">Chapitre 1 : Fondamentaux de l'écologie &amp; Évaluation type examen</p>
+          </div>
+        </div>
+
+        <!-- Score global et actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="bg-eco-50 border border-eco-200 rounded-xl px-3 py-1.5 flex items-center gap-2">
+            <span class="text-xs font-medium text-eco-800">Score :</span>
+            <span id="global-score-text" class="text-sm font-extrabold text-eco-900">0 / 46</span>
+            <span id="global-percent-badge" class="text-xs font-bold px-2 py-0.5 rounded-lg bg-eco-700 text-white">0%</span>
+          </div>
+          <button
+            id="btn-print"
+            type="button"
+            class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer"
+            title="Imprimer ou enregistrer en PDF"
+          >
+            Imprimer / PDF
+          </button>
+          <button
+            id="btn-reset-request"
+            type="button"
+            class="px-3 py-2 text-xs font-semibold rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition cursor-pointer"
+          >
+            Réinitialiser
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre de progression globale -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="global-progress-bar" class="h-full bg-gradient-to-r from-eco-600 to-teal-500 transition-all duration-500 rounded-full" style="width: 0%;"></div>
+        </div>
+        <span id="global-answered-text" class="text-xs font-medium text-slate-500 whitespace-nowrap">0/5 modules</span>
+      </div>
+
+      <!-- Navigation rapide par modules -->
+      <nav class="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1 text-xs" aria-label="Navigation des modules">
+        <a href="#module-1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-eco-100 hover:text-eco-800 font-medium text-slate-700 whitespace-nowrap transition">1. Classification</a>
+        <a href="#module-2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-eco-100 hover:text-eco-800 font-medium text-slate-700 whitespace-nowrap transition">2. Appariement</a>
+        <a href="#module-3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-eco-100 hover:text-eco-800 font-medium text-slate-700 whitespace-nowrap transition">3. Énergie &amp; Cycles</a>
+        <a href="#module-4" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-eco-100 hover:text-eco-800 font-medium text-slate-700 whitespace-nowrap transition">4. Vrai / Faux</a>
+        <a href="#module-5" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-eco-100 hover:text-eco-800 font-medium text-slate-700 whitespace-nowrap transition">5. Rédaction</a>
+        <a href="#bilan-section" class="px-3 py-1.5 rounded-lg bg-eco-50 hover:bg-eco-100 font-semibold text-eco-800 whitespace-nowrap transition">Bilan Final</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== BANNIÈRE DE NOTIFICATION (SANS ALERT) ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print" aria-live="polite"></div>
+
+  <!-- ==================== MODALE DE CONFIRMATION DE RÉINITIALISATION ==================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6">
+      <h2 id="reset-modal-title" class="text-lg font-bold text-slate-900">Réinitialiser la fiche ?</h2>
+      <p class="mt-2 text-sm text-slate-600">
+        Toutes vos réponses, vos associations et votre score actuel seront effacés afin de recommencer un nouvel entraînement à zéro.
+      </p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="btn-reset-cancel" type="button" class="px-4 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+          Annuler
+        </button>
+        <button id="btn-reset-confirm" type="button" class="px-4 py-2.5 text-sm font-semibold rounded-xl bg-rose-600 text-white hover:bg-rose-700 transition cursor-pointer">
+          Oui, tout effacer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONTENU PRINCIPAL ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8 flex-1">
+
+    <!-- EN-TÊTE PÉDAGOGIQUE -->
+    <section class="bg-gradient-to-br from-eco-900 via-eco-800 to-teal-900 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full text-eco-100">
+            Préparation Examen — Cnam TED001 (2026–2027)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Fiche Interactive : Maîtriser &amp; Évaluer le Chapitre 1
+          </h2>
+          <p class="text-sm sm:text-base text-eco-100/95 leading-relaxed">
+            Testez votre maîtrise des fondamentaux de l'écologie : <strong>biocénose/biotope</strong>, <strong>hiérarchie des disciplines</strong>, <strong>concepts spatiaux</strong>, <strong>rendement solaire</strong>, <strong>pièges Vrai/Faux des annales</strong> et <strong>questions rédactionnelles</strong>.
+          </p>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 shrink-0">
+          <p class="font-semibold text-white">Barème indicatif :</p>
+          <p class="text-eco-100">• Module 1 : Tri &amp; Succession (<strong>10 pts</strong>)</p>
+          <p class="text-eco-100">• Module 2 : Appariements clés (<strong>10 pts</strong>)</p>
+          <p class="text-eco-100">• Module 3 : Énergie &amp; Cycles (<strong>8 pts</strong>)</p>
+          <p class="text-eco-100">• Module 4 : Vrai/Faux Annales (<strong>12 pts</strong>)</p>
+          <p class="text-eco-100">• Module 5 : Auto-évaluation écrite (<strong>6 pts</strong>)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 1 : TRI BIOTOPE/BIOCÉNOSE & SUCCESSION ÉCOLOGIQUE               -->
+    <!-- ====================================================================== -->
+    <section id="module-1" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-eco-700">Module 1 • Fondamentaux</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Classification : Biotope vs. Biocénose &amp; Succession écologique</h3>
+        </div>
+        <span id="score-m1" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 10 pts</span>
+      </div>
+
+      <!-- Partie 1A : Biotope vs Biocénose -->
+      <div class="mt-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <p class="text-sm font-semibold text-slate-800">
+            1A. Cliquez sur la catégorie exacte (<span class="text-amber-700">Biotope / Abiotique</span> ou <span class="text-eco-700">Biocénose / Biotique</span>) pour chaque élément :
+          </p>
+          <span class="text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">Rappel : Écosystème = Biotope + Biocénose</span>
+        </div>
+
+        <div id="m1-sort-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Injecté dynamiquement par JS -->
+        </div>
+      </div>
+
+      <!-- Partie 1B : Succession écologique -->
+      <div class="mt-7 pt-6 border-t border-slate-100">
+        <p class="text-sm font-semibold text-slate-800 mb-2">
+          1B. Remettez dans l'ordre chronologique les <strong>4 stades de la succession écologique</strong> après une perturbation (défrichage ou incendie) :
+        </p>
+        <p class="text-xs text-slate-500 mb-3">Utilisez les flèches « Monter / Descendre » pour ordonner du stade 1 (initial) au stade 4 (mature).</p>
+
+        <div id="m1-succession-list" class="space-y-2 max-w-xl">
+          <!-- Injecté dynamiquement par JS -->
+        </div>
+      </div>
+
+      <!-- Bouton validation Module 1 -->
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <button id="btn-check-m1" type="button" class="px-5 py-2.5 rounded-xl bg-eco-700 hover:bg-eco-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Vérifier le Module 1
+        </button>
+        <div id="feedback-m1" class="text-sm font-medium hidden"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 2 : APPARIEMENT — DISCIPLINES & CONCEPTS SPATIAUX               -->
+    <!-- ====================================================================== -->
+    <section id="module-2" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-eco-700">Module 2 • Vocabulaire &amp; Hiérarchie</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Appariement : Les 5 disciplines &amp; l'organisation spatiale</h3>
+        </div>
+        <span id="score-m2" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 10 pts</span>
+      </div>
+
+      <!-- Onglets internes pour 2A et 2B -->
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button id="tab-m2a" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-eco-700 text-white transition cursor-pointer">
+          2A. Les 5 disciplines (5 pts)
+        </button>
+        <button id="tab-m2b" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+          2B. Concepts spatiaux &amp; exemples (5 pts)
+        </button>
+      </div>
+
+      <p class="mt-3 text-xs sm:text-sm text-slate-600">
+        <strong>Mode d'emploi :</strong> Sélectionnez d'abord un <strong>terme</strong> à gauche, puis cliquez sur sa <strong>définition / son exemple</strong> à droite pour former une paire.
+      </p>
+
+      <!-- Conteneur 2A -->
+      <div id="panel-m2a" class="mt-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div id="m2a-terms" class="space-y-2.5"></div>
+          <div id="m2a-defs" class="space-y-2.5"></div>
+        </div>
+        <div id="m2a-feedback" class="mt-4 text-sm font-medium hidden"></div>
+      </div>
+
+      <!-- Conteneur 2B -->
+      <div id="panel-m2b" class="mt-4 hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div id="m2b-terms" class="space-y-2.5"></div>
+          <div id="m2b-defs" class="space-y-2.5"></div>
+        </div>
+        <div id="m2b-feedback" class="mt-4 text-sm font-medium hidden"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 3 : ÉNERGIE SOLAIRE, CHIFFRES CLÉS & CYCLES                     -->
+    <!-- ====================================================================== -->
+    <section id="module-3" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-eco-700">Module 3 • Processus &amp; Ordres de grandeur</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Texte à trous : Histoire, Cycles biogéochimiques &amp; Énergie solaire</h3>
+        </div>
+        <span id="score-m3" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 8 pts</span>
+      </div>
+
+      <p class="mt-4 text-sm text-slate-600">
+        Complétez chaque phrase en sélectionnant la bonne réponse dans les menus déroulants (tous les chiffres sont issus du cours TED001).
+      </p>
+
+      <!-- Grille de phrases à trous -->
+      <div class="mt-5 space-y-4 text-sm leading-7 text-slate-800 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
+        <p>
+          <strong>1. Étymologie :</strong> Le terme <em>écologie</em> (du grec <em>oikos</em> = habitat, <em>logos</em> = science) a été inventé en
+          <select id="q3-1" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-eco-500">
+            <option value="">-- choisir --</option>
+            <option value="1789">1789</option>
+            <option value="1866">1866</option>
+            <option value="1960">1960</option>
+          </select>
+          par le biologiste allemand <strong>Ernst Haeckel</strong>.
+        </p>
+
+        <p>
+          <strong>2. Cycles naturels :</strong> Le cycle du carbone régule le $CO_2$ atmosphérique (climat), tandis que le cycle de l'azote est le moteur essentiel de la
+          <select id="q3-2" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-eco-500">
+            <option value="">-- choisir --</option>
+            <option value="ozone">formation de la couche d'ozone</option>
+            <option value="fertilite">fertilité des sols et nutrition des plantes</option>
+            <option value="salinite">salinité des océans</option>
+          </select>.
+        </p>
+
+        <p>
+          <strong>3. Photosynthèse :</strong> Après l'absorption de la lumière par la chlorophylle et sa conversion en énergie chimique (ATP et NADPH), la fixation du $CO_2$ en glucose s'effectue via le
+          <select id="q3-3" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-eco-500">
+            <option value="">-- choisir --</option>
+            <option value="calvin">cycle de Calvin</option>
+            <option value="torricelli">principe de Torricelli</option>
+            <option value="lorenz">modèle de Lorenz</option>
+          </select>.
+        </p>
+
+        <p>
+          <strong>4. Énergie incidente :</strong> L'énergie solaire qui parvient au niveau des végétaux (régions tempérées) est estimée au maximum à
+          <select id="q3-4" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-eco-500">
+            <option value="">-- choisir --</option>
+            <option value="100m">100 millions de kcal/ha/an</option>
+            <option value="10b">10 milliards de kcal/ha/an</option>
+            <option value="342">342 milliards de kcal/ha/an</option>
+          </select>.
+        </p>
+
+        <p>
+          <strong>5. Biomasse sèche :</strong> Sur 1 hectare en un an, un champ de blé produit environ <strong>10 tonnes</strong> de matière sèche et une forêt feuillue environ
+          <select id="q3-5" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-eco-500">
+            <option value="">-- choisir --</option>
+            <option value="6t">6 tonnes/an</option>
+            <option value="25t">25 tonnes/an</option>
+            <option value="1t">1 tonne/an</option>
+          </select>
+          (soit seulement 50 à 100 millions de kcal/ha/an).
+        </p>
+
+        <p>
+          <strong>6. Rendement végétal :</strong> En comparant cette énergie stockée aux 10 milliards de kcal incidents, le rendement photosynthétique global des végétaux est d'environ
+          <select id="q3-6" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-eco-500">
+            <option value="">-- choisir --</option>
+            <option value="1pct">1 %</option>
+            <option value="15pct">15 %</option>
+            <option value="60pct">60 %</option>
+          </select>.
+        </p>
+
+        <p>
+          <strong>7. Répartition sur les feuilles :</strong> Parmi l'énergie lumineuse reçue par une plante,
+          <select id="q3-7" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-eco-500">
+            <option value="">-- choisir --</option>
+            <option value="10-15">10 à 15 %</option>
+            <option value="30-40">30 à 40 %</option>
+            <option value="80-90">80 à 90 %</option>
+          </select>
+          ne pénètrent pas dans les feuilles et sont directement réfléchis par la surface du végétal.
+        </p>
+
+        <p>
+          <strong>8. Photovoltaïque et eau :</strong> Contrairement aux centrales thermiques (charbon/gaz) qui consomment d'énormes volumes d'eau pour le refroidissement, les panneaux solaires photovoltaïques nécessitent
+          <select id="q3-8" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-eco-500">
+            <option value="">-- choisir --</option>
+            <option value="double">deux fois plus d'eau</option>
+            <option value="peu">très peu (quasiment pas) d'eau</option>
+            <option value="mer">uniquement de l'eau de mer</option>
+          </select>
+          pour fonctionner, et convertissent le courant continu en courant alternatif via un <strong>onduleur</strong>.
+        </p>
+      </div>
+
+      <!-- Schéma visuel interactif de répartition solaire (révélé après validation) -->
+      <div id="m3-visual-chart" class="mt-5 hidden bg-eco-50 border border-eco-200 rounded-2xl p-4">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-eco-800 mb-3">Synthèse visuelle : devenir de 100 % de l'énergie solaire arrivant sur la plante</h4>
+        <div class="w-full h-7 rounded-xl overflow-hidden flex text-[11px] font-bold text-white shadow-inner">
+          <div class="bg-amber-500 flex items-center justify-center" style="width: 35%;" title="Réfléchi : 30-40%">Réfléchi (30-40%)</div>
+          <div class="bg-teal-600 flex items-center justify-center" style="width: 60%;" title="Chaleur, respiration, évapotranspiration : ~60%">Respiration / Chaleur / Évapotr. (~60%)</div>
+          <div class="bg-eco-900 flex items-center justify-center" style="width: 5%;" title="Production végétale : ~1%">1%</div>
+        </div>
+        <p class="text-xs text-eco-900 mt-2">
+          <strong>À retenir pour l'examen :</strong> 60 à 70 % de l'énergie est absorbée, mais l'immense majorité (~60 %) sert à la respiration, à la chaleur et à l'évapotranspiration ; seul <strong>~1 %</strong> devient réellement de la matière organique végétale !
+        </p>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <button id="btn-check-m3" type="button" class="px-5 py-2.5 rounded-xl bg-eco-700 hover:bg-eco-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Vérifier le Module 3
+        </button>
+        <div id="feedback-m3" class="text-sm font-medium hidden"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 4 : ÉPREUVE VRAI / FAUX — PIÈGES DES ANNALES CNAM LIBAN         -->
+    <!-- ====================================================================== -->
+    <section id="module-4" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-eco-700">Module 4 • Entraînement Examen</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Vrai ou Faux : Les pièges classiques du Cnam TED001</h3>
+        </div>
+        <span id="score-m4" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 12 pts</span>
+      </div>
+
+      <!-- Filtre Chapitre 1 vs Bonus Global TED001 -->
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+        <p class="text-xs sm:text-sm text-slate-700">
+          Cliquez sur <strong>Vrai</strong> ou <strong>Faux</strong> pour obtenir immédiatement la correction détaillée et l'astuce d'examen.
+        </p>
+        <label class="inline-flex items-center gap-2 text-xs font-semibold text-eco-900 bg-white border border-eco-200 px-3 py-1.5 rounded-lg cursor-pointer select-none">
+          <input id="toggle-bonus-vf" type="checkbox" class="rounded text-eco-700 focus:ring-eco-500" />
+          <span>Afficher le bonus multi-chapitres (+4 pièges annales)</span>
+        </label>
+      </div>
+
+      <!-- Liste des questions Vrai/Faux -->
+      <div id="m4-questions-list" class="mt-5 space-y-3">
+        <!-- Injecté dynamiquement par JS -->
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 5 : QUESTIONS RÉDACTIONNELLES & AUTO-ÉVALUATION                 -->
+    <!-- ====================================================================== -->
+    <section id="module-5" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-eco-700">Module 5 • Rédaction &amp; Esprit Critique</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Questions ouvertes d'examen (auto-évaluation guidée)</h3>
+        </div>
+        <span id="score-m5" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 6 pts</span>
+      </div>
+
+      <p class="mt-4 text-sm text-slate-600">
+        À l'examen du Cnam Liban (Exercice 3), les réponses doivent être <strong>structurées et illustrées par des exemples</strong>. Rédigez brièvement vos idées ci-dessous, affichez le corrigé type, puis cochez les critères que vous avez réussi à inclure.
+      </p>
+
+      <div id="m5-open-questions" class="mt-5 space-y-5">
+        <!-- Injecté dynamiquement par JS -->
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- BILAN FINAL & DIAGNOSTIC PERSONNALISÉ                                  -->
+    <!-- ====================================================================== -->
+    <section id="bilan-section" class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md scroll-mt-36">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-700">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-eco-400">Tableau de bord de révision</span>
+          <h3 class="text-2xl font-extrabold mt-1">Bilan de maîtrise — Cnam TED001</h3>
+        </div>
+        <div class="text-left md:text-right">
+          <div id="bilan-level-badge" class="inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-slate-700 text-slate-200">
+            En cours d'évaluation
+          </div>
+          <p id="bilan-total-label" class="text-xs text-slate-400 mt-1">0 / 46 points validés (0%)</p>
+        </div>
+      </div>
+
+      <!-- Barres de score par module -->
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-5 gap-3" id="bilan-module-cards">
+        <!-- Injecté dynamiquement par JS -->
+      </div>
+
+      <!-- Points à retravailler -->
+      <div class="mt-6 bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+        <h4 class="text-sm font-bold text-eco-300 mb-2">Diagnostic &amp; notions prioritaires à revoir avant l'examen :</h4>
+        <ul id="bilan-recommendations" class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+          <li>Complétez les modules ci-dessus pour générer automatiquement votre plan de révision ciblé.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-xs text-slate-400 py-6 border-t border-slate-200 bg-white no-print">
+    Cnam Liban — TED001 (Enjeux des transitions écologiques : comprendre et agir) • Fiche interactive de révision en français
+  </footer>
+
+  <!-- ==================== LOGIQUE JAVASCRIPT INTERACTIVE ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. DONNÉES PÉDAGOGIQUES (100% conformes au PDF Chapitre 1 & Annales)
+         ===================================================================== */
+
+      // Module 1A : Classification Biotope vs Biocénose (8 items => 8 pts)
+      const M1_SORT_ITEMS = [
+        { id: 's1', label: 'Sol fertile et minéraux', answer: 'biotope', info: 'Élément physico-chimique non vivant (abiotique).' },
+        { id: 's2', label: 'Microcénose (bactéries et champignons du sol)', answer: 'biocenose', info: 'Ensemble des micro-organismes vivants (biotique).' },
+        { id: 's3', label: 'Humidité ambiante et pH de l\'eau', answer: 'biotope', info: 'Conditions physico-chimiques du milieu (biotope).' },
+        { id: 's4', label: 'Phytocénose (arbres, arbustes, herbes)', answer: 'biocenose', info: 'Communauté végétale vivante (biocénose).' },
+        { id: 's5', label: 'Température et luminosité solaire', answer: 'biotope', info: 'Facteurs climatiques abiotiques.' },
+        { id: 's6', label: 'Zoocénose (antilopes, lions, vautours)', answer: 'biocenose', info: 'Communauté animale en interaction trophique.' },
+        { id: 's7', label: 'Air atmosphérique et topographie', answer: 'biotope', info: 'Support physique et gazeux du biotope.' },
+        { id: 's8', label: 'Insectes pollinisateurs et parasites', answer: 'biocenose', info: 'Êtres vivants assurant des interactions biotiques.' }
+      ];
+
+      // Module 1B : Ordre de la succession écologique (2 pts si ordre parfait)
+      const M1_SUCCESSION_CORRECT = [
+        { id: 'st1', label: 'Plantes pionnières (colonisation initiale après perturbation)' },
+        { id: 'st2', label: 'Tapis herbacé (développement des herbes et enrichissement du sol)' },
+        { id: 'st3', label: 'Lande arbustive (installation des buissons et arbustes)' },
+        { id: 'st4', label: 'Stade forestier (> 30 ans, écosystème mature)' }
+      ];
+      let m1SuccessionCurrent = [
+        M1_SUCCESSION_CORRECT[2],
+        M1_SUCCESSION_CORRECT[0],
+        M1_SUCCESSION_CORRECT[3],
+        M1_SUCCESSION_CORRECT[1]
+      ];
+
+      // Module 2A : Les 5 disciplines écologiques (5 pts)
+      const M2A_PAIRS = [
+        { id: 'd1', term: 'Auto-écologie', def: 'Étudie un individu (une espèce) et son adaptation à son environnement immédiat (ex. hibernation, racines profondes).' },
+        { id: 'd2', term: 'Démo-écologie (Démécologie)', def: 'Analyse la dynamique des populations d\'une même espèce (croissance, natalité, compétition intraspécifique).' },
+        { id: 'd3', term: 'Synécologie', def: 'Étudie les communautés biologiques et les interactions entre espèces différentes (prédation, mutualisme, espèces invasives).' },
+        { id: 'd4', term: 'Écologie du paysage', def: 'Analyse les éco-complexes à grande échelle, la fragmentation des habitats et les corridors écologiques (SIG, télédétection).' },
+        { id: 'd5', term: 'Écologie globale', def: 'Étudie les processus écologiques à l\'échelle de la biosphère (climat, cycle global du carbone, fonte des glaciers).' }
+      ];
+
+      // Module 2B : Concepts spatiaux et fonctionnels clés (5 pts)
+      const M2B_PAIRS = [
+        { id: 'c1', term: 'Niche écologique', def: 'Rôle fonctionnel d\'une espèce (régime alimentaire, interactions) ; distinguée en niche fondamentale et niche réalisée.' },
+        { id: 'c2', term: 'Écophase', def: 'Stade spécifique du cycle de vie nécessitant un habitat particulier (ex. larve aquatique puis adulte terrestre, chrysalide).' },
+        { id: 'c3', term: 'Écotone', def: 'Zone de transition riche en biodiversité entre deux écosystèmes adjacents (ex. lisière forestière, mangrove, zone humide).' },
+        { id: 'c4', term: 'Écotope', def: 'Plus petite unité spatiale homogène d\'un écosystème (ex. un tronc d\'arbre mort / chablis au sol avec ses champignons).' },
+        { id: 'c5', term: 'Station (ex. Cédraie du Mont-Liban)', def: 'Lieu précis défini par le sol, l\'exposition et l\'humidité où se développe une communauté végétale (phytosociologie, gestion forestière).' }
+      ];
+
+      // Module 3 : Réponses attendues (8 pts)
+      const M3_ANSWERS = {
+        'q3-1': { expected: '1866', label: 'Date de création du terme écologie (1866)' },
+        'q3-2': { expected: 'fertilite', label: 'Rôle du cycle de l\'azote (fertilité des sols)' },
+        'q3-3': { expected: 'calvin', label: 'Fixation du carbone (cycle de Calvin)' },
+        'q3-4': { expected: '10b', label: 'Énergie solaire incidente (10 milliards kcal/ha/an)' },
+        'q3-5': { expected: '6t', label: 'Production forêt feuillue (6 tonnes/an/ha)' },
+        'q3-6': { expected: '1pct', label: 'Rendement végétal (~1 %)' },
+        'q3-7': { expected: '30-40', label: 'Part réfléchie par les feuilles (30 à 40 %)' },
+        'q3-8': { expected: 'peu', label: 'Consommation d\'eau du photovoltaïque (très peu)' }
+      };
+
+      // Module 4 : 12 Vrai/Faux Chapitre 1 (notés sur 12 pts) + 4 Bonus multi-chapitres (non comptés dans le /46 pour garder un barème stable)
+      const M4_QUESTIONS = [
+        {
+          id: 'vf1', isBonus: false, tag: 'Annale Final 2025',
+          statement: 'L\'écologie étudie uniquement les plantes et leur croissance en laboratoire.',
+          answer: false,
+          explanation: 'FAUX. L\'écologie étudie les interactions entre TOUS les êtres vivants (faune, flore, micro-organismes), leur milieu abiotique et les impacts humains.'
+        },
+        {
+          id: 'vf2', isBonus: false, tag: 'Annale Final 2025',
+          statement: 'Le cycle de l\'azote n\'a aucun effet sur la fertilité des sols.',
+          answer: false,
+          explanation: 'FAUX. Au contraire, le cycle de l\'azote est le moteur essentiel de la fertilité des sols et de la nutrition des végétaux.'
+        },
+        {
+          id: 'vf3', isBonus: false, tag: 'Piège classique',
+          statement: 'L\'auto-écologie étudie l\'adaptation d\'un écosystème entier aux changements climatiques.',
+          answer: false,
+          explanation: 'FAUX. L\'auto-écologie étudie les relations entre UN individu (une espèce) et son environnement immédiat.'
+        },
+        {
+          id: 'vf4', isBonus: false, tag: 'Piège classique',
+          statement: 'La démécologie (démo-écologie) analyse la dynamique des populations d\'une même espèce.',
+          answer: true,
+          explanation: 'VRAI. Elle utilise des modèles mathématiques pour suivre la croissance, la répartition et les interactions intraspécifiques d\'une même espèce.'
+        },
+        {
+          id: 'vf5', isBonus: false, tag: 'Annale Rattrapage 2025',
+          statement: 'L\'écophase désigne le rôle fonctionnel d\'une espèce dans un écosystème.',
+          answer: false,
+          explanation: 'FAUX. Le rôle fonctionnel est la NICHE ÉCOLOGIQUE. L\'écophase est une période du cycle de vie (ex. larve aquatique, chrysalide).'
+        },
+        {
+          id: 'vf6', isBonus: false, tag: 'Annale Rattrapage 2025',
+          statement: 'La biocénose est l\'ensemble des êtres vivants (faune, flore, micro-organismes) d\'un écosystème.',
+          answer: true,
+          explanation: 'VRAI. Elle réunit la phytocénose, la zoocénose et la microcénose.'
+        },
+        {
+          id: 'vf7', isBonus: false, tag: 'Annale Rattrapage 2025',
+          statement: 'Un écotone est une zone homogène située entre deux biotopes strictement identiques.',
+          answer: false,
+          explanation: 'FAUX. Un écotone est une zone de TRANSITION entre deux écosystèmes adjacents différents (ex. lisière forestière, mangrove), très riche en biodiversité.'
+        },
+        {
+          id: 'vf8', isBonus: false, tag: 'Annale Final 2025',
+          statement: 'Un éco-complexe est un réseau d\'écosystèmes interconnectés par des échanges biologiques et physico-chimiques.',
+          answer: true,
+          explanation: 'VRAI. Par exemple, une forêt tropicale intégrant zones humides, cours d\'eau et prairies. Ce n\'est jamais un écosystème isolé.'
+        },
+        {
+          id: 'vf9', isBonus: false, tag: 'Annale Rattrapage 2025',
+          statement: 'L\'habitat naturel ne comprend pas les ressources nécessaires à la survie d\'une espèce.',
+          answer: false,
+          explanation: 'FAUX. L\'habitat naturel réunit précisément les conditions biotiques et abiotiques (et donc les ressources) indispensables à la survie et à la reproduction.'
+        },
+        {
+          id: 'vf10', isBonus: false, tag: 'Cours Ch. 1',
+          statement: 'La synusie regroupe des espèces aux exigences écologiques similaires partageant le même microhabitat (ex. mousses sur un tronc).',
+          answer: true,
+          explanation: 'VRAI. C\'est un concept très utilisé en écologie végétale pour des groupements partageant stratégie de vie et microhabitat.'
+        },
+        {
+          id: 'vf11', isBonus: false, tag: 'Cours Ch. 1',
+          statement: 'Les écosystèmes anthropisés sont des milieux totalement vierges de toute intervention humaine.',
+          answer: false,
+          explanation: 'FAUX. Les écosystèmes anthropisés (zones agricoles, urbaines, industrielles) sont précisément MODIFIÉS par l\'Homme et souvent moins diversifiés.'
+        },
+        {
+          id: 'vf12', isBonus: false, tag: 'Cours Ch. 1',
+          statement: 'Une grande diversité d\'espèces renforce la résilience d\'un écosystème face aux perturbations.',
+          answer: true,
+          explanation: 'VRAI. La biodiversité est un gage de résilience et de maintien de l\'équilibre biologique.'
+        },
+        // Bonus multi-chapitres (annales TED001)
+        {
+          id: 'vf13', isBonus: true, tag: 'Bonus Annale (Ch. 2)',
+          statement: 'La troposphère est la couche la plus froide de l\'atmosphère.',
+          answer: false,
+          explanation: 'FAUX. C\'est la MÉSOSPHÈRE (50 à 80 km, jusqu\'à -100 °C) qui est la couche la plus froide de l\'atmosphère.'
+        },
+        {
+          id: 'vf14', isBonus: true, tag: 'Bonus Annale (Ch. 2/3)',
+          statement: 'Les zones de basses pressions (dépressions) sont souvent synonymes de mauvais temps ou de temps instable.',
+          answer: true,
+          explanation: 'VRAI. L\'air ascendant dans une dépression se refroidit, se condense et forme des nuages et précipitations.'
+        },
+        {
+          id: 'vf15', isBonus: true, tag: 'Bonus Annale (Ch. 2)',
+          statement: 'Le « trou » dans la couche d\'ozone et le changement climatique désignent exactement le même phénomène physique dans la même couche.',
+          answer: false,
+          explanation: 'FAUX. Le trou d\'ozone concerne les rayons UV dans la STRATOSPHÈRE (CFC), tandis que le changement climatique concerne les rayons infrarouges piégés dans la TROPOSPHÈRE (GES).'
+        },
+        {
+          id: 'vf16', isBonus: true, tag: 'Bonus Cours (Ch. 6)',
+          statement: 'Les scénarios SSP décrivent les choix socio-économiques de société, tandis que les RCP mesurent le forçage radiatif physique (en W/m²).',
+          answer: true,
+          explanation: 'VRAI. Le croisement SSP-RCP (ex. SSP1-2.6, SSP2-4.5, SSP5-8.5) relie trajectoires de société et réchauffement physique.'
+        }
+      ];
+
+      // Module 5 : 3 Questions rédactionnelles d'examen (2 critères chacune => 6 pts)
+      const M5_QUESTIONS = [
+        {
+          id: 'open1',
+          title: 'Question 1 (Annale Rattrapage 2025) : Expliquez la différence entre Biocénose et Biotope (définition, composition, rôle) avec un exemple.',
+          modelAnswer: 'La biocénose regroupe l\'ensemble des êtres vivants d\'un écosystème (populations animales/zoocénose, végétales/phytocénose et microbiennes/microcénose) liés par des interactions biotiques (prédation, symbiose, compétition). Le biotope est le milieu physique et chimique non vivant (sol, eau, air, climat, pH, lumière) qui fournit les conditions nécessaires à la vie. Exemple : dans une forêt tropicale, les arbres, insectes, oiseaux et champignons forment la biocénose, tandis que le sol fertile, la chaleur et l\'humidité élevée constituent le biotope.',
+          criteria: [
+            { id: 'o1c1', text: 'J\'ai distingué clairement vivant (biocénose + interactions) et non-vivant physico-chimique (biotope).' },
+            { id: 'o1c2', text: 'J\'ai donné un exemple concret (ex. forêt tropicale ou lac) illustrant les deux notions.' }
+          ]
+        },
+        {
+          id: 'open2',
+          title: 'Question 2 (Slide 64) : Distinguez Habitat et Niche écologique (niche fondamentale vs réalisée). Que se passe-t-il si deux espèces occupent la même niche ?',
+          modelAnswer: 'L\'habitat est le lieu de vie (physique et biotique) d\'une espèce, alors que la niche écologique désigne son rôle fonctionnel (régime alimentaire, ressources utilisées, interactions, reproduction). On distingue la niche fondamentale (potentielle, sans contraintes) de la niche réalisée (restreinte par la compétition et les facteurs écologiques). Si deux espèces tentent d\'occuper exactement la même niche dans un même milieu, une forte compétition interspécifique s\'installe, rompant l\'équilibre biologique jusqu\'à l\'exclusion d\'une espèce ou la spécialisation vers des ressources différentes.',
+          criteria: [
+            { id: 'o2c1', text: 'J\'ai opposé lieu de vie (habitat) et rôle fonctionnel (niche), en mentionnant niche fondamentale et réalisée.' },
+            { id: 'o2c2', text: 'J\'ai expliqué la compétition interspécifique et le risque d\'exclusion / déséquilibre si deux espèces partagent la même niche.' }
+          ]
+        },
+        {
+          id: 'open3',
+          title: 'Question 3 (Slide 64) : Expliquez comment la fragmentation des habitats (routes, urbanisation) menace la biodiversité et comment les corridors écologiques y remédient.',
+          modelAnswer: 'En écologie du paysage, les infrastructures humaines (routes, villes, déforestation) découpent les milieux naturels en parcelles isolées. Cette fragmentation réduit la taille des territoires, bloque les déplacements et isole les populations, ce qui diminue fortement leur diversité génétique et augmente le risque de déclin local. Les corridors écologiques (haies, passages fauniques, trames vertes) rétablissent la connectivité entre habitats, permettant la dispersion des espèces et le maintien des échanges génétiques.',
+          criteria: [
+            { id: 'o3c1', text: 'J\'ai lié fragmentation des habitats, isolement des populations et perte de diversité génétique.' },
+            { id: 'o3c2', text: 'J\'ai expliqué le rôle des corridors écologiques (connectivité, déplacements, échanges génétiques).' }
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         2. ÉTAT DE L'APPLICATION
+         ===================================================================== */
+      let state = {
+        m1Selections: {},      // { s1: 'biotope' | 'biocenose' }
+        m1Checked: false,
+        m1Score: 0,
+
+        m2aSelectedTerm: null,
+        m2aMatches: {},        // { termId: true }
+        m2aScore: 0,
+
+        m2bSelectedTerm: null,
+        m2bMatches: {},        // { termId: true }
+        m2bScore: 0,
+
+        m3Checked: false,
+        m3Score: 0,
+
+        m4Answers: {},         // { vf1: boolean }
+        m4Score: 0,
+
+        m5Checks: {},          // { o1c1: boolean }
+        m5Score: 0,
+
+        weakTopics: new Set()
+      };
+
+      /* =====================================================================
+         3. UTILITAIRES UI (TOASTS, MÉLANGE DÉTERMINISTE)
+         ===================================================================== */
+      function showToast(message, type = 'info') {
+        try {
+          const container = document.getElementById('toast-container');
+          if (!container) return;
+          const colors = {
+            success: 'bg-eco-800 text-white border-eco-700',
+            error: 'bg-rose-700 text-white border-rose-600',
+            info: 'bg-slate-800 text-white border-slate-700'
+          };
+          const toast = document.createElement('div');
+          toast.className = `px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-opacity duration-300 ${colors[type] || colors.info}`;
+          toast.textContent = message;
+          container.appendChild(toast);
+          setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+          }, 2600);
+        } catch (err) {
+          console.error('Erreur toast:', err);
+        }
+      }
+
+      // Mélange une copie d'un tableau (Fisher-Yates)
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      /* =====================================================================
+         4. RENDU & LOGIQUE — MODULE 1
+         ===================================================================== */
+      function renderModule1() {
+        const grid = document.getElementById('m1-sort-grid');
+        grid.innerHTML = '';
+
+        M1_SORT_ITEMS.forEach((item) => {
+          const choice = state.m1Selections[item.id];
+          const isChecked = state.m1Checked;
+          const isCorrect = isChecked && choice === item.answer;
+          const isWrong = isChecked && choice !== item.answer;
+
+          let cardBorder = 'border-slate-200 bg-slate-50/70';
+          if (isCorrect) cardBorder = 'border-eco-400 bg-eco-50';
+          if (isWrong) cardBorder = 'border-rose-300 bg-rose-50';
+
+          const card = document.createElement('div');
+          card.className = `rounded-xl border p-3.5 transition ${cardBorder}`;
+          card.innerHTML = `
+            <div class="flex flex-col gap-2.5">
+              <div class="text-sm font-semibold text-slate-900">${item.label}</div>
+              <div class="flex gap-2">
+                <button type="button" data-item="${item.id}" data-cat="biotope"
+                  class="m1-choice-btn flex-1 py-2 px-3 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                    choice === 'biotope'
+                      ? 'bg-amber-600 text-white border-amber-700 shadow-sm'
+                      : 'bg-white text-slate-700 border-slate-300 hover:bg-amber-50'
+                  }">
+                  Biotope (Abiotique)
+                </button>
+                <button type="button" data-item="${item.id}" data-cat="biocenose"
+                  class="m1-choice-btn flex-1 py-2 px-3 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                    choice === 'biocenose'
+                      ? 'bg-eco-700 text-white border-eco-800 shadow-sm'
+                      : 'bg-white text-slate-700 border-slate-300 hover:bg-eco-50'
+                  }">
+                  Biocénose (Biotique)
+                </button>
+              </div>
+              ${isChecked ? `
+                <p class="text-xs font-medium ${isCorrect ? 'text-eco-800' : 'text-rose-700'}">
+                  ${isCorrect ? '✓ Correct :' : `✗ Attendu : ${item.answer === 'biotope' ? 'Biotope' : 'Biocénose'} —`} ${item.info}
+                </p>
+              ` : ''}
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        // Écouteurs des boutons de classification
+        grid.querySelectorAll('.m1-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const itemId = btn.getAttribute('data-item');
+            const cat = btn.getAttribute('data-cat');
+            state.m1Selections[itemId] = cat;
+            state.m1Checked = false;
+            renderModule1();
+          });
+        });
+
+        renderSuccessionList();
+      }
+
+      function renderSuccessionList() {
+        const list = document.getElementById('m1-succession-list');
+        list.innerHTML = '';
+
+        m1SuccessionCurrent.forEach((stage, idx) => {
+          const isChecked = state.m1Checked;
+          const isRightPos = isChecked && stage.id === M1_SUCCESSION_CORRECT[idx].id;
+
+          let rowStyle = 'border-slate-200 bg-white';
+          if (isChecked) {
+            rowStyle = isRightPos ? 'border-eco-400 bg-eco-50' : 'border-rose-300 bg-rose-50';
+          }
+
+          const row = document.createElement('div');
+          row.className = `flex items-center justify-between gap-3 p-3 rounded-xl border transition ${rowStyle}`;
+          row.innerHTML = `
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0">
+                ${idx + 1}
+              </span>
+              <span class="text-xs sm:text-sm font-medium text-slate-800">${stage.label}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-dir="up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''}
+                class="m1-move-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-200 disabled:opacity-30 text-xs font-bold text-slate-700 cursor-pointer"
+                aria-label="Monter le stade">↑</button>
+              <button type="button" data-dir="down" data-idx="${idx}" ${idx === m1SuccessionCurrent.length - 1 ? 'disabled' : ''}
+                class="m1-move-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-200 disabled:opacity-30 text-xs font-bold text-slate-700 cursor-pointer"
+                aria-label="Descendre le stade">↓</button>
+            </div>
+          `;
+          list.appendChild(row);
+        });
+
+        list.querySelectorAll('.m1-move-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-idx'));
+            const dir = btn.getAttribute('data-dir');
+            const targetIdx = dir === 'up' ? idx - 1 : idx + 1;
+            if (targetIdx < 0 || targetIdx >= m1SuccessionCurrent.length) return;
+            [m1SuccessionCurrent[idx], m1SuccessionCurrent[targetIdx]] = [m1SuccessionCurrent[targetIdx], m1SuccessionCurrent[idx]];
+            state.m1Checked = false;
+            renderSuccessionList();
+          });
+        });
+      }
+
+      function checkModule1() {
+        try {
+          let pts = 0;
+          let sortWrong = false;
+          M1_SORT_ITEMS.forEach((item) => {
+            if (state.m1Selections[item.id] === item.answer) {
+              pts += 1;
+            } else {
+              sortWrong = true;
+            }
+          });
+
+          const successionExact = m1SuccessionCurrent.every((s, idx) => s.id === M1_SUCCESSION_CORRECT[idx].id);
+          if (successionExact) {
+            pts += 2;
+          } else {
+            state.weakTopics.add('Succession écologique (Plantes pionnières → Tapis herbacé → Lande arbustive → Forêt >30 ans)');
+          }
+
+          if (sortWrong) {
+            state.weakTopics.add('Distinction Biotope (facteurs abiotiques) vs. Biocénose (êtres vivants)');
+          }
+
+          state.m1Checked = true;
+          state.m1Score = pts;
+          renderModule1();
+
+          const fb = document.getElementById('feedback-m1');
+          fb.classList.remove('hidden');
+          if (pts === 10) {
+            fb.className = 'text-sm font-semibold text-eco-700';
+            fb.textContent = 'Parfait ! 10/10 — Vous maîtrisez Biotope, Biocénose et la succession écologique.';
+            showToast('Module 1 validé : 10/10 !', 'success');
+          } else {
+            fb.className = 'text-sm font-semibold text-amber-700';
+            fb.textContent = `Score obtenu : ${pts}/10. Consultez les corrections en couleur ci-dessus et corrigez si besoin.`;
+          }
+          updateGlobalDashboard();
+        } catch (err) {
+          console.error('Erreur vérification M1:', err);
+        }
+      }
+
+      /* =====================================================================
+         5. RENDU & LOGIQUE — MODULE 2 (APPARIEMENTS 2A & 2B)
+         ===================================================================== */
+      let m2aShuffledDefs = shuffleArray(M2A_PAIRS);
+      let m2bShuffledDefs = shuffleArray(M2B_PAIRS);
+
+      function renderMatchingSet(setKey, pairs, shuffledDefs) {
+        const termsEl = document.getElementById(`${setKey}-terms`);
+        const defsEl = document.getElementById(`${setKey}-defs`);
+        const selectedTerm = setKey === 'm2a' ? state.m2aSelectedTerm : state.m2bSelectedTerm;
+        const matches = setKey === 'm2a' ? state.m2aMatches : state.m2bMatches;
+
+        termsEl.innerHTML = '';
+        defsEl.innerHTML = '';
+
+        pairs.forEach((p) => {
+          const isMatched = Boolean(matches[p.id]);
+          const isSelected = selectedTerm === p.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = isMatched;
+          btn.className = `w-full text-left p-3.5 rounded-xl border text-sm font-bold transition cursor-pointer ${
+            isMatched
+              ? 'bg-eco-50 border-eco-400 text-eco-900 cursor-default'
+              : isSelected
+                ? 'bg-eco-700 border-eco-800 text-white shadow-md ring-2 ring-eco-300'
+                : 'bg-white border-slate-200 text-slate-800 hover:border-eco-400 hover:bg-eco-50/40'
+          }`;
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span>${p.term}</span>
+              ${isMatched ? '<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-eco-700 text-white">✓ Associé</span>' : ''}
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            if (setKey === 'm2a') state.m2aSelectedTerm = p.id;
+            else state.m2bSelectedTerm = p.id;
+            renderMatchingSet(setKey, pairs, shuffledDefs);
+          });
+          termsEl.appendChild(btn);
+        });
+
+        shuffledDefs.forEach((p) => {
+          const isMatched = Boolean(matches[p.id]);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = isMatched;
+          btn.className = `w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm leading-snug transition cursor-pointer ${
+            isMatched
+              ? 'bg-eco-50 border-eco-400 text-eco-900 cursor-default'
+              : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-eco-500 hover:bg-white'
+          }`;
+          btn.innerHTML = `
+            <div>${p.def}</div>
+            ${isMatched ? `<div class="mt-1.5 text-xs font-bold text-eco-800">→ ${p.term}</div>` : ''}
+          `;
+          btn.addEventListener('click', () => handleMatchAttempt(setKey, p.id, pairs, shuffledDefs));
+          defsEl.appendChild(btn);
+        });
+      }
+
+      function handleMatchAttempt(setKey, defId, pairs, shuffledDefs) {
+        const selectedTerm = setKey === 'm2a' ? state.m2aSelectedTerm : state.m2bSelectedTerm;
+        const fbEl = document.getElementById(`${setKey}-feedback`);
+
+        if (!selectedTerm) {
+          showToast('Sélectionnez d\'abord un terme dans la colonne de gauche.', 'info');
+          return;
+        }
+
+        if (selectedTerm === defId) {
+          if (setKey === 'm2a') {
+            state.m2aMatches[defId] = true;
+            state.m2aSelectedTerm = null;
+            state.m2aScore = Object.keys(state.m2aMatches).length;
+          } else {
+            state.m2bMatches[defId] = true;
+            state.m2bSelectedTerm = null;
+            state.m2bScore = Object.keys(state.m2bMatches).length;
+          }
+          fbEl.classList.remove('hidden');
+          fbEl.className = 'mt-4 text-sm font-semibold text-eco-700';
+          const matchedPair = pairs.find((x) => x.id === defId);
+          fbEl.textContent = `✓ Exact ! « ${matchedPair.term} » est bien associé.`;
+          renderMatchingSet(setKey, pairs, shuffledDefs);
+          updateGlobalDashboard();
+        } else {
+          const attemptedTerm = pairs.find((x) => x.id === selectedTerm);
+          fbEl.classList.remove('hidden');
+          fbEl.className = 'mt-4 text-sm font-semibold text-rose-700';
+          fbEl.textContent = `✗ Ce n'est pas la bonne définition pour « ${attemptedTerm.term} ». Réessayez !`;
+          state.weakTopics.add(`Définition exacte : ${attemptedTerm.term}`);
+          showToast('Association incorrecte — essayez une autre définition.', 'error');
+          updateGlobalDashboard();
+        }
+      }
+
+      function setupModule2Tabs() {
+        const tabA = document.getElementById('tab-m2a');
+        const tabB = document.getElementById('tab-m2b');
+        const panelA = document.getElementById('panel-m2a');
+        const panelB = document.getElementById('panel-m2b');
+
+        tabA.addEventListener('click', () => {
+          panelA.classList.remove('hidden');
+          panelB.classList.add('hidden');
+          tabA.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-eco-700 text-white transition cursor-pointer';
+          tabB.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+        });
+        tabB.addEventListener('click', () => {
+          panelB.classList.remove('hidden');
+          panelA.classList.add('hidden');
+          tabB.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-eco-700 text-white transition cursor-pointer';
+          tabA.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+        });
+      }
+
+      /* =====================================================================
+         6. LOGIQUE — MODULE 3 (TEXTE À TROUS & SCHÉMA SOLAIRE)
+         ===================================================================== */
+      function checkModule3() {
+        try {
+          let pts = 0;
+          Object.entries(M3_ANSWERS).forEach(([id, obj]) => {
+            const select = document.getElementById(id);
+            if (!select) return;
+            select.classList.remove('border-eco-500', 'bg-eco-50', 'text-eco-900', 'border-rose-400', 'bg-rose-50', 'text-rose-800');
+            if (select.value === obj.expected) {
+              pts += 1;
+              select.classList.add('border-eco-500', 'bg-eco-50', 'text-eco-900');
+            } else {
+              select.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-800');
+              state.weakTopics.add(obj.label);
+            }
+          });
+
+          state.m3Checked = true;
+          state.m3Score = pts;
+
+          document.getElementById('m3-visual-chart').classList.remove('hidden');
+          const fb = document.getElementById('feedback-m3');
+          fb.classList.remove('hidden');
+          if (pts === 8) {
+            fb.className = 'text-sm font-semibold text-eco-700';
+            fb.textContent = 'Excellent ! 8/8 — Tous les chiffres clés et processus du Chapitre 1 sont maîtrisés.';
+            showToast('Module 3 validé : 8/8 !', 'success');
+          } else {
+            fb.className = 'text-sm font-semibold text-amber-700';
+            fb.textContent = `Score : ${pts}/8. Les champs en rouge sont à corriger (voir aussi le schéma de répartition solaire ci-dessous).`;
+          }
+          updateGlobalDashboard();
+        } catch (err) {
+          console.error('Erreur vérification M3:', err);
+        }
+      }
+
+      /* =====================================================================
+         7. RENDU & LOGIQUE — MODULE 4 (VRAI / FAUX ANNALES)
+         ===================================================================== */
+      function renderModule4() {
+        const list = document.getElementById('m4-questions-list');
+        const showBonus = document.getElementById('toggle-bonus-vf').checked;
+        list.innerHTML = '';
+
+        const filtered = M4_QUESTIONS.filter((q) => showBonus || !q.isBonus);
+
+        filtered.forEach((q, index) => {
+          const userAns = state.m4Answers[q.id];
+          const answered = typeof userAns === 'boolean';
+          const isCorrect = answered && userAns === q.answer;
+
+          let boxStyle = 'border-slate-200 bg-white';
+          if (answered) {
+            boxStyle = isCorrect ? 'border-eco-300 bg-eco-50/60' : 'border-rose-300 bg-rose-50/60';
+          }
+
+          const item = document.createElement('div');
+          item.className = `rounded-xl border p-4 transition ${boxStyle}`;
+          item.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-md ${q.isBonus ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-200 text-slate-700'}">
+                    ${q.tag}
+                  </span>
+                  <span class="text-xs text-slate-400 font-semibold">Q${index + 1}</span>
+                </div>
+                <p class="text-sm font-semibold text-slate-900">${q.statement}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-qid="${q.id}" data-val="true"
+                  class="m4-vf-btn px-4 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                    userAns === true
+                      ? (q.answer === true ? 'bg-eco-700 text-white border-eco-800' : 'bg-rose-600 text-white border-rose-700')
+                      : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                  }">
+                  VRAI
+                </button>
+                <button type="button" data-qid="${q.id}" data-val="false"
+                  class="m4-vf-btn px-4 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                    userAns === false
+                      ? (q.answer === false ? 'bg-eco-700 text-white border-eco-800' : 'bg-rose-600 text-white border-rose-700')
+                      : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                  }">
+                  FAUX
+                </button>
+              </div>
+            </div>
+            ${answered ? `
+              <div class="mt-3 pt-2.5 border-t ${isCorrect ? 'border-eco-200 text-eco-900' : 'border-rose-200 text-rose-900'} text-xs sm:text-sm leading-relaxed">
+                <strong>${isCorrect ? '✓ Bonne réponse !' : '✗ Piège repéré !'}</strong> ${q.explanation}
+              </div>
+            ` : ''}
+          `;
+          list.appendChild(item);
+        });
+
+        list.querySelectorAll('.m4-vf-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const qid = btn.getAttribute('data-qid');
+            const val = btn.getAttribute('data-val') === 'true';
+            state.m4Answers[qid] = val;
+
+            const qObj = M4_QUESTIONS.find((x) => x.id === qid);
+            if (qObj && val !== qObj.answer) {
+              state.weakTopics.add(`Vrai/Faux : ${qObj.statement.slice(0, 68)}…`);
+            }
+
+            // Calcul du score sur les 12 questions principales du Chapitre 1
+            let coreScore = 0;
+            M4_QUESTIONS.filter((x) => !x.isBonus).forEach((x) => {
+              if (state.m4Answers[x.id] === x.answer) coreScore += 1;
+            });
+            state.m4Score = coreScore;
+
+            renderModule4();
+            updateGlobalDashboard();
+          });
+        });
+      }
+
+      /* =====================================================================
+         8. RENDU & LOGIQUE — MODULE 5 (QUESTIONS OUVERTES & AUTO-ÉVALUATION)
+         ===================================================================== */
+      function renderModule5() {
+        const container = document.getElementById('m5-open-questions');
+        container.innerHTML = '';
+
+        M5_QUESTIONS.forEach((q) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-3';
+          card.innerHTML = `
+            <h4 class="text-sm sm:text-base font-bold text-slate-900">${q.title}</h4>
+            <textarea id="txt-${q.id}" rows="3"
+              placeholder="Rédigez votre réponse structurée ici (brouillon personnel)..."
+              class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-eco-500"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" data-open="${q.id}"
+                class="m5-toggle-btn px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer">
+                Afficher / Masquer le corrigé type
+              </button>
+              <span class="text-xs text-slate-500">Auto-évaluation : 1 pt par critère validé</span>
+            </div>
+
+            <div id="corr-${q.id}" class="hidden bg-white border border-eco-200 rounded-xl p-4 space-y-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-eco-700">Corrigé type Cnam TED001</span>
+                <p class="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">${q.modelAnswer}</p>
+              </div>
+              <div class="pt-2 border-t border-slate-100 space-y-2">
+                <p class="text-xs font-bold text-slate-800">Cochez les éléments présents dans votre réponse :</p>
+                ${q.criteria.map((c) => `
+                  <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+                    <input type="checkbox" data-crit="${c.id}" ${state.m5Checks[c.id] ? 'checked' : ''}
+                      class="m5-crit-cb mt-0.5 rounded text-eco-700 focus:ring-eco-500" />
+                    <span>${c.text}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        container.querySelectorAll('.m5-toggle-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-open');
+            const corr = document.getElementById(`corr-${id}`);
+            if (corr) corr.classList.toggle('hidden');
+          });
+        });
+
+        container.querySelectorAll('.m5-crit-cb').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            const cid = cb.getAttribute('data-crit');
+            state.m5Checks[cid] = cb.checked;
+            state.m5Score = Object.values(state.m5Checks).filter(Boolean).length;
+            updateGlobalDashboard();
+          });
+        });
+      }
+
+      /* =====================================================================
+         9. MISE À JOUR DU SCORE GLOBAL & DU BILAN DIAGNOSTIC
+         ===================================================================== */
+      function updateGlobalDashboard() {
+        const m2Total = state.m2aScore + state.m2bScore;
+        const total = state.m1Score + m2Total + state.m3Score + state.m4Score + state.m5Score;
+        const maxScore = 46;
+        const pct = Math.round((total / maxScore) * 100);
+
+        // Badges de modules
+        document.getElementById('score-m1').textContent = `${state.m1Score} / 10 pts`;
+        document.getElementById('score-m2').textContent = `${m2Total} / 10 pts`;
+        document.getElementById('score-m3').textContent = `${state.m3Score} / 8 pts`;
+        document.getElementById('score-m4').textContent = `${state.m4Score} / 12 pts`;
+        document.getElementById('score-m5').textContent = `${state.m5Score} / 6 pts`;
+
+        // En-tête collant
+        document.getElementById('global-score-text').textContent = `${total} / ${maxScore}`;
+        document.getElementById('global-percent-badge').textContent = `${pct}%`;
+        document.getElementById('global-progress-bar').style.width = `${pct}%`;
+
+        let completedModules = 0;
+        if (state.m1Checked) completedModules++;
+        if (m2Total === 10) completedModules++;
+        if (state.m3Checked) completedModules++;
+        if (M4_QUESTIONS.filter((q) => !q.isBonus && typeof state.m4Answers[q.id] === 'boolean').length === 12) completedModules++;
+        if (state.m5Score > 0) completedModules++;
+        document.getElementById('global-answered-text').textContent = `${completedModules}/5 modules`;
+
+        // Cartes du bilan final
+        const modulesSummary = [
+          { name: '1. Classification', score: state.m1Score, max: 10 },
+          { name: '2. Appariements', score: m2Total, max: 10 },
+          { name: '3. Énergie/Cycles', score: state.m3Score, max: 8 },
+          { name: '4. Vrai / Faux', score: state.m4Score, max: 12 },
+          { name: '5. Rédaction', score: state.m5Score, max: 6 }
+        ];
+        const cardsEl = document.getElementById('bilan-module-cards');
+        cardsEl.innerHTML = modulesSummary.map((m) => {
+          const mpct = Math.round((m.score / m.max) * 100);
+          return `
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-3.5">
+              <div class="text-xs font-semibold text-slate-300">${m.name}</div>
+              <div class="mt-1 text-lg font-extrabold text-white">${m.score} <span class="text-xs font-normal text-slate-400">/ ${m.max}</span></div>
+              <div class="mt-2 w-full h-1.5 bg-slate-700 rounded-full overflow-hidden">
+                <div class="h-full bg-eco-500 rounded-full transition-all duration-300" style="width: ${mpct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Niveau de maîtrise
+        const badge = document.getElementById('bilan-level-badge');
+        document.getElementById('bilan-total-label').textContent = `${total} / ${maxScore} points validés (${pct}%)`;
+        if (pct >= 85) {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-eco-600 text-white';
+          badge.textContent = 'Prêt pour l\'examen (Excellente maîtrise)';
+        } else if (pct >= 60) {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-teal-600 text-white';
+          badge.textContent = 'Bonne progression — Quelques pièges à sécuriser';
+        } else if (total > 0) {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-amber-600 text-white';
+          badge.textContent = 'En apprentissage — Poursuivez l\'entraînement';
+        } else {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-slate-700 text-slate-200';
+          badge.textContent = 'En cours d\'évaluation';
+        }
+
+        // Recommandations personnalisées
+        const recEl = document.getElementById('bilan-recommendations');
+        const weakArr = Array.from(state.weakTopics);
+        if (weakArr.length === 0 && total > 0) {
+          recEl.innerHTML = '<li class="text-eco-300 font-medium">Aucune erreur détectée pour le moment ! Continuez ainsi ou activez le bonus multi-chapitres du Module 4.</li>';
+        } else if (weakArr.length > 0) {
+          recEl.innerHTML = weakArr.slice(0, 8).map((w) => `<li>${w}</li>`).join('');
+        } else {
+          recEl.innerHTML = '<li>Complétez les modules ci-dessus pour générer automatiquement votre plan de révision ciblé.</li>';
+        }
+      }
+
+      /* =====================================================================
+         10. RÉINITIALISATION & INITIALISATION GLOBALE
+         ===================================================================== */
+      function resetWorksheet() {
+        state = {
+          m1Selections: {}, m1Checked: false, m1Score: 0,
+          m2aSelectedTerm: null, m2aMatches: {}, m2aScore: 0,
+          m2bSelectedTerm: null, m2bMatches: {}, m2bScore: 0,
+          m3Checked: false, m3Score: 0,
+          m4Answers: {}, m4Score: 0,
+          m5Checks: {}, m5Score: 0,
+          weakTopics: new Set()
+        };
+
+        m1SuccessionCurrent = [
+          M1_SUCCESSION_CORRECT[2],
+          M1_SUCCESSION_CORRECT[0],
+          M1_SUCCESSION_CORRECT[3],
+          M1_SUCCESSION_CORRECT[1]
+        ];
+        m2aShuffledDefs = shuffleArray(M2A_PAIRS);
+        m2bShuffledDefs = shuffleArray(M2B_PAIRS);
+
+        // Réinitialisation des menus déroulants du Module 3
+        Object.keys(M3_ANSWERS).forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.value = '';
+            el.classList.remove('border-eco-500', 'bg-eco-50', 'text-eco-900', 'border-rose-400', 'bg-rose-50', 'text-rose-800');
+          }
+        });
+        document.getElementById('m3-visual-chart').classList.add('hidden');
+        document.getElementById('feedback-m1').classList.add('hidden');
+        document.getElementById('feedback-m3').classList.add('hidden');
+        document.getElementById('m2a-feedback').classList.add('hidden');
+        document.getElementById('m2b-feedback').classList.add('hidden');
+
+        renderModule1();
+        renderMatchingSet('m2a', M2A_PAIRS, m2aShuffledDefs);
+        renderMatchingSet('m2b', M2B_PAIRS, m2bShuffledDefs);
+        renderModule4();
+        renderModule5();
+        updateGlobalDashboard();
+        showToast('La fiche a été réinitialisée. Bon entraînement !', 'info');
+      }
+
+      // Initialisation au chargement du DOM
+      document.addEventListener('DOMContentLoaded', () => {
+        try {
+          renderModule1();
+          setupModule2Tabs();
+          renderMatchingSet('m2a', M2A_PAIRS, m2aShuffledDefs);
+          renderMatchingSet('m2b', M2B_PAIRS, m2bShuffledDefs);
+          renderModule4();
+          renderModule5();
+          updateGlobalDashboard();
+
+          // Écouteurs des boutons principaux
+          document.getElementById('btn-check-m1').addEventListener('click', checkModule1);
+          document.getElementById('btn-check-m3').addEventListener('click', checkModule3);
+          document.getElementById('toggle-bonus-vf').addEventListener('change', renderModule4);
+          document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+          // Modale de réinitialisation (sans confirm())
+          const modal = document.getElementById('reset-modal');
+          document.getElementById('btn-reset-request').addEventListener('click', () => {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          });
+          document.getElementById('btn-reset-cancel').addEventListener('click', () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          });
+          document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            resetWorksheet();
+          });
+        } catch (err) {
+          console.error('Erreur initialisation fiche TED001:', err);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
