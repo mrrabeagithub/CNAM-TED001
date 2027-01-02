@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cnam Liban TED001 — Examen Blanc Complet Chronométré (100 pts)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            cnam: {
+              50: '#f0f4f8',
+              100: '#dce6f1',
+              200: '#b9cee3',
+              600: '#1d4f8a',
+              700: '#173f6f',
+              800: '#123157',
+              900: '#0b203a',
+            },
+            leaf: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      section, .print-card { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      textarea { border: 1px solid #94a3b8 !important; min-height: 120px; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== EN-TÊTE COLLANT : CHRONOMÈTRE & CONTRÔLES ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Identité de l'épreuve -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-cnam-800 text-white flex items-center justify-center font-extrabold text-xs shadow-sm shrink-0">
+            EXA
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight truncate">
+              Cnam Liban — Examen Blanc <span class="text-cnam-700">TED001</span>
+            </h1>
+            <p class="text-xs text-slate-500 truncate">Session janvier 2027 • Multi-chapitres (1, 2, 4, 5, 6 &amp; 7)</p>
+          </div>
+        </div>
+
+        <!-- Chronomètre & Actions -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Bloc Chronomètre -->
+          <div id="timer-box" class="flex items-center gap-2 bg-slate-900 text-white rounded-xl px-3 py-1.5 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-400" id="timer-dot"></span>
+            <span id="timer-display" class="text-sm sm:text-base font-extrabold tracking-wide tabular-nums">02:00:00</span>
+            <button id="btn-timer-toggle" type="button" class="ml-1 px-2 py-1 text-[11px] font-bold rounded-lg bg-white/15 hover:bg-white/25 transition cursor-pointer" title="Démarrer ou mettre en pause le chronomètre">
+              Démarrer
+            </button>
+          </div>
+
+          <!-- Sélecteur de mode -->
+          <button id="btn-mode-toggle" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-cnam-200 bg-cnam-50 hover:bg-cnam-100 text-cnam-800 transition cursor-pointer">
+            Mode : Examen réel
+          </button>
+
+          <!-- Bouton Rendre la copie -->
+          <button id="btn-submit-request" type="button" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-leaf-700 hover:bg-leaf-800 text-white shadow-sm transition cursor-pointer">
+            Rendre &amp; Corriger
+          </button>
+
+          <button id="btn-print" type="button" class="hidden sm:inline-flex px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
+            PDF
+          </button>
+
+          <button id="btn-reset-request" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition cursor-pointer">
+            Réinitialiser
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre de progression et navigation -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-cnam-600 to-leaf-600 transition-all duration-300 rounded-full" style="width: 0%;"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-semibold text-slate-600 whitespace-nowrap tabular-nums">0 / 50 auto-corrigées</span>
+      </div>
+
+      <nav class="mt-2 flex items-center gap-1.5 overflow-x-auto pb-1 text-xs" aria-label="Sections de l'examen">
+        <a href="#intro-exam" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-cnam-100 hover:text-cnam-800 font-medium text-slate-700 whitespace-nowrap transition">Consignes</a>
+        <a href="#exercice-1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-cnam-100 hover:text-cnam-800 font-medium text-slate-700 whitespace-nowrap transition">Ex. 1 : Vrai/Faux (30 pts)</a>
+        <a href="#exercice-2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-cnam-100 hover:text-cnam-800 font-medium text-slate-700 whitespace-nowrap transition">Ex. 2 : QCM (40 pts)</a>
+        <a href="#exercice-3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-cnam-100 hover:text-cnam-800 font-medium text-slate-700 whitespace-nowrap transition">Ex. 3 : Rédaction (30 pts)</a>
+        <a href="#bilan-copie" class="px-3 py-1.5 rounded-lg bg-cnam-50 hover:bg-cnam-100 font-semibold text-cnam-800 whitespace-nowrap transition">Note &amp; Diagnostic</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== NOTIFICATIONS TOAST (SANS ALERT) ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print" aria-live="polite"></div>
+
+  <!-- ==================== MODALE : RENDRE LA COPIE ==================== -->
+  <div id="submit-modal" class="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6">
+      <h2 id="submit-modal-title" class="text-lg font-bold text-slate-900">Rendre et corriger votre copie ?</h2>
+      <p id="submit-modal-desc" class="mt-2 text-sm text-slate-600 leading-relaxed"></p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="btn-submit-cancel" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+          Continuer l'épreuve
+        </button>
+        <button id="btn-submit-confirm" type="button" class="px-4 py-2 text-sm font-bold rounded-xl bg-leaf-700 text-white hover:bg-leaf-800 transition cursor-pointer">
+          Oui, corriger ma copie
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE : RÉINITIALISER ==================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6">
+      <h2 id="reset-modal-title" class="text-lg font-bold text-slate-900">Recommencer un nouvel examen blanc ?</h2>
+      <p class="mt-2 text-sm text-slate-600">Toutes vos réponses, vos brouillons rédigés et le chronomètre (02:00:00) seront remis à zéro.</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="btn-reset-cancel" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+          Annuler
+        </button>
+        <button id="btn-reset-confirm" type="button" class="px-4 py-2 text-sm font-bold rounded-xl bg-rose-600 text-white hover:bg-rose-700 transition cursor-pointer">
+          Tout effacer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONTENU PRINCIPAL ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8 flex-1">
+
+    <!-- EN-TÊTE OFFICIEL DE COPIE -->
+    <section id="intro-exam" class="bg-gradient-to-br from-cnam-900 via-cnam-800 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md scroll-mt-36">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full text-cnam-100">
+              Cnam Liban • Enseignement TED001
+            </span>
+            <span class="text-[11px] font-bold uppercase tracking-wider bg-amber-500/25 border border-amber-400/40 px-3 py-1 rounded-full text-amber-200">
+              Durée : 2h00 • Aucun document
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Examen Blanc Complet — Enjeux des Transitions Écologiques
+          </h2>
+          <p class="text-sm text-cnam-100/95 leading-relaxed">
+            Conçu d'après le format des annales du Cnam Liban et vos supports de cours (<strong>Chapitres 1, 2A/B, 4, 5, 6 et 7</strong>). Cliquez sur <strong>« Démarrer »</strong> pour lancer les 2 heures, ou activez le <strong>Mode Entraînement</strong> pour obtenir les corrections au fil de l'eau.
+          </p>
+        </div>
+
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 shrink-0 w-full md:w-72">
+          <p class="font-bold text-white border-b border-white/15 pb-1.5 mb-1.5">Structure &amp; Barème (/100 pts → /20)</p>
+          <p class="flex justify-between text-cnam-100"><span>• Ex. 1 — 30 Vrai / Faux</span><strong>30 pts</strong></p>
+          <p class="flex justify-between text-cnam-100"><span>• Ex. 2 — 20 QCM (a, b, c, d)</span><strong>40 pts</strong></p>
+          <p class="flex justify-between text-cnam-100"><span>• Ex. 3 — 3 Questions rédigées</span><strong>30 pts</strong></p>
+          <p class="pt-1.5 mt-1.5 border-t border-white/15 text-[11px] text-amber-200">
+            Objectif : valider ≥ 50/100 (10/20) et viser ≥ 75/100 (15/20) pour l'épreuve du 7 janvier.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bannière statut copie rendue -->
+      <div id="exam-status-banner" class="mt-5 hidden rounded-xl bg-emerald-500/20 border border-emerald-400/40 px-4 py-3 text-xs sm:text-sm text-emerald-100 font-medium">
+        Copie rendue et corrigée ! Consultez les explications sous chaque question ainsi que votre <strong>Note officielle et le diagnostic par chapitre</strong> en bas de page.
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- EXERCICE 1 : VRAI / FAUX (30 QUESTIONS × 1 PT = 30 PTS)                -->
+    <!-- ====================================================================== -->
+    <section id="exercice-1" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-cnam-700">Exercice 1 • 30 points (1 pt / question)</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Vrai (V) ou Faux (F) — Sans justification</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Pour chaque affirmation, sélectionnez <strong>Vrai</strong> ou <strong>Faux</strong>. Les chapitres sont mélangés comme à l'examen réel (5 affirmations par chapitre).
+          </p>
+        </div>
+        <span id="score-ex1" class="text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 shrink-0 tabular-nums">
+          0 / 30 rép.
+        </span>
+      </div>
+
+      <!-- Filtre visuel rapide (optionnel) -->
+      <div class="mt-4 flex flex-wrap items-center gap-1.5 text-xs no-print" id="ex1-filters">
+        <span class="text-slate-500 font-medium mr-1">Filtrer :</span>
+        <button type="button" data-ch="ALL" class="ex1-flt px-2.5 py-1 rounded-lg font-semibold bg-cnam-700 text-white cursor-pointer">Toutes (30)</button>
+        <button type="button" data-ch="Ch. 1" class="ex1-flt px-2.5 py-1 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Ch. 1</button>
+        <button type="button" data-ch="Ch. 2" class="ex1-flt px-2.5 py-1 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Ch. 2</button>
+        <button type="button" data-ch="Ch. 4" class="ex1-flt px-2.5 py-1 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Ch. 4</button>
+        <button type="button" data-ch="Ch. 5" class="ex1-flt px-2.5 py-1 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Ch. 5</button>
+        <button type="button" data-ch="Ch. 6" class="ex1-flt px-2.5 py-1 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Ch. 6</button>
+        <button type="button" data-ch="Ch. 7" class="ex1-flt px-2.5 py-1 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Ch. 7</button>
+      </div>
+
+      <div id="ex1-list" class="mt-5 space-y-3">
+        <!-- Injecté dynamiquement par JS -->
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- EXERCICE 2 : QCM À CHOIX UNIQUE (20 QUESTIONS × 2 PTS = 40 PTS)        -->
+    <!-- ====================================================================== -->
+    <section id="exercice-2" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-cnam-700">Exercice 2 • 40 points (2 pts / question)</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Questions à Choix Multiples (a, b, c ou d)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Une <strong>seule</strong> bonne réponse par question. Aucune justification n'est demandée.
+          </p>
+        </div>
+        <span id="score-ex2" class="text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 shrink-0 tabular-nums">
+          0 / 20 rép.
+        </span>
+      </div>
+
+      <div id="ex2-list" class="mt-5 grid grid-cols-1 gap-4">
+        <!-- Injecté dynamiquement par JS -->
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- EXERCICE 3 : QUESTIONS RÉDACTIONNELLES (3 × 10 PTS = 30 PTS)           -->
+    <!-- ====================================================================== -->
+    <section id="exercice-3" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-cnam-700">Exercice 3 • 30 points (10 pts / question)</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Questions de synthèse et d'analyse (Auto-évaluation guidée)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Rédigez des réponses structurées, précises et illustrées par des exemples (Liban, chiffres du cours). Après avoir rendu votre copie (ou en cliquant sur « Afficher le corrigé »), cochez chaque critère validé dans votre texte pour calculer votre note sur 30.
+          </p>
+        </div>
+        <span id="score-ex3" class="text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 shrink-0 tabular-nums">
+          0 / 30 pts
+        </span>
+      </div>
+
+      <div id="ex3-list" class="mt-5 space-y-6">
+        <!-- Injecté dynamiquement par JS -->
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- RÉSULTAT FINAL, NOTE SUR 20 & DIAGNOSTIC PAR CHAPITRE                  -->
+    <!-- ====================================================================== -->
+    <section id="bilan-copie" class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md scroll-mt-36">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 pb-6 border-b border-slate-700">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Relevé de notes &amp; Diagnostic personnalisé</span>
+          <h3 class="text-2xl font-extrabold mt-1">Bilan de l'Examen Blanc TED001</h3>
+          <p id="bilan-subtitle" class="text-sm text-slate-300 mt-1">
+            Terminez vos exercices puis cliquez sur « Rendre &amp; Corriger » pour révéler votre note finale sur 100 et sur 20.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 shrink-0">
+          <div class="bg-slate-800 border border-slate-700 rounded-2xl px-5 py-3 text-center min-w-[120px]">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Total</div>
+            <div id="final-score-100" class="text-2xl font-extrabold text-white tabular-nums">-- / 100</div>
+          </div>
+          <div class="bg-cnam-800 border border-cnam-600 rounded-2xl px-5 py-3 text-center min-w-[120px]">
+            <div class="text-[11px] uppercase tracking-wider text-cnam-200 font-semibold">Note / 20</div>
+            <div id="final-score-20" class="text-2xl font-extrabold text-white tabular-nums">-- / 20</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mention & Détail par exercice -->
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
+          <p class="text-xs text-slate-400 font-medium">Ex. 1 : Vrai / Faux</p>
+          <p id="bilan-ex1" class="mt-1 text-xl font-extrabold text-white tabular-nums">-- / 30</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
+          <p class="text-xs text-slate-400 font-medium">Ex. 2 : QCM (a-d)</p>
+          <p id="bilan-ex2" class="mt-1 text-xl font-extrabold text-white tabular-nums">-- / 40</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
+          <p class="text-xs text-slate-400 font-medium">Ex. 3 : Rédaction</p>
+          <p id="bilan-ex3" class="mt-1 text-xl font-extrabold text-white tabular-nums">0 / 30</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4 flex flex-col justify-center">
+          <p class="text-xs text-slate-400 font-medium">Mention estimée</p>
+          <p id="bilan-mention" class="mt-1 text-sm font-bold text-slate-200">En attente de correction</p>
+        </div>
+      </div>
+
+      <!-- Diagnostic visuel par chapitre (basé sur les 70 pts auto-corrigés) -->
+      <div class="mt-6 bg-slate-800/70 border border-slate-700 rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h4 class="text-sm font-bold text-emerald-300">Performance par chapitre (sur les 70 points auto-corrigés : Ex. 1 + Ex. 2)</h4>
+          <span class="text-xs text-slate-400">Priorisez les barres rouges / oranges d'ici jeudi</span>
+        </div>
+        <div id="chapter-bars" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- Injecté par JS -->
+        </div>
+      </div>
+
+      <!-- Plan d'action personnalisé -->
+      <div class="mt-5 bg-slate-800/70 border border-slate-700 rounded-2xl p-5">
+        <h4 class="text-sm font-bold text-amber-300 mb-2">Plan de révision prioritaire avant l'examen (jeudi 7 janvier) :</h4>
+        <ul id="bilan-advice" class="text-sm text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
+          <li>Rendez votre copie (ou activez le Mode Entraînement) pour afficher vos chapitres prioritaires à revoir.</li>
+        </ul>
+      </div>
+
+      <!-- Action rapide de bas de page -->
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 no-print">
+        <button id="btn-submit-bottom" type="button" class="px-5 py-2.5 rounded-xl bg-leaf-600 hover:bg-leaf-700 text-white text-sm font-bold shadow-sm transition cursor-pointer">
+          Rendre &amp; Corriger la copie maintenant
+        </button>
+        <button id="btn-print-bottom" type="button" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/15 transition cursor-pointer">
+          Imprimer la copie / Exporter en PDF
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-xs text-slate-500 py-6 border-t border-slate-200 bg-white no-print">
+    Cnam Liban — TED001 (Enjeux des transitions écologiques : comprendre et agir) • Examen blanc multi-chapitres (100 pts)
+  </footer>
+
+  <!-- ==================== LOGIQUE JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. BANQUE DE QUESTIONS (100 % conforme aux PDFs & Annales Notebook)
+         ===================================================================== */
+
+      // EXERCICE 1 : 30 VRAI / FAUX (5 par chapitre × 6 chapitres = 30 pts)
+      const VF_QUESTIONS = [
+        // Chapitre 1 (5)
+        {
+          id: 'vf01', ch: 'Ch. 1', origin: 'Annale',
+          text: 'La photosynthèse est le processus fondamental à la base de presque tous les réseaux trophiques.',
+          ans: true,
+          exp: 'VRAI. Les producteurs primaires convertissent l\'énergie solaire en matière organique (glucose via le cycle de Calvin).'
+        },
+        {
+          id: 'vf02', ch: 'Ch. 1', origin: 'Annale',
+          text: 'Une écophase est une zone de transition riche en biodiversité située entre deux écosystèmes.',
+          ans: false,
+          exp: 'FAUX ! Piège classique : la zone de transition est l\'ÉCOTONE (ex. lisière, mangrove). L\'écophase est un stade du cycle de vie (ex. larve aquatique, chrysalide).'
+        },
+        {
+          id: 'vf03', ch: 'Ch. 1', origin: 'Annale',
+          text: 'Une population est un groupe d\'individus d\'espèces différentes vivant au même endroit.',
+          ans: false,
+          exp: 'FAUX. Une population regroupe des individus d\'une MÊME espèce. Des espèces différentes forment une communauté (cénose).'
+        },
+        {
+          id: 'vf04', ch: 'Ch. 1', origin: 'Annale',
+          text: 'Un biome est une vaste région écologique définie par son climat et sa végétation dominante.',
+          ans: true,
+          exp: 'VRAI (ex. forêt tropicale humide, savane, désert, toundra).'
+        },
+        {
+          id: 'vf05', ch: 'Ch. 1', origin: 'Annale',
+          text: 'La biosphère désigne l\'ensemble des écosystèmes de la Terre où la vie est présente.',
+          ans: true,
+          exp: 'VRAI. Elle interagit avec l\'atmosphère, l\'hydrosphère et la lithosphère.'
+        },
+
+        // Chapitre 2 (5)
+        {
+          id: 'vf06', ch: 'Ch. 2', origin: 'Annale',
+          text: 'La troposphère contient la majeure partie de la vapeur d\'eau présente dans l\'atmosphère.',
+          ans: true,
+          exp: 'VRAI. Elle renferme aussi ~75 % de la masse atmosphérique et tous les phénomènes météorologiques.'
+        },
+        {
+          id: 'vf07', ch: 'Ch. 2', origin: 'Annale',
+          text: 'L\'albédo est la fraction du rayonnement solaire absorbée par la surface terrestre.',
+          ans: false,
+          exp: 'FAUX ! L\'albédo est la fraction RÉFLÉCHIE (et non absorbée). Ex. : corps noir = 0 %, neige blanche ≈ 84 %.'
+        },
+        {
+          id: 'vf08', ch: 'Ch. 2', origin: 'Annale',
+          text: 'Les nuages bas, situés en dessous de 5 000 mètres d\'altitude, sont presque toujours composés de cristaux de glace.',
+          ans: false,
+          exp: 'FAUX. Les nuages bas/moyens sont composés de gouttelettes d\'eau liquide. Ce sont les nuages HAUTS (> 5 000–6 000 m, préfixe cirr-) qui sont formés de cristaux de glace.'
+        },
+        {
+          id: 'vf09', ch: 'Ch. 2', origin: 'Annale',
+          text: 'Les gouttelettes d\'eau dans les nuages se forment par condensation autour de noyaux de condensation.',
+          ans: true,
+          exp: 'VRAI (poussières, sels marins, pollens, fumées jouent le rôle de catalyseur en air saturé).'
+        },
+        {
+          id: 'vf10', ch: 'Ch. 2', origin: 'Annale',
+          text: 'Le temps météorologique peut changer en quelques heures ou en une journée, contrairement au climat qui s\'étudie sur plusieurs décennies.',
+          ans: true,
+          exp: 'VRAI. C\'est précisément l\'échelle temporelle qui distingue météo et climat.'
+        },
+
+        // Chapitre 4 (5)
+        {
+          id: 'vf11', ch: 'Ch. 4', origin: 'Cours',
+          text: 'Au Liban (hémisphère Nord), les vents d\'une dépression (L) s\'enroulent vers le centre dans le sens contraire des aiguilles d\'une montre.',
+          ans: true,
+          exp: 'VRAI. Sous l\'effet de Coriolis : antihoraire vers le centre pour une dépression, horaire vers l\'extérieur pour un anticyclone.'
+        },
+        {
+          id: 'vf12', ch: 'Ch. 4', origin: 'Cours',
+          text: 'Un front occlus se forme lorsqu\'un front chaud rattrape un front froid.',
+          ans: false,
+          exp: 'FAUX. C\'est l\'inverse : un front FROID rattrape un front CHAUD, soulevant l\'air chaud en altitude (pluies continues/temps maussade).'
+        },
+        {
+          id: 'vf13', ch: 'Ch. 4', origin: 'Cours',
+          text: 'La grêle peut se former dans n\'importe quel nuage stratifié bas tel que le stratus.',
+          ans: false,
+          exp: 'FAUX. Seul le Cumulonimbus possède des courants ascendants assez violents pour former la grêle.'
+        },
+        {
+          id: 'vf14', ch: 'Ch. 4', origin: 'Cours',
+          text: 'Dans un climat désertique, les cactus gardent leurs stomates fermés le jour et ne les ouvrent que lorsque l\'air est plus frais.',
+          ans: true,
+          exp: 'VRAI. Cette adaptation réduit fortement les pertes d\'eau par évaporation.'
+        },
+        {
+          id: 'vf15', ch: 'Ch. 4', origin: 'Cours',
+          text: 'Le plateau de la Békaa bénéficie d\'une très faible amplitude thermique grâce à la forte influence régulatrice de la mer Méditerranée.',
+          ans: false,
+          exp: 'FAUX. Isolé derrière la chaîne du Mont-Liban (ombre pluviométrique), il subit des précipitations faibles et une amplitude thermique EXTRÊME.'
+        },
+
+        // Chapitre 5 (5)
+        {
+          id: 'vf16', ch: 'Ch. 5', origin: 'Annale',
+          text: 'Les écosystèmes anthropiques sont des environnements non modifiés par l\'activité humaine.',
+          ans: false,
+          exp: 'FAUX. Les écosystèmes anthropiques / anthropisés (villes, zones agricoles, industrielles) sont précisément MODIFIÉS par l\'Homme.'
+        },
+        {
+          id: 'vf17', ch: 'Ch. 5', origin: 'Annale',
+          text: 'L\'introduction d\'espèces exotiques renforce toujours la stabilité des écosystèmes locaux.',
+          ans: false,
+          exp: 'FAUX. Les espèces exotiques envahissantes concurrencent ou éliminent les espèces indigènes (ex. Ailanthus altissima au Liban).'
+        },
+        {
+          id: 'vf18', ch: 'Ch. 5', origin: 'Cours',
+          text: 'À l\'échelle mondiale, la masse de nos bâtiments et infrastructures (1 100 Gt) dépasse celle de l\'ensemble de la biomasse vivante.',
+          ans: true,
+          exp: 'VRAI (végétation ≈ 900 Gt, animaux ≈ 4 Gt, plastique ≈ 8 Gt).'
+        },
+        {
+          id: 'vf19', ch: 'Ch. 5', origin: 'Cours',
+          text: 'Dans le cadre des 9 limites planétaires (2023), le cycle du phosphore provient principalement de réservoirs gazeux atmosphériques.',
+          ans: false,
+          exp: 'FAUX. Le phosphore n\'est PAS présent dans l\'atmosphère : il provient des roches sédimentaires (guano) et des engrais.'
+        },
+        {
+          id: 'vf20', ch: 'Ch. 5', origin: 'Cours',
+          text: 'En 2023 (Richardson et al.), 6 limites planétaires sont dépassées, 1 est proche du seuil (acidification des océans) et 2 restent en zone de sécurité.',
+          ans: true,
+          exp: 'VRAI. Les 2 limites encore en zone sûre sont l\'ozone stratosphérique et la charge en aérosols.'
+        },
+
+        // Chapitre 6 (5)
+        {
+          id: 'vf21', ch: 'Ch. 6', origin: 'Cours',
+          text: 'Les climatologues produisent des « projections » fondées sur des scénarios plutôt que des « prédictions » à date certaine.',
+          ans: true,
+          exp: 'VRAI, car le climat futur dépend de décisions humaines (démographie, économie, politiques, technologies) pas encore prises.'
+        },
+        {
+          id: 'vf22', ch: 'Ch. 6', origin: 'Cours',
+          text: 'Le budget carbone désigne la quantité maximale de CO₂ qu\'il est permis d\'émettre pendant une seule année.',
+          ans: false,
+          exp: 'FAUX. Le budget carbone est CUMULATIF : c\'est le total de CO₂ restant à émettre au fil du temps pour rester sous 1,5 °C ou 2 °C.'
+        },
+        {
+          id: 'vf23', ch: 'Ch. 6', origin: 'Cours',
+          text: 'Après un dépassement climatique temporaire (overshoot), le retour de la température vers le bas efface automatiquement toutes les pertes d\'espèces.',
+          ans: false,
+          exp: 'FAUX. Certains impacts du dépassement (extinctions d\'espèces, dégradation d\'écosystèmes) sont IRRÉVERSIBLES.'
+        },
+        {
+          id: 'vf24', ch: 'Ch. 6', origin: 'Cours',
+          text: 'L\'atténuation consiste à agir sur les causes (réduire les GES / renforcer les puits) tandis que l\'adaptation consiste à réduire la vulnérabilité face aux impacts.',
+          ans: true,
+          exp: 'VRAI : Atténuation = « éviter l\'ingérable » ; Adaptation = « gérer l\'inévitable ».'
+        },
+        {
+          id: 'vf25', ch: 'Ch. 6', origin: 'Liban',
+          text: 'Au Liban, plus de 80 % des eaux usées municipales sont actuellement traitées selon des normes sûres permettant leur réutilisation agricole.',
+          ans: false,
+          exp: 'FAUX. Moins de 10 % (< 10 %) des eaux usées libanaises sont traitées à un niveau sûr pour une réutilisation effective.'
+        },
+
+        // Chapitre 7 (5)
+        {
+          id: 'vf26', ch: 'Ch. 7', origin: 'Annale',
+          text: 'Les biocarburants de 2e génération sont fabriqués à partir de cultures alimentaires comme le maïs ou le soja.',
+          ans: false,
+          exp: 'FAUX ! Question du Rattrapage 2025 : les cultures alimentaires relèvent de la 1re génération. La 2e génération valorise des résidus NON alimentaires (déchets agricoles, bois, paille, huiles usées).'
+        },
+        {
+          id: 'vf27', ch: 'Ch. 7', origin: 'Cours',
+          text: 'Certaines nanoparticules peuvent stimuler la croissance des microalgues, mais devenir toxiques à fortes concentrations.',
+          ans: true,
+          exp: 'VRAI. Le cours rappelle aussi le risque de pollution secondaire et l\'importance d\'analyser le cycle de vie complet.'
+        },
+        {
+          id: 'vf28', ch: 'Ch. 7', origin: 'Cours',
+          text: 'À l\'échelle mondiale (Oxfam 2020), les 1 % les plus riches émettent deux fois plus de GES que les 50 % les plus pauvres.',
+          ans: true,
+          exp: 'VRAI. En France, le rapport est également de 1 à 4 entre les 10 % les plus modestes et les 10 % les plus aisés.'
+        },
+        {
+          id: 'vf29', ch: 'Ch. 7', origin: 'Cours',
+          text: 'Un « nudge vert » consiste à imposer une obligation légale accompagnée d\'une lourde sanction financière.',
+          ans: false,
+          exp: 'FAUX. Un nudge vert encourage un comportement durable SANS l\'imposer (ex. triage visible, option renouvelable par défaut).'
+        },
+        {
+          id: 'vf30', ch: 'Ch. 7', origin: 'Cours',
+          text: 'Une taxe carbone sans mesure de compensation pour les ménages modestes est qualifiée de politique régressive.',
+          ans: true,
+          exp: 'VRAI, car elle pèse proportionnellement plus lourd sur les revenus modestes.'
+        }
+      ];
+
+      // EXERCICE 2 : 20 QCM × 2 pts = 40 pts (a, b, c, d — 1 seule bonne réponse)
+      const QCM_QUESTIONS = [
+        // Ch. 1 (3)
+        {
+          id: 'q01', ch: 'Ch. 1',
+          q: 'Quelle discipline écologique étudie spécifiquement la dynamique des populations d\'une MÊME espèce ?',
+          opts: ['L\'auto-écologie', 'La démo-écologie (démécologie)', 'La synécologie', 'L\'écologie globale'],
+          ans: 1,
+          exp: 'Auto-écologie = un individu ; Démo-écologie = population d\'une même espèce ; Synécologie = communauté d\'espèces différentes ; Écologie globale = biosphère.'
+        },
+        {
+          id: 'q02', ch: 'Ch. 1',
+          q: 'Dans un écosystème, quel terme désigne la plus petite unité spatiale définie par des caractéristiques abiotiques homogènes (ex. un tronc mort au sol / chablis) ?',
+          opts: ['L\'écotone', 'L\'écotope', 'La synusie', 'Le biome'],
+          ans: 1,
+          exp: 'L\'écotope est la plus petite unité spatiale homogène (ex. chablis avec champignons et insectes xylophages).'
+        },
+        {
+          id: 'q03', ch: 'Ch. 1',
+          q: 'Quel est l\'ordre de grandeur du rendement photosynthétique des végétaux par rapport à l\'énergie solaire incidente (~10 milliards kcal/ha/an) ?',
+          opts: ['Environ 1 %', 'Environ 15 %', 'Environ 35 %', 'Environ 60 %'],
+          ans: 0,
+          exp: '30–40 % sont réfléchis, ~60 % vont à la respiration/chaleur/évapotranspiration, et seulement ~1 % (50–100 millions kcal/ha/an) forme la biomasse.'
+        },
+
+        // Ch. 2 (4)
+        {
+          id: 'q04', ch: 'Ch. 2',
+          q: 'Quelle couche atmosphérique est la PLUS FROIDE (jusqu\'à −100 °C) ?',
+          opts: ['La troposphère', 'La stratosphère', 'La mésosphère', 'La thermosphère'],
+          ans: 2,
+          exp: 'La mésosphère (50–80 km) descend vers −100 °C, plus froid que l\'Antarctique.'
+        },
+        {
+          id: 'q05', ch: 'Ch. 2',
+          q: 'En télédétection, quelle résolution correspond au nombre et à la largeur des bandes de longueurs d\'onde enregistrées par le capteur ?',
+          opts: ['La résolution spatiale', 'La résolution spectrale', 'La résolution radiométrique', 'La résolution temporelle'],
+          ans: 1,
+          exp: 'Spatiale = taille du pixel ; Spectrale = bandes de longueurs d\'onde (RVB, multispectral, hyperspectral) ; Radiométrique = bits/nuances de gris ; Temporelle = fréquence de revisite.'
+        },
+        {
+          id: 'q06', ch: 'Ch. 2',
+          q: 'Calculez les GDD (Degrés-Jours de Croissance) pour un cerisier (T_B = 5 °C) lors d\'une journée où T_max = 15 °C et T_min = 2 °C :',
+          opts: ['3,5 GDD', '5 GDD', '10 GDD', '12 GDD'],
+          ans: 1,
+          exp: 'Comme T_min (2 °C) < T_B (5 °C), on ajuste T_min à 5 °C. Moyenne = (15 + 5)/2 = 10 °C. GDD = 10 − 5 = 5 GDD.'
+        },
+        {
+          id: 'q07', ch: 'Ch. 2',
+          q: 'Quel capteur mesure spécifiquement le rayonnement photosynthétiquement actif (PAR, 400–700 nm) en comptant les photons ?',
+          opts: ['Le pyranomètre (310–2800 nm)', 'Le capteur quantique PAR', 'Le célomètre', 'Le baromètre de Torricelli'],
+          ans: 1,
+          exp: 'Le capteur quantique cible uniquement la bande 400–700 nm utile à la photosynthèse.'
+        },
+
+        // Ch. 4 (3)
+        {
+          id: 'q08', ch: 'Ch. 4',
+          q: 'Une pluie mesurée au pluviomètre indique 12 mm. Quel volume d\'eau cela représente-t-il par mètre carré ?',
+          opts: ['0,12 L/m²', '1,2 L/m²', '12 L/m²', '120 L/m²'],
+          ans: 2,
+          exp: 'Équivalence exacte : 1 mm = 1 L/m², donc 12 mm = 12 L/m².'
+        },
+        {
+          id: 'q09', ch: 'Ch. 4',
+          q: 'Au Liban, quel phénomène explique les pluies et neiges abondantes sur le versant ouest du Mont-Liban (refroidissement de −6,5 °C/km) ?',
+          opts: ['L\'ombre pluviométrique', 'L\'ascendance orographique des vents d\'ouest humides', 'L\'effet de foehn tropical', 'Les alizés secs du désert'],
+          ans: 1,
+          exp: 'En montant sur le Mont-Liban (jusqu\'à 3 088 m), l\'air humide refroidit (−6,5 °C/km) et se condense massivement. La Békaa derrière est en ombre pluviométrique.'
+        },
+        {
+          id: 'q10', ch: 'Ch. 4',
+          q: 'Selon le rapport MedECC cité dans le cours, à quel rythme le bassin méditerranéen se réchauffe-t-il par rapport à la moyenne mondiale ?',
+          opts: ['Au même rythme', '20 % plus vite', '2 fois plus lentement', '5 fois plus vite'],
+          ans: 1,
+          exp: 'La Méditerranée se réchauffe 20 % plus vite (+2,2 °C d\'ici 2040), avec −10 % à −30 % de pluies annuelles et >700 espèces invasives recensées.'
+        },
+
+        // Ch. 5 (3)
+        {
+          id: 'q11', ch: 'Ch. 5',
+          q: 'Selon Bar-On et al. (2018), comment se répartit la biomasse des mammifères sur Terre ?',
+          opts: ['60 % sauvages, 36 % humains, 4 % bétail', '60 % bétail, 36 % humains, 4 % sauvages', '50 % humains, 25 % bétail, 25 % sauvages', '33 % bétail, 33 % humains, 34 % sauvages'],
+          ans: 1,
+          exp: 'Le bétail représente 60 %, les humains 36 % et les mammifères sauvages seulement 4 % !'
+        },
+        {
+          id: 'q12', ch: 'Ch. 5',
+          q: 'À quelle catégorie de services écosystémiques appartiennent la pollinisation des cultures et la filtration naturelle de l\'eau ?',
+          opts: ['Services d\'approvisionnement', 'Services de régulation', 'Services de soutien', 'Services culturels'],
+          ans: 1,
+          exp: 'Pollinisation, filtration de l\'eau, régulation du climat et contrôle des inondations sont des services de régulation.'
+        },
+        {
+          id: 'q13', ch: 'Ch. 5',
+          q: 'Combien de Zones Importantes pour les Plantes (ZIP) composent le réseau national du Liban, et combien d\'espèces végétales vasculaires y sont recensées ?',
+          opts: ['10 ZIP et 500 espèces', '26 ZIP (16 Mont-Liban + 10 ailleurs) et 2 600 espèces', '50 ZIP et 10 000 espèces', '5 ZIP et 260 espèces'],
+          ans: 1,
+          exp: 'Hotspot méditerranéen : 2 600 espèces végétales vasculaires (>300 endémiques), 573 abeilles et 26 ZIP.'
+        },
+
+        // Ch. 6 (4)
+        {
+          id: 'q14', ch: 'Ch. 6',
+          q: 'Dans la modélisation CMIP6 du GIEC, quelle est la différence entre les scénarios SSP et RCP ?',
+          opts: [
+            'Les SSP mesurent les W/m² et les RCP décrivent la société',
+            'Les SSP décrivent les choix socio-économiques et les RCP mesurent le forçage radiatif en W/m²',
+            'Ils ne servent qu\'à la météo à 7 jours',
+            'Les RCP concernent uniquement la couche d\'ozone stratosphérique'
+          ],
+          ans: 1,
+          exp: 'SSP = trajectoires socio-économiques (choix de société) ; RCP = forçage radiatif physique additionnel en 2100 (W/m²).'
+        },
+        {
+          id: 'q15', ch: 'Ch. 6',
+          q: 'Dans le captage direct du CO₂ dans l\'air (DAC), quelle affirmation compare correctement L-DAC et S-DAC ?',
+          opts: [
+            'L-DAC (liquide) exige ~900 °C et S-DAC (solide) ~100 °C',
+            'L-DAC exige ~100 °C et S-DAC ~900 °C',
+            'Tous deux coûtent moins de 50 $/t comme le boisement',
+            'Le DAC capte le CO₂ uniquement dans les cheminées d\'usines'
+          ],
+          ans: 0,
+          exp: 'L-DAC utilise un solvant liquide régénéré à ~900 °C ; S-DAC un adsorbant solide régénéré à ~100 °C. Coût actuel : 200 à >800 $/t.'
+        },
+        {
+          id: 'q16', ch: 'Ch. 6',
+          q: 'Quelle technologie CDR produit de l\'énergie renouvelable à la demande tout en séquestrant le CO₂ capté sous terre ?',
+          opts: ['La BECCS / BECSC', 'Le boisement urbain seul', 'Le S-DAC', 'La photolyse'],
+          ans: 0,
+          exp: 'BECCS (Bioénergie avec captage et stockage du carbone) combine photosynthèse de biomasse, conversion énergétique et stockage géologique.'
+        },
+        {
+          id: 'q17', ch: 'Ch. 6',
+          q: 'Selon la norme libanaise LIBNOR, quelle classe d\'eau usée traitée (ex. procédé tertiaire avec UV) est sûre pour irriguer des légumes consommés crus ?',
+          opts: ['Classe I (qualité maximale)', 'Classe II (qualité moyenne)', 'Classe III (qualité de base)', 'Aucune classe n\'est autorisée'],
+          ans: 0,
+          exp: 'Classe I = traitement tertiaire + désinfection (UV ou chimique) : légumes crus sans contact direct et parcs publics. Classe II = cuits/fourrages. Classe III = industriels/ornementaux.'
+        },
+
+        // Ch. 7 (3)
+        {
+          id: 'q18', ch: 'Ch. 7',
+          q: 'Question d\'annale (Rattrapage 2025) : De quelle ressource sont issus les biocarburants de 3e génération ?',
+          opts: ['Cultures alimentaires (maïs, soja)', 'Déchets forestiers et paille', 'Micro-algues (riches en lipides/FAMEs)', 'Algues OGM modifiées'],
+          ans: 2,
+          exp: '1re gén. = cultures alimentaires ; 2e gén. = résidus non alimentaires ; 3e gén. = micro-algues (>2 €/L) ; 4e gén. = algues OGM.'
+        },
+        {
+          id: 'q19', ch: 'Ch. 7',
+          q: 'Dans une unité HVO (Huile Végétale Hydrotraitée), quel est le rôle spécifique de la section HDI (hydroisomérisation) ?',
+          opts: ['Fermenter les sucres en éthanol', 'Améliorer la tenue au froid du carburant', 'Immobiliser les enzymes cellulases', 'Produire du biogaz à partir des boues'],
+          ans: 1,
+          exp: 'HDT = hydrotraitement (huiles → carburant) ; HDI = hydroisomérisation (améliore la tenue au froid).'
+        },
+        {
+          id: 'q20', ch: 'Ch. 7',
+          q: 'Parmi ces affirmations, laquelle illustre un obstacle ÉCONOMIQUE (et non psychologique ou politique) à la transition écologique ?',
+          opts: [
+            'La dissonance cognitive et l\'éco-anxiété',
+            'Les cycles électoraux courts et le lobbying',
+            'Les externalités négatives non intégrées au prix et les subventions aux fossiles',
+            'Les bulles informationnelles sur les réseaux sociaux'
+          ],
+          ans: 2,
+          exp: 'Externalités, coûts initiaux et subventions aux énergies fossiles = obstacles économiques.'
+        }
+      ];
+
+      // EXERCICE 3 : 3 QUESTIONS RÉDACTIONNELLES (10 pts chacune = 30 pts)
+      const OPEN_QUESTIONS = [
+        {
+          id: 'op1',
+          title: 'Question 1 (10 pts — Annale Cnam Liban) : Trou dans la couche d\'ozone vs. Changement climatique',
+          prompt: 'On confond souvent le trou dans la couche d\'ozone avec le changement climatique. En vous appuyant sur la stratosphère et la troposphère ainsi que sur les rayonnements ultraviolet (UV) et infrarouge (IR), expliquez : (a) le rôle de la couche d\'ozone et l\'effet des CFC, (b) le rôle naturel et anthropique de l\'effet de serre, et (c) comment chacun affecte la vie sur Terre.',
+          modelAnswer: '(a) La couche d\'ozone (« crème solaire ») se situe dans la STRATOSPHÈRE (12 à 50 km ; pic entre 19 et 30 km, < 10 ppm). Formée par photolyse (UV < 240 nm cassant O₂ → O + O puis O + O₂ → O₃), elle bloque la quasi-totalité des UV-C (les plus dangereux) et la majorité des UV-B. Les CFC (anciens aérosols, réfrigérateurs) libèrent sous l\'action des UV du chlore (Cl) qui détruit O₃ (Cl + O₃ → ClO + O₂), créant un amincissement (« trou ») exposant le vivant aux cancers cutanés et cataractes. (b) L\'effet de serre (« thermostat ») agit principalement dans la TROPOSPHÈRE (0–12 km). Il concerne le rayonnement INFRAROUGE (IR / chaleur) réémis par la Terre : des gaz comme la vapeur d\'eau (H₂O) et le CO₂ retiennent une part de cette chaleur. (c) Sans effet de serre naturel (notamment H₂O), la température nocturne chuterait vers −100 °C (sans CO₂ : −21 °C). Le changement climatique actuel provient d\'un excédent anthropique de GES qui retient trop de chaleur, réchauffant la planète et déréglant le climat.',
+          criteria: [
+            { id: 'c1_1', pts: 2, text: 'Couche d\'ozone localisée dans la stratosphère (19–30 km / 12–50 km) et rôle de filtre des UV-C et UV-B.' },
+            { id: 'c1_2', pts: 2, text: 'Mention de la photolyse (O₂ → O₃) et destruction par le chlore issu des CFC.' },
+            { id: 'c1_3', pts: 2, text: 'Effet de serre localisé dans la troposphère et lié au rayonnement infrarouge (IR / chaleur).' },
+            { id: 'c1_4', pts: 2, text: 'Distinction effet de serre naturel (H₂O, CO₂ ; −100 °C sans H₂O) vs. excédent anthropique.' },
+            { id: 'c1_5', pts: 2, text: 'Impacts clairs sur la vie (cancers/cataractes pour UV ; habitabilité puis réchauffement global pour IR).' }
+          ]
+        },
+        {
+          id: 'op2',
+          title: 'Question 2 (10 pts — Synthèse Spécial Liban) : Relief, Biodiversité et Stress Hydrique au Liban',
+          prompt: 'Expliquez comment le relief du Liban façonne ses 4 zones climatiques (Côte, Mont-Liban, Békaa, Anti-Liban) et favorise une biodiversité exceptionnelle (chiffres clés, menaces dont une espèce invasive). Présentez ensuite les chiffres du stress hydrique libanais et la solution de réutilisation des eaux usées traitées (normes LIBNOR et station de Zahlé).',
+          modelAnswer: 'D\'Ouest en Est, le Liban combine 4 mésoclimats : (1) Bande littorale (0–300 m) : climat méditerranéen adouci par l\'océan, mais perturbé par l\'îlot de chaleur urbain ; (2) Mont-Liban (versant ouest, Qurnat as Sawda ~3 088 m) : ascendance orographique des vents d\'ouest humides (−6,5 °C/km) donnant pluies/neiges abondantes et phytocénoses denses ; (3) Plateau de la Békaa (~900 m) : ombre pluviométrique (faibles pluies, amplitude thermique extrême) ; (4) Anti-Liban (Mont Hermon ~2 814 m) : alpin aride, air vidé d\'humidité et fort albédo. Les canyons créent des microclimats/écotopes abritant des espèces endémiques. Hotspot méditerranéen : 2 600 plantes vasculaires (>300 endémiques), 573 abeilles, 26 ZIP (16 Mont-Liban + 10 Côte/Békaa/Anti-Liban), >15 réserves naturelles. Menaces : urbanisation, surpâturage et espèces invasives comme Ailanthus altissima (allélopathie sur la côte et à Beyrouth). Eau : seulement 780 m³/hab/an (< seuil 1 000 m³), stress hydrique ~59 %, pertes réseau ~50 %, agriculture = 38 % des prélèvements (60 % souterrains), <10 % d\'eaux usées traitées réutilisables. La réutilisation encadrée par LIBNOR distingue : Classe I (tertiaire + UV/chimique → légumes crus, parcs publics), Classe II (secondaire → cultures cuites/fourrages), Classe III (primaire → cultures industrielles/ornementales). Exemple : station tertiaire de Zahlé (prétraitement, anaérobie/aération, désinfection UV).',
+          criteria: [
+            { id: 'c2_1', pts: 2, text: 'Description exacte des 4 zones climatiques du Liban (Côte, ascendance Mont-Liban, ombre Békaa, Anti-Liban).' },
+            { id: 'c2_2', pts: 2, text: 'Chiffres clés biodiversité Liban (2 600 plantes, >300 endémiques, 26 ZIP ou 573 abeilles) + menace invasive Ailanthus altissima.' },
+            { id: 'c2_3', pts: 2, text: 'Indicateurs hydriques critiques du Liban (780 m³/hab/an, stress ~59 %, pertes ~50 %, <10 % traitées).' },
+            { id: 'c2_4', pts: 2, text: 'Les 3 classes LIBNOR correctement associées à leurs traitements et usages agricoles.' },
+            { id: 'c2_5', pts: 2, text: 'Mention du procédé tertiaire avec désinfection finale par UV de la station de Zahlé.' }
+          ]
+        },
+        {
+          id: 'op3',
+          title: 'Question 3 (10 pts — Transition Énergétique, Budget Carbone & Justice Climatique)',
+          prompt: 'Expliquez pourquoi limiter le réchauffement à +1,5 °C exige une action immédiate (budget carbone, overshoot, CDR) plutôt que retardée. Montrez ensuite le potentiel et les limites des biocarburants (en comparant 1re, 2e et 3e générations) et expliquez comment assurer une « transition écologique juste » en tenant compte des 4 axes de la matrice des inégalités et des 4 familles d\'obstacles.',
+          modelAnswer: 'Le réchauffement global est quasi-linéaire par rapport au cumul des émissions de CO₂ depuis 1850 et persiste des millénaires. Le budget restant pour +1,5 °C (170 Gt CO₂ à prob. 50 %, ou ~400 Gt selon GCP 2020) est minuscule face aux 1 055 Gt pour +2 °C et s\'épuise vite au rythme de ~40 Gt/an. Retarder l\'action impose un dépassement temporaire (overshoot) qui cause des pertes irréversibles (extinctions) et une dépendance coûteuse/risquée aux CDR (Boisement <50 $/t mais feux/foncier ; BECCS ; DAC 200 à >800 $/t). Les biocarburants valorisent la biomasse : la 1re gén. (cultures alimentaires : maïs, soja) est mature mais concurrence l\'alimentation et la déforestation ; la 2e gén. (résidus non alimentaires : paille, bois, huiles usées) évite cette concurrence mais reste complexe/chère (0,8–1,2 €/L) ; la 3e gén. (micro-algues, FAMEs) consomme peu de foncier mais coûte >2 €/L et demande beaucoup d\'eau/nutriments. Pour réussir sans laisser personne de côté, la transition écologique juste protège les travailleurs (reconversion, protection sociale) et corrige la matrice des inégalités : Q1 Responsabilités (1 % riches = 2× 50 % pauvres), Q2 Vulnérabilités (exposition + précarité), Q3 Efforts (déplacements pour aires protégées), Q4 Bénéfices (conflits d\'usage, ex. eau à Abancay). Elle doit surmonter 4 obstacles (politiques, économiques/externalités, psychologiques/éco-anxiété, sociaux/culturels) grâce à une tarification carbone compensée socialement et des nudges verts.',
+          criteria: [
+            { id: 'c3_1', pts: 2, text: 'Budget carbone cumulatif (170/400 Gt vs 1055 Gt), effet persistant et irréversibilité de l\'overshoot.' },
+            { id: 'c3_2', pts: 2, text: 'Comparaison structurée des 1re, 2e et 3e générations de biocarburants (matière première, atouts, limites).' },
+            { id: 'c3_3', pts: 2, text: 'Définition de la transition écologique juste (reconversion travailleurs, inclusion, pays du Sud).' },
+            { id: 'c3_4', pts: 2, text: 'Les 4 axes de la matrice des inégalités (Responsabilités, Vulnérabilités, Efforts, Bénéfices) illustrés.' },
+            { id: 'c3_5', pts: 2, text: 'Les 4 familles d\'obstacles (politiques, économiques, psychologiques, sociaux/culturels) + 1 levier (taxe compensée / nudge).' }
+          ]
+        }
+      ];
+
+      // Pondération max par chapitre pour les 70 pts auto-corrigés (Ex. 1 + Ex. 2)
+      const CHAPTERS = ['Ch. 1', 'Ch. 2', 'Ch. 4', 'Ch. 5', 'Ch. 6', 'Ch. 7'];
+      const CHAPTER_LABELS = {
+        'Ch. 1': 'Ch. 1 — Écologie & Écosystèmes',
+        'Ch. 2': 'Ch. 2 — Atmosphère & Météo',
+        'Ch. 4': 'Ch. 4 — Précipitations & Climats',
+        'Ch. 5': 'Ch. 5 — Biodiversité & Limites',
+        'Ch. 6': 'Ch. 6 — Modèles, CDR & Eau',
+        'Ch. 7': 'Ch. 7 — Transition juste & Bioénerg.'
+      };
+
+      /* =====================================================================
+         2. ÉTAT DE L'APPLICATION & CHRONOMÈTRE
+         ===================================================================== */
+      const EXAM_DURATION_SEC = 2 * 60 * 60; // 2 heures = 7200 s
+
+      let state = {
+        mode: 'exam',           // 'exam' (correction au rendu) | 'practice' (immédiate)
+        submitted: false,
+        ex1Filter: 'ALL',
+        vfAnswers: {},          // { vf01: true|false }
+        qcmAnswers: {},         // { q01: 0|1|2|3 }
+        openDrafts: {},         // { op1: '...' }
+        openVisible: {},        // { op1: true|false }
+        openChecks: {},         // { c1_1: true|false }
+        timeLeft: EXAM_DURATION_SEC,
+        timerRunning: false,
+        timerInterval: null,
+        warned15: false,
+        warned5: false
+      };
+
+      /* =====================================================================
+         3. UTILITAIRES UI (TOASTS & CHRONOMÈTRE)
+         ===================================================================== */
+      function showToast(msg, type = 'info') {
+        try {
+          const box = document.getElementById('toast-container');
+          const cls = {
+            success: 'bg-emerald-800 text-white border-emerald-700',
+            warn: 'bg-amber-600 text-white border-amber-500',
+            error: 'bg-rose-700 text-white border-rose-600',
+            info: 'bg-slate-900 text-white border-slate-700'
+          }[type] || 'bg-slate-900 text-white border-slate-700';
+
+          const el = document.createElement('div');
+          el.className = `px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-opacity duration-300 ${cls}`;
+          el.textContent = msg;
+          box.appendChild(el);
+          setTimeout(() => {
+            el.style.opacity = '0';
+            setTimeout(() => el.remove(), 300);
+          }, 3200);
+        } catch (err) { console.error(err); }
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, sec);
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        return [h, m, r].map((n) => String(n).padStart(2, '0')).join(':');
+      }
+
+      function updateTimerUI() {
+        const disp = document.getElementById('timer-display');
+        const btn = document.getElementById('btn-timer-toggle');
+        const dot = document.getElementById('timer-dot');
+        const box = document.getElementById('timer-box');
+
+        disp.textContent = formatTime(state.timeLeft);
+        btn.textContent = state.timerRunning ? 'Pause' : (state.timeLeft === EXAM_DURATION_SEC ? 'Démarrer' : 'Reprendre');
+
+        if (state.timeLeft <= 300) {
+          box.className = 'flex items-center gap-2 bg-rose-700 text-white rounded-xl px-3 py-1.5 shadow-sm';
+          dot.className = 'w-2 h-2 rounded-full bg-white animate-pulse';
+        } else if (state.timeLeft <= 900) {
+          box.className = 'flex items-center gap-2 bg-amber-600 text-white rounded-xl px-3 py-1.5 shadow-sm';
+          dot.className = 'w-2 h-2 rounded-full bg-amber-100 animate-pulse';
+        } else {
+          box.className = 'flex items-center gap-2 bg-slate-900 text-white rounded-xl px-3 py-1.5 shadow-sm';
+          dot.className = state.timerRunning ? 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse' : 'w-2 h-2 rounded-full bg-slate-400';
+        }
+      }
+
+      function stopTimer() {
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+          state.timerInterval = null;
+        }
+        state.timerRunning = false;
+        updateTimerUI();
+      }
+
+      function toggleTimer() {
+        try {
+          if (state.submitted) {
+            showToast('La copie est déjà rendue.', 'info');
+            return;
+          }
+          if (state.timerRunning) {
+            stopTimer();
+            showToast('Chronomètre mis en pause.', 'info');
+            return;
+          }
+          if (state.timeLeft <= 0) return;
+          state.timerRunning = true;
+          updateTimerUI();
+          state.timerInterval = setInterval(() => {
+            state.timeLeft -= 1;
+            if (state.timeLeft === 900 && !state.warned15) {
+              state.warned15 = true;
+              showToast('Plus que 15 minutes restantes ! Relisez vos réponses.', 'warn');
+            }
+            if (state.timeLeft === 300 && !state.warned5) {
+              state.warned5 = true;
+              showToast('Plus que 5 minutes ! Préparez-vous à rendre votre copie.', 'error');
+            }
+            if (state.timeLeft <= 0) {
+              stopTimer();
+              submitExam();
+              showToast('Temps écoulé (2h00) ! Votre copie est automatiquement corrigée.', 'warn');
+            }
+            updateTimerUI();
+          }, 1000);
+        } catch (err) { console.error(err); }
+      }
+
+      /* =====================================================================
+         4. RENDU DE L'EXERCICE 1 : VRAI / FAUX (30 pts)
+         ===================================================================== */
+      function renderEx1() {
+        const list = document.getElementById('ex1-list');
+        list.innerHTML = '';
+
+        VF_QUESTIONS.forEach((q, idx) => {
+          if (state.ex1Filter !== 'ALL' && q.ch !== state.ex1Filter) return;
+
+          const uAns = state.vfAnswers[q.id];
+          const answered = typeof uAns === 'boolean';
+          const reveal = state.submitted || (state.mode === 'practice' && answered);
+          const ok = reveal && answered && uAns === q.ans;
+          const wrong = reveal && answered && uAns !== q.ans;
+          const unansweredOnSubmit = state.submitted && !answered;
+
+          let cardCls = 'border-slate-200 bg-white';
+          if (ok) cardCls = 'border-leaf-600/50 bg-leaf-50/70';
+          else if (wrong || unansweredOnSubmit) cardCls = 'border-rose-300 bg-rose-50/70';
+
+          const card = document.createElement('div');
+          card.className = `print-card rounded-xl border p-4 transition ${cardCls}`;
+
+          // Bouton Vrai / Faux style
+          const btnStyle = (val) => {
+            const isSelected = uAns === val;
+            if (reveal) {
+              if (q.ans === val) {
+                return 'bg-leaf-700 text-white border-leaf-800';
+              }
+              if (isSelected && q.ans !== val) {
+                return 'bg-rose-600 text-white border-rose-700';
+              }
+              return 'bg-white text-slate-400 border-slate-200';
+            }
+            return isSelected
+              ? 'bg-cnam-700 text-white border-cnam-800 shadow-sm'
+              : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+          };
+
+          card.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-cnam-100 text-cnam-800">${idx + 1}</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${q.ch}</span>
+                  ${q.origin === 'Annale' ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">Type Annale</span>' : ''}
+                  ${q.origin === 'Liban' ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-teal-100 text-teal-900">Spécial Liban</span>' : ''}
+                </div>
+                <p class="text-sm font-semibold text-slate-900 leading-snug">${q.text}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-vf="${q.id}" data-val="true" ${state.submitted ? 'disabled' : ''}
+                  class="vf-btn px-4 py-2 rounded-xl text-xs font-bold border transition ${state.submitted ? 'cursor-default' : 'cursor-pointer'} ${btnStyle(true)}">
+                  VRAI
+                </button>
+                <button type="button" data-vf="${q.id}" data-val="false" ${state.submitted ? 'disabled' : ''}
+                  class="vf-btn px-4 py-2 rounded-xl text-xs font-bold border transition ${state.submitted ? 'cursor-default' : 'cursor-pointer'} ${btnStyle(false)}">
+                  FAUX
+                </button>
+              </div>
+            </div>
+            ${reveal ? `
+              <div class="mt-3 pt-2.5 border-t text-xs sm:text-sm leading-relaxed ${ok ? 'border-leaf-100 text-leaf-800' : 'border-rose-200 text-rose-800'}">
+                <strong>${ok ? '✓ +1 pt' : (unansweredOnSubmit ? '• Non répondu (0 pt)' : '✗ 0 pt')} —</strong> ${q.exp}
+              </div>
+            ` : ''}
+          `;
+          list.appendChild(card);
+        });
+
+        list.querySelectorAll('.vf-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (state.submitted) return;
+            const id = btn.getAttribute('data-vf');
+            const val = btn.getAttribute('data-val') === 'true';
+            state.vfAnswers[id] = val;
+            renderEx1();
+            updateProgressAndBilan();
+          });
+        });
+      }
+
+      /* =====================================================================
+         5. RENDU DE L'EXERCICE 2 : QCM (20 × 2 pts = 40 pts)
+         ===================================================================== */
+      function renderEx2() {
+        const list = document.getElementById('ex2-list');
+        list.innerHTML = '';
+        const letters = ['a', 'b', 'c', 'd'];
+
+        QCM_QUESTIONS.forEach((q, idx) => {
+          const uAns = state.qcmAnswers[q.id];
+          const answered = typeof uAns === 'number';
+          const reveal = state.submitted || (state.mode === 'practice' && answered);
+          const ok = reveal && answered && uAns === q.ans;
+          const wrong = reveal && answered && uAns !== q.ans;
+          const unansweredOnSubmit = state.submitted && !answered;
+
+          let cardCls = 'border-slate-200 bg-slate-50/40';
+          if (ok) cardCls = 'border-leaf-600/50 bg-leaf-50/40';
+          else if (wrong || unansweredOnSubmit) cardCls = 'border-rose-300 bg-rose-50/40';
+
+          const card = document.createElement('div');
+          card.className = `print-card rounded-2xl border p-4 sm:p-5 space-y-3 transition ${cardCls}`;
+
+          const optsHtml = q.opts.map((optText, i) => {
+            const selected = uAns === i;
+            let optCls = 'bg-white border-slate-200 text-slate-800 hover:border-cnam-600 hover:bg-cnam-50/40';
+            if (reveal) {
+              if (i === q.ans) optCls = 'bg-leaf-100 border-leaf-600 text-leaf-900 font-semibold';
+              else if (selected && i !== q.ans) optCls = 'bg-rose-100 border-rose-500 text-rose-900';
+              else optCls = 'bg-white border-slate-200 text-slate-500';
+            } else if (selected) {
+              optCls = 'bg-cnam-700 border-cnam-800 text-white font-semibold shadow-sm';
+            }
+
+            return `
+              <button type="button" data-qid="${q.id}" data-idx="${i}" ${state.submitted ? 'disabled' : ''}
+                class="qcm-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 transition ${state.submitted ? 'cursor-default' : 'cursor-pointer'} ${optCls}">
+                <span class="font-extrabold uppercase shrink-0">${letters[i]})</span>
+                <span>${optText}</span>
+              </button>
+            `;
+          }).join('');
+
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-cnam-800 text-white">Q${idx + 1}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700">${q.ch}</span>
+              </div>
+              <span class="text-xs font-bold text-slate-500">2 points</span>
+            </div>
+            <p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${q.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${optsHtml}
+            </div>
+            ${reveal ? `
+              <div class="pt-2.5 border-t text-xs sm:text-sm leading-relaxed ${ok ? 'border-leaf-200 text-leaf-800' : 'border-rose-200 text-rose-800'}">
+                <strong>${ok ? '✓ Bonne réponse (+2 pts) !' : (unansweredOnSubmit ? `• Non répondu (0 pt) — Réponse : ${letters[q.ans]})` : `✗ Réponse correcte : ${letters[q.ans]}) (0 pt)`)}</strong> ${q.exp}
+              </div>
+            ` : ''}
+          `;
+          list.appendChild(card);
+        });
+
+        list.querySelectorAll('.qcm-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (state.submitted) return;
+            const qid = btn.getAttribute('data-qid');
+            const idx = Number(btn.getAttribute('data-idx'));
+            state.qcmAnswers[qid] = idx;
+            renderEx2();
+            updateProgressAndBilan();
+          });
+        });
+      }
+
+      /* =====================================================================
+         6. RENDU DE L'EXERCICE 3 : QUESTIONS RÉDACTIONNELLES (30 pts)
+         ===================================================================== */
+      function renderEx3() {
+        const list = document.getElementById('ex3-list');
+        list.innerHTML = '';
+
+        OPEN_QUESTIONS.forEach((q) => {
+          const isVis = Boolean(state.openVisible[q.id] || state.submitted);
+          const qPts = q.criteria.reduce((sum, c) => sum + (state.openChecks[c.id] ? c.pts : 0), 0);
+
+          const card = document.createElement('div');
+          card.className = 'print-card rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-3';
+          card.innerHTML = `
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <h4 class="text-sm sm:text-base font-extrabold text-cnam-900">${q.title}</h4>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-700 tabular-nums">${qPts} / 10 pts</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${q.prompt}</p>
+            <textarea id="txt-${q.id}" rows="5" placeholder="Rédigez ici votre réponse structurée (introduction courte, points clés numérotés, exemples chiffrés)..."
+              class="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-cnam-600 leading-relaxed"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+              <button type="button" data-open="${q.id}" class="open-toggle-btn px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer">
+                ${isVis ? 'Masquer le corrigé type' : 'Afficher le corrigé type & grille (10 pts)'}
+              </button>
+              <span class="text-xs text-slate-500">Auto-évaluation honnête : 2 pts par critère validé</span>
+            </div>
+            <div class="${isVis ? '' : 'hidden'} bg-white border border-cnam-200 rounded-xl p-4 space-y-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-cnam-700">Corrigé type détaillé (Cnam TED001)</span>
+                <p class="mt-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">${q.modelAnswer}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 space-y-2">
+                <p class="text-xs font-bold text-slate-900">Cochez les éléments correctement traités dans votre copie (+2 pts chacun) :</p>
+                ${q.criteria.map((c) => `
+                  <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+                    <input type="checkbox" data-crit="${c.id}" ${state.openChecks[c.id] ? 'checked' : ''}
+                      class="open-cb mt-0.5 rounded text-leaf-700 focus:ring-leaf-600" />
+                    <span>${c.text} <strong class="text-leaf-700">(+${c.pts} pts)</strong></span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          list.appendChild(card);
+
+          // Restaure le texte rédigé
+          const ta = card.querySelector(`#txt-${q.id}`);
+          ta.value = state.openDrafts[q.id] || '';
+          ta.addEventListener('input', () => {
+            state.openDrafts[q.id] = ta.value;
+          });
+        });
+
+        list.querySelectorAll('.open-toggle-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-open');
+            state.openVisible[id] = !state.openVisible[id];
+            renderEx3();
+          });
+        });
+
+        list.querySelectorAll('.open-cb').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            state.openChecks[cb.getAttribute('data-crit')] = cb.checked;
+            renderEx3();
+            updateProgressAndBilan();
+          });
+        });
+      }
+
+      /* =====================================================================
+         7. CALCUL DES SCORES, BARÈME /100, /20 & DIAGNOSTIC PAR CHAPITRE
+         ===================================================================== */
+      function computeScores() {
+        let ex1 = 0;
+        let ex2 = 0;
+        let ex3 = 0;
+        const byCh = {};
+        CHAPTERS.forEach((ch) => { byCh[ch] = { earned: 0, max: 0 }; });
+
+        VF_QUESTIONS.forEach((q) => {
+          byCh[q.ch].max += 1;
+          if (state.vfAnswers[q.id] === q.ans) {
+            ex1 += 1;
+            byCh[q.ch].earned += 1;
+          }
+        });
+
+        QCM_QUESTIONS.forEach((q) => {
+          byCh[q.ch].max += 2;
+          if (state.qcmAnswers[q.id] === q.ans) {
+            ex2 += 2;
+            byCh[q.ch].earned += 2;
+          }
+        });
+
+        OPEN_QUESTIONS.forEach((q) => {
+          q.criteria.forEach((c) => {
+            if (state.openChecks[c.id]) ex3 += c.pts;
+          });
+        });
+
+        return { ex1, ex2, ex3, total: ex1 + ex2 + ex3, byCh };
+      }
+
+      function updateProgressAndBilan() {
+        const vfCount = Object.keys(state.vfAnswers).length;
+        const qcmCount = Object.keys(state.qcmAnswers).length;
+        const answered = vfCount + qcmCount;
+        const pctProg = Math.round((answered / 50) * 100);
+
+        document.getElementById('progress-bar').style.width = `${pctProg}%`;
+        document.getElementById('progress-text').textContent = `${answered} / 50 auto-corrigées`;
+
+        const sc = computeScores();
+        const showLiveScores = state.submitted || state.mode === 'practice';
+
+        document.getElementById('score-ex1').textContent = showLiveScores ? `${sc.ex1} / 30 pts` : `${vfCount} / 30 rép.`;
+        document.getElementById('score-ex2').textContent = showLiveScores ? `${sc.ex2} / 40 pts` : `${qcmCount} / 20 rép.`;
+        document.getElementById('score-ex3').textContent = `${sc.ex3} / 30 pts`;
+
+        document.getElementById('bilan-ex1').textContent = showLiveScores ? `${sc.ex1} / 30` : '-- / 30';
+        document.getElementById('bilan-ex2').textContent = showLiveScores ? `${sc.ex2} / 40` : '-- / 40';
+        document.getElementById('bilan-ex3').textContent = `${sc.ex3} / 30`;
+
+        if (showLiveScores) {
+          const note20 = (sc.total / 5).toFixed(1).replace('.', ',');
+          document.getElementById('final-score-100').textContent = `${sc.total} / 100`;
+          document.getElementById('final-score-20').textContent = `${note20} / 20`;
+
+          const mentionEl = document.getElementById('bilan-mention');
+          if (sc.total >= 80) { mentionEl.textContent = 'Très Bien (≥ 16/20)'; mentionEl.className = 'mt-1 text-sm font-extrabold text-emerald-400'; }
+          else if (sc.total >= 70) { mentionEl.textContent = 'Bien (14–16/20)'; mentionEl.className = 'mt-1 text-sm font-extrabold text-emerald-300'; }
+          else if (sc.total >= 60) { mentionEl.textContent = 'Assez Bien (12–14/20)'; mentionEl.className = 'mt-1 text-sm font-extrabold text-sky-300'; }
+          else if (sc.total >= 50) { mentionEl.textContent = 'Passable / Validé (10–12/20)'; mentionEl.className = 'mt-1 text-sm font-extrabold text-amber-300'; }
+          else { mentionEl.textContent = 'À consolider (< 10/20)'; mentionEl.className = 'mt-1 text-sm font-extrabold text-rose-400'; }
+
+          document.getElementById('bilan-subtitle').textContent = state.submitted
+            ? 'Note calculée sur 100 points (pensez à cocher vos critères dans l\'Exercice 3 pour inclure les 30 points de rédaction).'
+            : 'Mode Entraînement actif : vos résultats se mettent à jour en temps réel.';
+        } else {
+          document.getElementById('final-score-100').textContent = '-- / 100';
+          document.getElementById('final-score-20').textContent = '-- / 20';
+          document.getElementById('bilan-mention').textContent = 'En attente de correction';
+          document.getElementById('bilan-mention').className = 'mt-1 text-sm font-bold text-slate-200';
+        }
+
+        // Barres par chapitre
+        const barsEl = document.getElementById('chapter-bars');
+        const weak = [];
+        barsEl.innerHTML = CHAPTERS.map((ch) => {
+          const d = sc.byCh[ch];
+          const pct = showLiveScores ? Math.round((d.earned / d.max) * 100) : 0;
+          let barColor = 'bg-slate-500';
+          let txtColor = 'text-slate-300';
+          if (showLiveScores) {
+            if (pct >= 80) { barColor = 'bg-emerald-500'; txtColor = 'text-emerald-300'; }
+            else if (pct >= 55) { barColor = 'bg-amber-500'; txtColor = 'text-amber-300'; weak.push(`${CHAPTER_LABELS[ch]} (${d.earned}/${d.max} — ${pct} %)`); }
+            else { barColor = 'bg-rose-500'; txtColor = 'text-rose-300'; weak.push(`${CHAPTER_LABELS[ch]} (${d.earned}/${d.max} — ${pct} % — PRIORITÉ)`); }
+          }
+          return `
+            <div class="bg-slate-900/70 border border-slate-700 rounded-xl p-3">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-slate-200 truncate">${CHAPTER_LABELS[ch]}</span>
+                <span class="font-extrabold tabular-nums ${txtColor}">${showLiveScores ? `${d.earned}/${d.max}` : `--/${d.max}`}</span>
+              </div>
+              <div class="mt-2 w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Conseils personnalisés
+        const advEl = document.getElementById('bilan-advice');
+        if (!showLiveScores) {
+          advEl.innerHTML = '<li>Rendez votre copie (ou activez le Mode Entraînement) pour afficher vos chapitres prioritaires à revoir.</li>';
+        } else if (weak.length === 0) {
+          advEl.innerHTML = '<li class="text-emerald-300 font-semibold">Excellente maîtrise globale (≥ 80 % sur chaque chapitre) ! Relisez une dernière fois vos chiffres clés et fiches PDF la veille de l\'épreuve.</li>';
+        } else {
+          advEl.innerHTML = weak.map((w) => `<li>Revoir en priorité : <strong>${w}</strong></li>`).join('') +
+            '<li>Complétez l\'auto-évaluation de l\'<strong>Exercice 3</strong> pour obtenir votre note finale sur 100.</li>';
+        }
+      }
+
+      /* =====================================================================
+         8. SOUMISSION, MODE & RÉINITIALISATION
+         ===================================================================== */
+      function submitExam() {
+        stopTimer();
+        state.submitted = true;
+        OPEN_QUESTIONS.forEach((q) => { state.openVisible[q.id] = true; });
+        document.getElementById('exam-status-banner').classList.remove('hidden');
+        document.getElementById('btn-submit-request').textContent = 'Copie rendue ✓';
+        document.getElementById('btn-submit-request').disabled = true;
+        document.getElementById('btn-submit-request').classList.add('opacity-70', 'cursor-default');
+
+        renderEx1();
+        renderEx2();
+        renderEx3();
+        updateProgressAndBilan();
+
+        document.getElementById('bilan-copie').scrollIntoView({ behavior: 'smooth' });
+        showToast('Copie corrigée ! Votre relevé de notes et diagnostic sont prêts.', 'success');
+      }
+
+      function toggleMode() {
+        if (state.submitted) {
+          showToast('Réinitialisez la copie pour changer de mode.', 'info');
+          return;
+        }
+        state.mode = state.mode === 'exam' ? 'practice' : 'exam';
+        const btn = document.getElementById('btn-mode-toggle');
+        if (state.mode === 'practice') {
+          btn.textContent = 'Mode : Entraînement';
+          btn.className = 'px-3 py-2 text-xs font-semibold rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 transition cursor-pointer';
+          showToast('Mode Entraînement activé : corrections affichées immédiatement.', 'info');
+        } else {
+          btn.textContent = 'Mode : Examen réel';
+          btn.className = 'px-3 py-2 text-xs font-semibold rounded-xl border border-cnam-200 bg-cnam-50 hover:bg-cnam-100 text-cnam-800 transition cursor-pointer';
+          showToast('Mode Examen réel activé : réponses masquées jusqu\'au rendu.', 'info');
+        }
+        renderEx1();
+        renderEx2();
+        updateProgressAndBilan();
+      }
+
+      function openSubmitModal() {
+        if (state.submitted) {
+          document.getElementById('bilan-copie').scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+        const vfLeft = 30 - Object.keys(state.vfAnswers).length;
+        const qcmLeft = 20 - Object.keys(state.qcmAnswers).length;
+        const desc = document.getElementById('submit-modal-desc');
+        if (vfLeft > 0 || qcmLeft > 0) {
+          desc.innerHTML = `Il reste <strong>${vfLeft} Vrai/Faux</strong> et <strong>${qcmLeft} QCM</strong> sans réponse. Souhaitez-vous tout de même arrêter le chronomètre et corriger votre copie maintenant ?`;
+        } else {
+          desc.textContent = 'Bravo, vous avez répondu aux 50 questions auto-corrigées ! Voulez-vous arrêter le chronomètre, révéler la correction et afficher les corrigés types de l\'Exercice 3 ?';
+        }
+        const modal = document.getElementById('submit-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function resetExam() {
+        stopTimer();
+        state = {
+          mode: state.mode,
+          submitted: false,
+          ex1Filter: 'ALL',
+          vfAnswers: {},
+          qcmAnswers: {},
+          openDrafts: {},
+          openVisible: {},
+          openChecks: {},
+          timeLeft: EXAM_DURATION_SEC,
+          timerRunning: false,
+          timerInterval: null,
+          warned15: false,
+          warned5: false
+        };
+        document.getElementById('exam-status-banner').classList.add('hidden');
+        const subBtn = document.getElementById('btn-submit-request');
+        subBtn.textContent = 'Rendre & Corriger';
+        subBtn.disabled = false;
+        subBtn.classList.remove('opacity-70', 'cursor-default');
+
+        // Réinitialisation boutons filtre Ex.1
+        document.querySelectorAll('.ex1-flt').forEach((b) => {
+          b.className = b.getAttribute('data-ch') === 'ALL'
+            ? 'ex1-flt px-2.5 py-1 rounded-lg font-semibold bg-cnam-700 text-white cursor-pointer'
+            : 'ex1-flt px-2.5 py-1 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+        });
+
+        updateTimerUI();
+        renderEx1();
+        renderEx2();
+        renderEx3();
+        updateProgressAndBilan();
+        showToast('Nouvel examen blanc prêt (chronomètre remis à 02:00:00).', 'info');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* =====================================================================
+         9. INITIALISATION
+         ===================================================================== */
+      document.addEventListener('DOMContentLoaded', () => {
+        try {
+          updateTimerUI();
+          renderEx1();
+          renderEx2();
+          renderEx3();
+          updateProgressAndBilan();
+
+          document.getElementById('btn-timer-toggle').addEventListener('click', toggleTimer);
+          document.getElementById('btn-mode-toggle').addEventListener('click', toggleMode);
+          document.getElementById('btn-print').addEventListener('click', () => window.print());
+          document.getElementById('btn-print-bottom').addEventListener('click', () => window.print());
+
+          // Filtres de l'Exercice 1
+          document.querySelectorAll('.ex1-flt').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.ex1Filter = btn.getAttribute('data-ch');
+              document.querySelectorAll('.ex1-flt').forEach((b) => {
+                b.className = b === btn
+                  ? 'ex1-flt px-2.5 py-1 rounded-lg font-semibold bg-cnam-700 text-white cursor-pointer'
+                  : 'ex1-flt px-2.5 py-1 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+              });
+              renderEx1();
+            });
+          });
+
+          // Modale Soumission
+          const subModal = document.getElementById('submit-modal');
+          document.getElementById('btn-submit-request').addEventListener('click', openSubmitModal);
+          document.getElementById('btn-submit-bottom').addEventListener('click', openSubmitModal);
+          document.getElementById('btn-submit-cancel').addEventListener('click', () => {
+            subModal.classList.add('hidden'); subModal.classList.remove('flex');
+          });
+          document.getElementById('btn-submit-confirm').addEventListener('click', () => {
+            subModal.classList.add('hidden'); subModal.classList.remove('flex');
+            submitExam();
+          });
+
+          // Modale Réinitialisation
+          const resModal = document.getElementById('reset-modal');
+          document.getElementById('btn-reset-request').addEventListener('click', () => {
+            resModal.classList.remove('hidden'); resModal.classList.add('flex');
+          });
+          document.getElementById('btn-reset-cancel').addEventListener('click', () => {
+            resModal.classList.add('hidden'); resModal.classList.remove('flex');
+          });
+          document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+            resModal.classList.add('hidden'); resModal.classList.remove('flex');
+            resetExam();
+          });
+        } catch (err) {
+          console.error('Erreur initialisation Examen Blanc TED001:', err);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

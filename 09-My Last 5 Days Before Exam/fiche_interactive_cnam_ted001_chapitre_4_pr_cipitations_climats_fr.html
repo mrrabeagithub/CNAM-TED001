@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cnam TED001 — Fiche Interactive Chapitre 4 : Précipitations & Climats</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            clim: {
+              50: '#eef6ff',
+              100: '#d9ebff',
+              200: '#bcdaff',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      section { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== EN-TÊTE COLLANT & SUIVI DE SCORE ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-clim-800 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
+            CH4
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+              Cnam Liban — TED001 <span class="hidden sm:inline font-normal text-slate-500">| Chapitre 4</span>
+            </h1>
+            <p class="text-xs text-slate-500">Précipitations, Circulation Globale, Fronts, Biomes &amp; Zones du Liban</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="bg-clim-50 border border-clim-200 rounded-xl px-3 py-1.5 flex items-center gap-2">
+            <span class="text-xs font-medium text-clim-800">Score :</span>
+            <span id="global-score-text" class="text-sm font-extrabold text-clim-900">0 / 50</span>
+            <span id="global-percent-badge" class="text-xs font-bold px-2 py-0.5 rounded-lg bg-clim-700 text-white">0%</span>
+          </div>
+          <button id="btn-print" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
+            Imprimer / PDF
+          </button>
+          <button id="btn-reset-request" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition cursor-pointer">
+            Réinitialiser
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre de progression -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="global-progress-bar" class="h-full bg-gradient-to-r from-clim-600 to-emerald-500 transition-all duration-500 rounded-full" style="width: 0%;"></div>
+        </div>
+        <span id="global-answered-text" class="text-xs font-medium text-slate-500 whitespace-nowrap">0/5 modules</span>
+      </div>
+
+      <!-- Navigation rapide -->
+      <nav class="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1 text-xs" aria-label="Modules Chapitre 4">
+        <a href="#module-1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-clim-100 hover:text-clim-800 font-medium text-slate-700 whitespace-nowrap transition">1. Précipitations &amp; États</a>
+        <a href="#module-2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-clim-100 hover:text-clim-800 font-medium text-slate-700 whitespace-nowrap transition">2. Fronts &amp; Pressions</a>
+        <a href="#module-3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-clim-100 hover:text-clim-800 font-medium text-slate-700 whitespace-nowrap transition">3. Biomes &amp; Liban</a>
+        <a href="#module-4" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-clim-100 hover:text-clim-800 font-medium text-slate-700 whitespace-nowrap transition">4. Vrai / Faux</a>
+        <a href="#module-5" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-clim-100 hover:text-clim-800 font-medium text-slate-700 whitespace-nowrap transition">5. Rédaction</a>
+        <a href="#bilan-section" class="px-3 py-1.5 rounded-lg bg-clim-50 hover:bg-clim-100 font-semibold text-clim-800 whitespace-nowrap transition">Bilan Final</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== NOTIFICATIONS TOAST ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print" aria-live="polite"></div>
+
+  <!-- ==================== MODALE DE RÉINITIALISATION (SANS CONFIRM) ==================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 no-print" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6">
+      <h2 class="text-lg font-bold text-slate-900">Réinitialiser la fiche du Chapitre 4 ?</h2>
+      <p class="mt-2 text-sm text-slate-600">Toutes vos réponses et votre score seront remis à zéro pour recommencer l'entraînement.</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="btn-reset-cancel" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition cursor-pointer">Annuler</button>
+        <button id="btn-reset-confirm" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl bg-rose-600 text-white hover:bg-rose-700 transition cursor-pointer">Oui, réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONTENU PRINCIPAL ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8 flex-1">
+
+    <!-- BANNIÈRE D'INTRODUCTION -->
+    <section class="bg-gradient-to-br from-clim-900 via-clim-800 to-emerald-900 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full text-clim-100">
+            Préparation Examen — Cnam TED001 (Chapitre 4)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Fiche Interactive : Précipitations, Dynamique Atmosphérique &amp; Climats
+          </h2>
+          <p class="text-sm sm:text-base text-clim-100/95 leading-relaxed">
+            Consolidez vos connaissances sur les <strong>types de précipitations</strong>, la <strong>circulation générale et les fronts</strong>, les <strong>dépressions/anticyclones</strong>, la <strong>classification de Köppen</strong>, les <strong>impacts climatiques par biome</strong> et le <strong>profil topographique du Liban</strong>.
+          </p>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 shrink-0">
+          <p class="font-semibold text-white">Barème (50 points) :</p>
+          <p class="text-clim-100">• Module 1 : Précipitations &amp; États (<strong>10 pts</strong>)</p>
+          <p class="text-clim-100">• Module 2 : Fronts &amp; Pressions (<strong>10 pts</strong>)</p>
+          <p class="text-clim-100">• Module 3 : Biomes, Köppen &amp; Liban (<strong>12 pts</strong>)</p>
+          <p class="text-clim-100">• Module 4 : Vrai / Faux d'examen (<strong>12 pts</strong>)</p>
+          <p class="text-clim-100">• Module 5 : Questions rédigées (<strong>6 pts</strong>)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 1 : PRÉCIPITATIONS, CHANGEMENTS D'ÉTAT & PLUVIOMÈTRE            -->
+    <!-- ====================================================================== -->
+    <section id="module-1" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-clim-700">Module 1 • Hydrométéores &amp; Physique de l'eau</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Changements d'état de l'eau &amp; Précipitations</h3>
+        </div>
+        <span id="score-m1" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 10 pts</span>
+      </div>
+
+      <!-- Partie 1A : Changements d'état (4 pts) -->
+      <div class="mt-5">
+        <p class="text-sm font-bold text-slate-900 mb-2">
+          1A. Classez chaque changement d'état de l'eau dans un nuage selon qu'il <span class="text-amber-700">absorbe (consomme)</span> ou <span class="text-clim-700">libère</span> de l'énergie (4 pts) :
+        </p>
+        <div id="m1-states-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Partie 1B : Texte à trous Précipitations & Pluviomètre (6 pts) -->
+      <div class="mt-6 pt-5 border-t border-slate-100">
+        <p class="text-sm font-bold text-slate-900 mb-3">1B. Complétez les caractéristiques clés des précipitations et du pluviomètre (6 pts) :</p>
+        <div class="space-y-3 text-sm leading-7 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <p>
+            <strong>1. Virga :</strong> Lorsqu'une pluie tombe dans de l'air très sec (souvent dans un désert chaud) et s'évapore totalement avant d'atteindre le sol, ce phénomène s'appelle
+            <select id="q1-1" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-clim-500">
+              <option value="">-- choisir --</option>
+              <option value="virga">la virga</option>
+              <option value="bruine">la bruine</option>
+              <option value="traine">le régime de traîne</option>
+            </select>.
+          </p>
+          <p>
+            <strong>2. Bruine :</strong> Constituée de gouttelettes de 0,2 à 0,5 mm qui tombent très lentement (surtout en zones côtières), elle est formée par les nuages appelés
+            <select id="q1-2" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-clim-500">
+              <option value="">-- choisir --</option>
+              <option value="cirrus">cirrus</option>
+              <option value="stratus">stratus bas (et parfois stratocumulus)</option>
+              <option value="cumulonimbus">cumulonimbus uniquement</option>
+            </select>.
+          </p>
+          <p>
+            <strong>3. Neige :</strong> Malgré la variété de leurs formes (plaquettes, aiguilles, colonnes creuses, dendrites selon T°), tous les cristaux de neige partagent une structure
+            <select id="q1-3" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-clim-500">
+              <option value="">-- choisir --</option>
+              <option value="cubique">cubique (angle 90°)</option>
+              <option value="hexagonale">hexagonale (angle 120° de la molécule d'eau)</option>
+              <option value="triangulaire">triangulaire (angle 60°)</option>
+            </select>.
+          </p>
+          <p>
+            <strong>4. Grêle :</strong> Le <strong>seul nuage</strong> capable de générer de la grêle grâce à ses violents courants ascendants est le
+            <select id="q1-4" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-clim-500">
+              <option value="">-- choisir --</option>
+              <option value="nimbostratus">Nimbostratus</option>
+              <option value="cumulonimbus">Cumulonimbus</option>
+              <option value="altocumulus">Altocumulus</option>
+            </select>.
+          </p>
+          <p>
+            <strong>5. Pluviomètre :</strong> Inventé en 1639 par Benedetto Castelli, il mesure la hauteur d'eau tombée. L'équivalence exacte entre millimètres et volume par mètre carré est
+            <select id="q1-5" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-clim-500">
+              <option value="">-- choisir --</option>
+              <option value="1l">1 mm = 1 L/m²</option>
+              <option value="10l">1 mm = 10 L/m²</option>
+              <option value="100l">1 mm = 100 L/m²</option>
+            </select>.
+          </p>
+          <p>
+            <strong>6. Pluviométrie à Beyrouth (cours) :</strong> Au 27 janvier 2025, Beyrouth n'a enregistré que <strong>259,9 mm</strong> de pluie contre
+            <select id="q1-6" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-clim-500">
+              <option value="">-- choisir --</option>
+              <option value="716">716,2 mm à la même période en 2024</option>
+              <option value="2500">2 500 mm (comme la forêt tropicale)</option>
+              <option value="20">20 mm (comme le désert d'Atacama)</option>
+            </select>.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <button id="btn-check-m1" type="button" class="px-5 py-2.5 rounded-xl bg-clim-700 hover:bg-clim-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Vérifier le Module 1
+        </button>
+        <div id="feedback-m1" class="text-sm font-medium hidden"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 2 : CIRCULATION GLOBALE, FRONTS & DÉPRESSION VS ANTICYCLONE     -->
+    <!-- ====================================================================== -->
+    <section id="module-2" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-clim-700">Module 2 • Dynamique Atmosphérique</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Circulation globale, Fronts &amp; Dépression vs. Anticyclone</h3>
+        </div>
+        <span id="score-m2" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 10 pts</span>
+      </div>
+
+      <!-- 2A : Appariement Cellules & Fronts (5 pts) -->
+      <div class="mt-4">
+        <p class="text-sm font-bold text-slate-900 mb-1">2A. Associez chaque mécanisme atmosphérique à sa définition exacte (5 pts) :</p>
+        <p class="text-xs text-slate-500 mb-3">Cliquez sur un concept à gauche, puis sur la description correspondante à droite.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div id="m2a-terms" class="space-y-2.5"></div>
+          <div id="m2a-defs" class="space-y-2.5"></div>
+        </div>
+        <div id="m2a-feedback" class="mt-3 text-sm font-medium hidden"></div>
+      </div>
+
+      <!-- 2B : Tri Dépression (L) vs Anticyclone (H) (5 pts) -->
+      <div class="mt-6 pt-6 border-t border-slate-100">
+        <p class="text-sm font-bold text-slate-900 mb-3">
+          2B. Attribuez chaque propriété à une <span class="text-indigo-700">Dépression (L / Basse pression)</span> ou à un <span class="text-amber-700">Anticyclone (H / Haute pression)</span> dans l'hémisphère Nord, dont le Liban (5 pts) :
+        </p>
+        <div id="m2b-pressure-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button id="btn-check-m2b" type="button" class="px-5 py-2.5 rounded-xl bg-clim-700 hover:bg-clim-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+            Vérifier Dépression vs. Anticyclone
+          </button>
+          <div id="feedback-m2b" class="text-sm font-medium hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 3 : BIOMES, KÖPPEN, CHANGEMENT CLIMATIQUE & PROFIL DU LIBAN     -->
+    <!-- ====================================================================== -->
+    <section id="module-3" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-clim-700">Module 3 • Biomes &amp; Géographie du Liban</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Grands climats (Köppen, Impacts CC) &amp; Les 4 zones climatiques du Liban</h3>
+        </div>
+        <span id="score-m3" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 12 pts</span>
+      </div>
+
+      <!-- 3A : Profil topographique interactif du Liban (5 pts) -->
+      <div class="mt-5">
+        <div class="bg-gradient-to-r from-sky-50 via-emerald-50 to-amber-50 border border-slate-200 rounded-2xl p-4 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-bold text-slate-900">3A. Profil climatique Ouest → Est du Liban (5 pts)</h4>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">
+              Vents d'Ouest → Côte → Mont-Liban (3088 m) → Békaa (900 m) → Anti-Liban (2814 m)
+            </span>
+          </div>
+          <p class="text-xs text-slate-600 mt-1">Associez chaque zone du Liban (plus les canyons) au mécanisme climatique qui la gouverne.</p>
+        </div>
+        <div id="m3-lebanon-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- 3B : Biomes, Köppen & Changement Climatique (7 pts) -->
+      <div class="mt-6 pt-5 border-t border-slate-100">
+        <p class="text-sm font-bold text-slate-900 mb-3">3B. Identifiez le biome, l'échelle climatique ou l'impact du changement climatique décrit (7 pts) :</p>
+        <div id="m3-biomes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <button id="btn-check-m3" type="button" class="px-5 py-2.5 rounded-xl bg-clim-700 hover:bg-clim-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Vérifier le Module 3
+        </button>
+        <div id="feedback-m3" class="text-sm font-medium hidden"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 4 : VRAI / FAUX — PIÈGES DU CHAPITRE 4                          -->
+    <!-- ====================================================================== -->
+    <section id="module-4" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-clim-700">Module 4 • Entraînement Examen</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Vrai ou Faux : Les pièges du Chapitre 4 (Précipitations &amp; Climats)</h3>
+        </div>
+        <span id="score-m4" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 12 pts</span>
+      </div>
+
+      <p class="mt-4 text-sm text-slate-600">
+        Cliquez sur <strong>VRAI</strong> ou <strong>FAUX</strong>. Chaque réponse affiche immédiatement l'explication exacte du cours.
+      </p>
+
+      <div id="m4-questions-list" class="mt-5 space-y-3"></div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 5 : QUESTIONS RÉDACTIONNELLES D'EXAMEN                          -->
+    <!-- ====================================================================== -->
+    <section id="module-5" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-clim-700">Module 5 • Rédaction Type Examen</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Questions ouvertes à fort potentiel d'examen (auto-évaluation)</h3>
+        </div>
+        <span id="score-m5" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 6 pts</span>
+      </div>
+
+      <p class="mt-4 text-sm text-slate-600">
+        Rédigez vos idées, comparez avec le corrigé type Cnam TED001, puis cochez vos critères validés.
+      </p>
+
+      <div id="m5-open-questions" class="mt-5 space-y-5"></div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- BILAN FINAL & DIAGNOSTIC CIBLÉ                                         -->
+    <!-- ====================================================================== -->
+    <section id="bilan-section" class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md scroll-mt-36">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-700">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-clim-400">Tableau de bord — Chapitre 4</span>
+          <h3 class="text-2xl font-extrabold mt-1">Bilan de maîtrise : Précipitations &amp; Climats</h3>
+        </div>
+        <div class="text-left md:text-right">
+          <div id="bilan-level-badge" class="inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-slate-700 text-slate-200">
+            En cours d'évaluation
+          </div>
+          <p id="bilan-total-label" class="text-xs text-slate-400 mt-1">0 / 50 points validés (0%)</p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-5 gap-3" id="bilan-module-cards"></div>
+
+      <div class="mt-6 bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+        <h4 class="text-sm font-bold text-clim-300 mb-2">Notions prioritaires à consolider avant l'examen :</h4>
+        <ul id="bilan-recommendations" class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+          <li>Complétez les modules ci-dessus pour générer automatiquement votre diagnostic personnalisé.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center text-xs text-slate-400 py-6 border-t border-slate-200 bg-white no-print">
+    Cnam Liban — TED001 (Chapitre 4 : Précipitations et Climats) • Fiche interactive de révision en français
+  </footer>
+
+  <!-- ==================== SCRIPT INTERACTIF ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. DONNÉES PÉDAGOGIQUES (100% conformes au PDF Chapitre 4)
+         ===================================================================== */
+
+      // Module 1A : Changements d'état (4 pts)
+      const M1_STATES = [
+        { id: 'st1', label: 'Évaporation (Liquide → Gaz) et Fusion (Solide → Liquide)', answer: 'absorbe', info: 'Il faut fournir de l\'énergie au système (endothermique).' },
+        { id: 'st2', label: 'Condensation (Gaz → Liquide) dans un nuage', answer: 'libere', info: 'La condensation libère de la chaleur latente (énergie).' },
+        { id: 'st3', label: 'Sublimation (Solide → Gaz directement)', answer: 'absorbe', info: 'Nécessite un apport d\'énergie au système.' },
+        { id: 'st4', label: 'Congélation (Liquide → Solide) et Condensation solide', answer: 'libere', info: 'Ces changements vers l\'état solide libèrent de l\'énergie.' }
+      ];
+
+      // Module 1B : Texte à trous (6 pts)
+      const M1B_ANSWERS = {
+        'q1-1': { expected: 'virga', label: 'Phénomène de virga (évaporation avant le sol)' },
+        'q1-2': { expected: 'stratus', label: 'Nuages de la bruine (stratus bas / stratocumulus)' },
+        'q1-3': { expected: 'hexagonale', label: 'Structure hexagonale des cristaux de neige (120°)' },
+        'q1-4': { expected: 'cumulonimbus', label: 'Grêle générée uniquement par le Cumulonimbus' },
+        'q1-5': { expected: '1l', label: 'Pluviomètre : 1 mm = 1 L/m²' },
+        'q1-6': { expected: '716', label: 'Repère pluviométrique Beyrouth (259,9 vs 716,2 mm)' }
+      };
+
+      // Module 2A : Cellules de circulation & Fronts (5 pts)
+      const M2A_PAIRS = [
+        { id: 'f1', term: 'Cellule de Hadley (0°–30°)', def: 'Air chaud ascendant à l\'équateur (ZCIT), redescend vers 30° en créant hautes pressions subtropicales et vents alizés.' },
+        { id: 'f2', term: 'Cellule de Ferrel (30°–60°)', def: 'Agit comme un « engrenage » dans les zones tempérées et génère les vents d\'ouest dominants (westerlies).' },
+        { id: 'f3', term: 'Front froid', def: 'L\'air froid repousse l\'air chaud et le force à s\'élever brusquement → temps dégradé/pluvieux, suivi d\'un régime de traîne.' },
+        { id: 'f4', term: 'Front occlus', def: 'Un front froid rattrape un front chaud et rejette l\'air chaud en altitude → temps maussade et précipitations continues.' },
+        { id: 'f5', term: 'Front stationnaire', def: 'Front au déplacement très lent, temps nuageux et initiateur fréquent de la cyclogenèse (formation de dépressions).' }
+      ];
+
+      // Module 2B : Dépression vs Anticyclone (5 pts)
+      const M2B_PRESSURE = [
+        { id: 'p1', label: 'Mouvement vertical ascendant (air refroidi en montant → nuages et pluie)', answer: 'dep', info: 'C\'est le mécanisme central d\'une dépression (L).' },
+        { id: 'p2', label: 'Mouvement vertical descendant avec réchauffement par compression (ciel clair)', answer: 'anti', info: 'C\'est le fonctionnement d\'un anticyclone (H).' },
+        { id: 'p3', label: 'Vents au sol aspirés vers le centre dans le sens ANTIHORAIRE au Liban (Hémisphère Nord)', answer: 'dep', info: 'Dépression (L) dans l\'hémisphère Nord = sens inverse des aiguilles d\'une montre.' },
+        { id: 'p4', label: 'Vents au sol expulsés vers l\'extérieur dans le sens HORAIRE au Liban (Hémisphère Nord)', answer: 'anti', info: 'Anticyclone (H) dans l\'hémisphère Nord = sens des aiguilles d\'une montre.' },
+        { id: 'p5', label: 'Isobares concentriques avec pression MINIMALE au centre (temps instable)', answer: 'dep', info: 'Minimum barométrique central = Dépression (L / D).' }
+      ];
+
+      // Module 3A : Profil du Liban (5 pts)
+      const M3A_LEBANON = [
+        {
+          id: 'lb1',
+          clue: 'Zone 1 — Bande littorale (0–300 m) : Quelle perturbation anthropique contrarie la brise marine et le refroidissement nocturne malgré le rôle tampon de l\'océan ?',
+          expected: 'Effet d\'îlot de chaleur urbain',
+          options: ['Ombre pluviométrique', 'Effet d\'îlot de chaleur urbain', 'Ascendance orographique', 'Dégel du pergélisol']
+        },
+        {
+          id: 'lb2',
+          clue: 'Zone 2 — Versants ouest du Mont-Liban (jusqu\'à Qurnat as Sawda, ~3088 m) : Quel phénomène provoque pluies/neiges abondantes et phytocénoses denses ?',
+          expected: 'Ascendance orographique des vents d\'ouest (−6,5 °C/km)',
+          options: ['Ascendance orographique des vents d\'ouest (−6,5 °C/km)', 'Ombre pluviométrique continentale', 'Vents alizés secs', 'Microclimat fluvial']
+        },
+        {
+          id: 'lb3',
+          clue: 'Zone 3 — Plateau de la Békaa (~900 m) : Pourquoi les précipitations sont-elles faibles et l\'amplitude thermique extrême (jours brûlants, nuits très froides) ?',
+          expected: 'Ombre pluviométrique (nuages bloqués par le Mont-Liban)',
+          options: ['Régulation océanique forte', 'Ombre pluviométrique (nuages bloqués par le Mont-Liban)', 'Proximité directe de la mer', 'Couverture nuageuse permanente']
+        },
+        {
+          id: 'lb4',
+          clue: 'Zone 4 — Chaîne de l\'Anti-Liban (Mont Hermon, ~2814 m) : Comment caractérise-t-on son climat ?',
+          expected: 'Alpin aride et rocailleux (air vidé d\'humidité, fort albédo)',
+          options: ['Tropical humide luxuriant', 'Alpin aride et rocailleux (air vidé d\'humidité, fort albédo)', 'Méditerranéen côtier doux', 'Tempéré maritime pluvieux']
+        },
+        {
+          id: 'lb5',
+          clue: 'Canyons et vallées profondes du Liban : À quelle notion écologique correspondent ces oasis de biodiversité abritant des phytocénoses endémiques ?',
+          expected: 'Microclimat / Écotope (station écologique autonome protégée)',
+          options: ['Macroclimat continental', 'Microclimat / Écotope (station écologique autonome protégée)', 'Zone de convergence intertropicale', 'Cellule de Ferrel']
+        }
+      ];
+
+      // Module 3B : Biomes, Köppen & Changement Climatique (7 pts)
+      const M3B_BIOMES = [
+        {
+          id: 'bi1',
+          clue: 'Classification climatique (5 types basés sur moyennes de T° et précipitations) proposée par un chercheur allemand (1846–1940) :',
+          expected: 'Classification de Wladimir Köppen',
+          options: ['Classification de Luke Howard', 'Classification de Wladimir Köppen', 'Échelle de Torricelli', 'Modèle de Lorenz']
+        },
+        {
+          id: 'bi2',
+          clue: 'Échelle climatique intermédiaire (1 à 100 km, ville ou vallée) déterminée par topographie, altitude et éloignement de la mer :',
+          expected: 'Mésoclimat',
+          options: ['Macroclimat', 'Mésoclimat', 'Microclimat', 'Biome polaire']
+        },
+        {
+          id: 'bi3',
+          clue: 'Dans la Taïga, comment appelle-t-on les arbres qui penchent et s\'effondrent de manière désordonnée à cause du dégel du pergélisol ?',
+          expected: 'La « forêt ivre »',
+          options: ['Le verdissement arctique', 'La « forêt ivre »', 'Les thermokarsts côtiers', 'La tropicalisation']
+        },
+        {
+          id: 'bi4',
+          clue: 'Rapport MedECC sur le bassin méditerranéen : À quel rythme cette région se réchauffe-t-elle par rapport à la moyenne mondiale ?',
+          expected: '20 % plus vite (+2,2 °C d\'ici 2040)',
+          options: ['20 % plus lentement', '20 % plus vite (+2,2 °C d\'ici 2040)', 'Exactement au même rythme', 'Aucun réchauffement observé']
+        },
+        {
+          id: 'bi5',
+          clue: 'Plaine arctique sans arbres (mois le plus chaud entre 0 et 10 °C, été < 2 mois), où le réchauffement provoque verdissement et thermokarsts :',
+          expected: 'La Toundra',
+          options: ['La Toundra', 'La Taïga', 'La Savane', 'La Garrigue']
+        },
+        {
+          id: 'bi6',
+          clue: 'Forêts méditerranéennes (maquis/garrigue, chaparral, fynbos) : Quelle part des espèces végétales terrestres abritent-elles environ ?',
+          expected: 'Environ 20 % des espèces végétales terrestres',
+          options: ['Environ 2 %', 'Environ 20 % des espèces végétales terrestres', 'Environ 80 %', 'Aucune espèce endémique']
+        },
+        {
+          id: 'bi7',
+          clue: 'Adaptation du cactus (désert) pour limiter l\'évaporation : Quand ouvre-t-il ses stomates ?',
+          expected: 'Uniquement lorsque l\'air est plus frais (fermés le jour)',
+          options: ['Uniquement à midi en plein soleil', 'Uniquement lorsque l\'air est plus frais (fermés le jour)', 'En permanence jour et nuit', 'Les cactus n\'ont pas de stomates']
+        }
+      ];
+
+      // Module 4 : 12 Vrai / Faux du Chapitre 4 (12 pts)
+      const M4_QUESTIONS = [
+        {
+          id: 'vf1', tag: 'Cours Ch. 4',
+          statement: 'Tous les nuages présents dans la troposphère génèrent obligatoirement des précipitations.',
+          answer: false,
+          explanation: 'FAUX. Le cours précise explicitement que tous les nuages ne sont pas générateurs de précipitations ; il faut une condensation/agrégation suffisante pour vaincre les courants ascendants.'
+        },
+        {
+          id: 'vf2', tag: 'Annale Cnam',
+          statement: 'La température et l\'humidité d\'une masse d\'air dépendent des caractéristiques de la surface sous-jacente.',
+          answer: true,
+          explanation: 'VRAI. C\'est ce qui définit les 4 grandes masses d\'air : mP (froid/humide), cP (froid/sec), mT (chaud/humide) et cT (chaud/sec).'
+        },
+        {
+          id: 'vf3', tag: 'Annale Cnam',
+          statement: 'Les zones de basses pressions (dépressions) sont souvent synonymes de mauvais temps ou de temps instable.',
+          answer: true,
+          explanation: 'VRAI. L\'air ascendant au centre d\'une dépression se refroidit, se condense et forme des nuages et précipitations.'
+        },
+        {
+          id: 'vf4', tag: 'Piège classique',
+          statement: 'Au Liban (hémisphère Nord), les vents d\'une dépression soufflent dans le sens des aiguilles d\'une montre.',
+          answer: false,
+          explanation: 'FAUX. Dans l\'hémisphère Nord (dont le Liban), une dépression tourne dans le sens CONTRAIRE aux aiguilles d\'une montre (antihoraire). C\'est l\'anticyclone qui tourne en sens horaire.'
+        },
+        {
+          id: 'vf5', tag: 'Cours Ch. 4',
+          statement: 'Le Cumulonimbus est le seul nuage capable de générer de la grêle.',
+          answer: true,
+          explanation: 'VRAI. Sa taille gigantesque et ses violents courants ascendants permettent aux grêlons de circuler et grossir avant de tomber.'
+        },
+        {
+          id: 'vf6', tag: 'Cours Ch. 4',
+          statement: 'Un front chaud se produit lorsqu\'un front froid rattrape un front chaud et piège l\'air chaud en altitude.',
+          answer: false,
+          explanation: 'FAUX. Ce mécanisme décrit le FRONT OCCLUS (précipitations faibles mais continues). Dans un front chaud, l\'air chaud glisse progressivement au-dessus de l\'air froid.'
+        },
+        {
+          id: 'vf7', tag: 'Cours Ch. 4',
+          statement: 'La sécheresse ne peut survenir que dans les zones désertiques en été.',
+          answer: false,
+          explanation: 'FAUX. Le cours précise que l\'absence de précipitations (sécheresse) peut survenir sous n\'importe quel climat et à n\'importe quelle époque de l\'année.'
+        },
+        {
+          id: 'vf8', tag: 'Cours Ch. 4',
+          statement: 'La perte d\'albédo aux pôles (remplacement de la glace blanche par des surfaces sombres) crée une boucle qui auto-entretient la fonte.',
+          answer: true,
+          explanation: 'VRAI. Les surfaces sombres (océan, sol) absorbent la chaleur solaire au lieu de la réfléchir, accélérant le réchauffement (4× plus rapide aux pôles).'
+        },
+        {
+          id: 'vf9', tag: 'Cours Ch. 4',
+          statement: 'Dans la taïga, les arbres conifères conservent leurs aiguilles cireuses toute l\'année et présentent une forme conique qui facilite l\'écoulement de la neige.',
+          answer: true,
+          explanation: 'VRAI. Ces adaptations réduisent la perte d\'eau, résistent au gel, évitent la casse des branches sous la neige et permettent la photosynthèse dès le redoux.'
+        },
+        {
+          id: 'vf10', tag: 'Cours Ch. 4',
+          statement: 'Dans les forêts méditerranéennes, absolument tous les feux (même de faible intensité) détruisent entièrement la canopée et empêchent toute régénération.',
+          answer: false,
+          explanation: 'FAUX. Les feux de faible à moyenne intensité restent près du sol, réduisent le sous-bois et restituent les nutriments (écologie du feu). Ce sont les mégafeux de forte intensité qui atteignent la canopée et détruisent l\'écosystème.'
+        },
+        {
+          id: 'vf11', tag: 'Cours Ch. 4',
+          statement: 'Le blanchissement massif des récifs coralliens en zone tropicale est dû à l\'expulsion des micro-algues nourricières sous l\'effet des canicules marines.',
+          answer: true,
+          explanation: 'VRAI. Le réchauffement océanique pousse les coraux à expulser leurs micro-algues symbiotiques, entraînant leur mort et menaçant l\'écosystème marin.'
+        },
+        {
+          id: 'vf12', tag: 'Liban (Ch. 4)',
+          statement: 'Le désert d\'Atacama reçoit moins de 20 mm de pluie par an, et le Sahara détient un record thermique de 57,8 °C.',
+          answer: true,
+          explanation: 'VRAI. Ce sont les deux chiffres repères exacts cités dans le cours sur les déserts.'
+        }
+      ];
+
+      // Module 5 : 3 Questions rédactionnelles d'examen (6 pts)
+      const M5_QUESTIONS = [
+        {
+          id: 'open1',
+          title: 'Question 1 : Comparez une Dépression (L) et un Anticyclone (H) (pression centrale, mouvement vertical, effet thermique, direction des vents au Liban et temps associé).',
+          modelAnswer: 'Une dépression (L) présente une pression minimale au centre : l\'air chaud et moins dense y effectue un mouvement ascendant, se refroidit en montant et provoque condensation, nuages et précipitations (temps instable/mauvais). Au sol, les vents sont aspirés vers le centre en spirale antihoraire dans l\'hémisphère Nord (dont le Liban) sous l\'effet de Coriolis. À l\'inverse, un anticyclone (H) possède une pression maximale au centre : l\'air y descend en se réchauffant par compression, empêchant la formation de nuages (temps clair et ensoleillé). Au sol, les vents s\'échappent du centre vers l\'extérieur dans le sens horaire au Liban.',
+          criteria: [
+            { id: 'o1c1', text: 'J\'ai comparé pression centrale, mouvement vertical (ascendant vs descendant) et effet thermique (refroidissement vs compression).' },
+            { id: 'o1c2', text: 'J\'ai précisé le sens des vents au sol au Liban (antihoraire vers le centre pour L ; horaire vers l\'extérieur pour H) et le type de temps.' }
+          ]
+        },
+        {
+          id: 'open2',
+          title: 'Question 2 (Spécial Liban) : Expliquez les mécanismes qui différencient les 4 zones climatiques du Liban (Côte, Mont-Liban, Békaa, Anti-Liban) en précisant le rôle de l\'ascendance orographique et de l\'ombre pluviométrique.',
+          modelAnswer: 'Le Liban présente 4 zones climatiques contrastées d\'Ouest en Est : (1) La bande littorale (0–300 m) bénéficie d\'un climat méditerranéen tempéré par le réservoir thermique océanique (faible amplitude), mais perturbé par l\'îlot de chaleur urbain. (2) Sur le versant ouest du Mont-Liban (jusqu\'à 3088 m), les vents d\'ouest humides subissent une ascendance orographique (−6,5 °C/km), générant condensation massive, pluies/neiges abondantes et phytocénoses denses. (3) Derrière cette barrière, le plateau de la Békaa (~900 m) se trouve en ombre pluviométrique : privé d\'humidité marine tampon, il connaît de faibles pluies et une amplitude thermique extrême. (4) Enfin, l\'Anti-Liban (Mont Hermon ~2814 m) reçoit un air déjà vidé de son humidité : son climat alpin aride, à fort albédo rocheux et sans nuages, subit des nuits glaciales et porte peu de biomasse.',
+          criteria: [
+            { id: 'o2c1', text: 'J\'ai correctement décrit les 4 zones (Côte + îlot de chaleur, Mont-Liban + ascendance orographique −6,5 °C/km).' },
+            { id: 'o2c2', text: 'J\'ai bien expliqué l\'ombre pluviométrique de la Békaa (amplitude extrême) et l\'aridité alpine de l\'Anti-Liban.' }
+          ]
+        },
+        {
+          id: 'open3',
+          title: 'Question 3 : Quels sont les 5 grands impacts du changement climatique sur le climat méditerranéen (MedECC) ? Citez au moins deux chiffres clés du cours.',
+          modelAnswer: 'Le bassin méditerranéen est un point chaud du changement climatique qui se réchauffe 20 % plus vite que la moyenne mondiale (+2,2 °C attendus d\'ici 2040). Les 5 impacts majeurs sont : (1) une aridification marquée avec une baisse des précipitations de 10 % à 30 % (épuisement des nappes) ; (2) des canicules extrêmes (> 40 °C) et nuits tropicales ; (3) la « tropicalisation » et l\'élévation de la mer Méditerranée (> 700 espèces invasives, canicules marines, acidification, hausse pouvant dépasser 1 m d\'ici 2100) ; (4) l\'intensification des méga-feux de forêt ; (5) des épisodes pluvieux automnaux violents alimentés par une mer surchauffée provoquant des crues éclair sur sols asséchés.',
+          criteria: [
+            { id: 'o3c1', text: 'J\'ai cité au moins 4 des 5 impacts (aridification, canicules, tropicalisation/mer, méga-feux, crues éclair).' },
+            { id: 'o3c2', text: 'J\'ai intégré au moins deux chiffres clés exacts (20 % plus vite, −10 à −30 % de pluie, +2,2 °C, >700 espèces, >1 m).' }
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         2. ÉTAT GLOBAL
+         ===================================================================== */
+      let state = {
+        m1StateChoices: {}, m1Checked: false, m1Score: 0,
+        m2aSelected: null, m2aMatches: {}, m2aScore: 0,
+        m2bChoices: {}, m2bChecked: false, m2bScore: 0,
+        m3Checked: false, m3Score: 0,
+        m4Answers: {}, m4Score: 0,
+        m5Checks: {}, m5Score: 0,
+        weakTopics: new Set()
+      };
+
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function showToast(msg, type = 'info') {
+        try {
+          const c = document.getElementById('toast-container');
+          const styles = {
+            success: 'bg-emerald-800 text-white border-emerald-700',
+            error: 'bg-rose-700 text-white border-rose-600',
+            info: 'bg-slate-800 text-white border-slate-700'
+          };
+          const el = document.createElement('div');
+          el.className = `px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-opacity duration-300 ${styles[type] || styles.info}`;
+          el.textContent = msg;
+          c.appendChild(el);
+          setTimeout(() => {
+            el.style.opacity = '0';
+            setTimeout(() => el.remove(), 300);
+          }, 2600);
+        } catch (e) { console.error(e); }
+      }
+
+      /* =====================================================================
+         3. MODULE 1 : CHANGEMENTS D'ÉTAT & PRÉCIPITATIONS
+         ===================================================================== */
+      function renderModule1States() {
+        const grid = document.getElementById('m1-states-grid');
+        grid.innerHTML = '';
+        M1_STATES.forEach((item) => {
+          const ch = state.m1StateChoices[item.id];
+          const checked = state.m1Checked;
+          const ok = checked && ch === item.answer;
+          const bad = checked && ch !== item.answer;
+
+          const card = document.createElement('div');
+          card.className = `rounded-xl border p-3.5 transition ${ok ? 'border-emerald-400 bg-emerald-50' : bad ? 'border-rose-300 bg-rose-50' : 'border-slate-200 bg-slate-50/70'}`;
+          card.innerHTML = `
+            <p class="text-xs sm:text-sm font-semibold text-slate-900 mb-2.5">${item.label}</p>
+            <div class="flex gap-2">
+              <button type="button" data-id="${item.id}" data-val="absorbe"
+                class="m1-st-btn flex-1 py-2 px-2.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                  ch === 'absorbe' ? 'bg-amber-600 text-white border-amber-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-amber-50'
+                }">Absorbe de l'énergie</button>
+              <button type="button" data-id="${item.id}" data-val="libere"
+                class="m1-st-btn flex-1 py-2 px-2.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                  ch === 'libere' ? 'bg-clim-700 text-white border-clim-800' : 'bg-white text-slate-700 border-slate-300 hover:bg-clim-50'
+                }">Libère de l'énergie</button>
+            </div>
+            ${checked ? `<p class="mt-2 text-xs font-medium ${ok ? 'text-emerald-800' : 'text-rose-700'}">${ok ? '✓ Exact :' : '✗ Attention :'} ${item.info}</p>` : ''}
+          `;
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll('.m1-st-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.m1StateChoices[btn.getAttribute('data-id')] = btn.getAttribute('data-val');
+            state.m1Checked = false;
+            renderModule1States();
+          });
+        });
+      }
+
+      function checkModule1() {
+        try {
+          let pts = 0;
+          M1_STATES.forEach((it) => {
+            if (state.m1StateChoices[it.id] === it.answer) pts += 1;
+            else state.weakTopics.add(`Changements d'état de l'eau : ${it.label}`);
+          });
+          Object.entries(M1B_ANSWERS).forEach(([id, obj]) => {
+            const sel = document.getElementById(id);
+            sel.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-400', 'bg-rose-50', 'text-rose-800');
+            if (sel.value === obj.expected) {
+              pts += 1;
+              sel.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+            } else {
+              sel.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-800');
+              state.weakTopics.add(obj.label);
+            }
+          });
+
+          state.m1Checked = true;
+          state.m1Score = pts;
+          renderModule1States();
+          const fb = document.getElementById('feedback-m1');
+          fb.classList.remove('hidden');
+          fb.className = pts === 10 ? 'text-sm font-semibold text-emerald-700' : 'text-sm font-semibold text-amber-700';
+          fb.textContent = pts === 10
+            ? 'Parfait ! 10/10 — Vous maîtrisez les précipitations, les changements d\'état et le pluviomètre.'
+            : `Score : ${pts}/10. Consultez les éléments en rouge pour corriger.`;
+          if (pts === 10) showToast('Module 1 parfait : 10/10 !', 'success');
+          updateDashboard();
+        } catch (err) { console.error(err); }
+      }
+
+      /* =====================================================================
+         4. MODULE 2 : APPARIEMENT FRONTS/CELLULES & DÉPRESSION VS ANTICYCLONE
+         ===================================================================== */
+      let m2aShuffled = shuffleArray(M2A_PAIRS);
+
+      function renderModule2A() {
+        const termsEl = document.getElementById('m2a-terms');
+        const defsEl = document.getElementById('m2a-defs');
+        termsEl.innerHTML = '';
+        defsEl.innerHTML = '';
+
+        M2A_PAIRS.forEach((p) => {
+          const matched = Boolean(state.m2aMatches[p.id]);
+          const isSel = state.m2aSelected === p.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = matched;
+          btn.className = `w-full text-left p-3.5 rounded-xl border text-sm font-bold transition cursor-pointer ${
+            matched
+              ? 'bg-emerald-50 border-emerald-400 text-emerald-900 cursor-default'
+              : isSel
+                ? 'bg-clim-700 border-clim-800 text-white shadow-md ring-2 ring-clim-300'
+                : 'bg-white border-slate-200 text-slate-800 hover:border-clim-400 hover:bg-clim-50/40'
+          }`;
+          btn.innerHTML = `<div class="flex items-center justify-between gap-2"><span>${p.term}</span>${matched ? '<span class="text-xs px-2 py-0.5 rounded-full bg-emerald-700 text-white">✓</span>' : ''}</div>`;
+          btn.addEventListener('click', () => {
+            state.m2aSelected = p.id;
+            renderModule2A();
+          });
+          termsEl.appendChild(btn);
+        });
+
+        m2aShuffled.forEach((p) => {
+          const matched = Boolean(state.m2aMatches[p.id]);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = matched;
+          btn.className = `w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm leading-snug transition cursor-pointer ${
+            matched
+              ? 'bg-emerald-50 border-emerald-400 text-emerald-900 cursor-default'
+              : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-clim-500 hover:bg-white'
+          }`;
+          btn.innerHTML = `<div>${p.def}</div>${matched ? `<div class="mt-1.5 text-xs font-bold text-emerald-800">→ ${p.term}</div>` : ''}`;
+          btn.addEventListener('click', () => {
+            const fb = document.getElementById('m2a-feedback');
+            if (!state.m2aSelected) {
+              showToast('Sélectionnez d\'abord un concept dans la colonne de gauche.', 'info');
+              return;
+            }
+            if (state.m2aSelected === p.id) {
+              state.m2aMatches[p.id] = true;
+              state.m2aSelected = null;
+              state.m2aScore = Object.keys(state.m2aMatches).length;
+              fb.classList.remove('hidden');
+              fb.className = 'mt-3 text-sm font-semibold text-emerald-700';
+              fb.textContent = `✓ Exact ! « ${p.term} » est correctement associé.`;
+              renderModule2A();
+              updateDashboard();
+            } else {
+              const wrong = M2A_PAIRS.find((x) => x.id === state.m2aSelected);
+              fb.classList.remove('hidden');
+              fb.className = 'mt-3 text-sm font-semibold text-rose-700';
+              fb.textContent = `✗ Définition incorrecte pour « ${wrong.term} ». Réessayez !`;
+              state.weakTopics.add(`Dynamique atmosphérique : ${wrong.term}`);
+              showToast('Association incorrecte — essayez une autre case.', 'error');
+              updateDashboard();
+            }
+          });
+          defsEl.appendChild(btn);
+        });
+      }
+
+      function renderModule2B() {
+        const grid = document.getElementById('m2b-pressure-grid');
+        grid.innerHTML = '';
+        M2B_PRESSURE.forEach((item) => {
+          const ch = state.m2bChoices[item.id];
+          const checked = state.m2bChecked;
+          const ok = checked && ch === item.answer;
+          const bad = checked && ch !== item.answer;
+
+          const card = document.createElement('div');
+          card.className = `rounded-xl border p-3.5 transition ${ok ? 'border-emerald-400 bg-emerald-50' : bad ? 'border-rose-300 bg-rose-50' : 'border-slate-200 bg-slate-50/70'}`;
+          card.innerHTML = `
+            <p class="text-xs sm:text-sm font-semibold text-slate-900 mb-2.5">${item.label}</p>
+            <div class="flex gap-2">
+              <button type="button" data-id="${item.id}" data-val="dep"
+                class="m2b-btn flex-1 py-2 px-2.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                  ch === 'dep' ? 'bg-indigo-700 text-white border-indigo-800' : 'bg-white text-slate-700 border-slate-300 hover:bg-indigo-50'
+                }">Dépression (L)</button>
+              <button type="button" data-id="${item.id}" data-val="anti"
+                class="m2b-btn flex-1 py-2 px-2.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                  ch === 'anti' ? 'bg-amber-600 text-white border-amber-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-amber-50'
+                }">Anticyclone (H)</button>
+            </div>
+            ${checked ? `<p class="mt-2 text-xs font-medium ${ok ? 'text-emerald-800' : 'text-rose-700'}">${ok ? '✓ Exact :' : '✗ Attention :'} ${item.info}</p>` : ''}
+          `;
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll('.m2b-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.m2bChoices[btn.getAttribute('data-id')] = btn.getAttribute('data-val');
+            state.m2bChecked = false;
+            renderModule2B();
+          });
+        });
+      }
+
+      function checkModule2B() {
+        let pts = 0;
+        M2B_PRESSURE.forEach((it) => {
+          if (state.m2bChoices[it.id] === it.answer) pts += 1;
+          else state.weakTopics.add('Tableau Dépression (L) vs. Anticyclone (H) et sens de Coriolis au Liban');
+        });
+        state.m2bChecked = true;
+        state.m2bScore = pts;
+        renderModule2B();
+        const fb = document.getElementById('feedback-m2b');
+        fb.classList.remove('hidden');
+        fb.className = pts === 5 ? 'text-sm font-semibold text-emerald-700' : 'text-sm font-semibold text-amber-700';
+        fb.textContent = pts === 5 ? 'Parfait ! 5/5 sur Dépression vs. Anticyclone.' : `Score : ${pts}/5. Revoyez les éléments en rouge ci-dessus.`;
+        if (pts === 5) showToast('Dépression vs. Anticyclone : 5/5 !', 'success');
+        updateDashboard();
+      }
+
+      /* =====================================================================
+         5. MODULE 3 : PROFIL DU LIBAN & BIOMES / KÖPPEN
+         ===================================================================== */
+      function renderSelectCards(containerId, items) {
+        const grid = document.getElementById(containerId);
+        grid.innerHTML = '';
+        items.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.id = `card-${item.id}`;
+          card.className = 'rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2 transition';
+          card.innerHTML = `
+            <p class="text-xs sm:text-sm font-medium text-slate-800 leading-snug"><strong>${idx + 1}.</strong> ${item.clue}</p>
+            <select id="sel-${item.id}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-clim-500">
+              <option value="">-- Choisir la bonne réponse --</option>
+              ${item.options.map((opt) => `<option value="${opt}">${opt}</option>`).join('')}
+            </select>
+            <p id="res-${item.id}" class="hidden text-xs font-semibold"></p>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function checkModule3() {
+        try {
+          let pts = 0;
+          const all = [...M3A_LEBANON, ...M3B_BIOMES];
+          all.forEach((item) => {
+            const sel = document.getElementById(`sel-${item.id}`);
+            const card = document.getElementById(`card-${item.id}`);
+            const res = document.getElementById(`res-${item.id}`);
+            card.classList.remove('border-slate-200', 'bg-slate-50/70', 'border-emerald-400', 'bg-emerald-50', 'border-rose-300', 'bg-rose-50');
+            res.classList.remove('hidden', 'text-emerald-800', 'text-rose-700');
+            if (sel.value === item.expected) {
+              pts += 1;
+              card.classList.add('border-emerald-400', 'bg-emerald-50');
+              res.classList.add('text-emerald-800');
+              res.textContent = `✓ Exact : ${item.expected}`;
+            } else {
+              card.classList.add('border-rose-300', 'bg-rose-50');
+              res.classList.add('text-rose-700');
+              res.textContent = `✗ Attendu : ${item.expected}`;
+              state.weakTopics.add(`Biomes / Liban : ${item.expected}`);
+            }
+          });
+          state.m3Checked = true;
+          state.m3Score = pts;
+          const fb = document.getElementById('feedback-m3');
+          fb.classList.remove('hidden');
+          fb.className = pts === 12 ? 'text-sm font-semibold text-emerald-700' : 'text-sm font-semibold text-amber-700';
+          fb.textContent = pts === 12
+            ? 'Bravo ! 12/12 — Profil climatique du Liban, Köppen et biomes parfaitement maîtrisés.'
+            : `Score : ${pts}/12. Corrigez les cartes en rouge ci-dessus.`;
+          if (pts === 12) showToast('Module 3 validé : 12/12 !', 'success');
+          updateDashboard();
+        } catch (err) { console.error(err); }
+      }
+
+      /* =====================================================================
+         6. MODULE 4 : VRAI / FAUX
+         ===================================================================== */
+      function renderModule4() {
+        const list = document.getElementById('m4-questions-list');
+        list.innerHTML = '';
+        M4_QUESTIONS.forEach((q, idx) => {
+          const userAns = state.m4Answers[q.id];
+          const answered = typeof userAns === 'boolean';
+          const ok = answered && userAns === q.answer;
+          const style = answered ? (ok ? 'border-emerald-300 bg-emerald-50/60' : 'border-rose-300 bg-rose-50/60') : 'border-slate-200 bg-white';
+
+          const div = document.createElement('div');
+          div.className = `rounded-xl border p-4 transition ${style}`;
+          div.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-md ${q.tag.includes('Annale') || q.tag.includes('Liban') ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-700'}">${q.tag}</span>
+                  <span class="text-xs text-slate-400 font-semibold">Q${idx + 1}</span>
+                </div>
+                <p class="text-sm font-semibold text-slate-900">${q.statement}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-qid="${q.id}" data-val="true"
+                  class="m4-btn px-4 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                    userAns === true ? (q.answer === true ? 'bg-emerald-700 text-white border-emerald-800' : 'bg-rose-600 text-white border-rose-700') : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                  }">VRAI</button>
+                <button type="button" data-qid="${q.id}" data-val="false"
+                  class="m4-btn px-4 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                    userAns === false ? (q.answer === false ? 'bg-emerald-700 text-white border-emerald-800' : 'bg-rose-600 text-white border-rose-700') : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                  }">FAUX</button>
+              </div>
+            </div>
+            ${answered ? `<div class="mt-3 pt-2.5 border-t ${ok ? 'border-emerald-200 text-emerald-900' : 'border-rose-200 text-rose-900'} text-xs sm:text-sm leading-relaxed"><strong>${ok ? '✓ Bonne réponse !' : '✗ Piège repéré !'}</strong> ${q.explanation}</div>` : ''}
+          `;
+          list.appendChild(div);
+        });
+
+        list.querySelectorAll('.m4-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const qid = btn.getAttribute('data-qid');
+            const val = btn.getAttribute('data-val') === 'true';
+            state.m4Answers[qid] = val;
+            const qObj = M4_QUESTIONS.find((x) => x.id === qid);
+            if (qObj && val !== qObj.answer) {
+              state.weakTopics.add(`Vrai/Faux : ${qObj.statement.slice(0, 65)}…`);
+            }
+            state.m4Score = M4_QUESTIONS.filter((x) => state.m4Answers[x.id] === x.answer).length;
+            renderModule4();
+            updateDashboard();
+          });
+        });
+      }
+
+      /* =====================================================================
+         7. MODULE 5 : QUESTIONS RÉDACTIONNELLES
+         ===================================================================== */
+      function renderModule5() {
+        const box = document.getElementById('m5-open-questions');
+        box.innerHTML = '';
+        M5_QUESTIONS.forEach((q) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-3';
+          card.innerHTML = `
+            <h4 class="text-sm sm:text-base font-bold text-slate-900">${q.title}</h4>
+            <textarea rows="3" placeholder="Rédigez votre réponse structurée ici..." class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-clim-500"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" data-open="${q.id}" class="m5-toggle px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer">
+                Afficher / Masquer le corrigé type
+              </button>
+              <span class="text-xs text-slate-500">Auto-évaluation : 1 pt par critère</span>
+            </div>
+            <div id="corr-${q.id}" class="hidden bg-white border border-clim-200 rounded-xl p-4 space-y-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-clim-700">Corrigé type Cnam TED001</span>
+                <p class="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">${q.modelAnswer}</p>
+              </div>
+              <div class="pt-2 border-t border-slate-100 space-y-2">
+                <p class="text-xs font-bold text-slate-800">Cochez les critères réussis dans votre réponse :</p>
+                ${q.criteria.map((c) => `
+                  <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+                    <input type="checkbox" data-crit="${c.id}" ${state.m5Checks[c.id] ? 'checked' : ''} class="m5-cb mt-0.5 rounded text-clim-700 focus:ring-clim-500" />
+                    <span>${c.text}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          box.appendChild(card);
+        });
+
+        box.querySelectorAll('.m5-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const el = document.getElementById(`corr-${btn.getAttribute('data-open')}`);
+            if (el) el.classList.toggle('hidden');
+          });
+        });
+
+        box.querySelectorAll('.m5-cb').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            state.m5Checks[cb.getAttribute('data-crit')] = cb.checked;
+            state.m5Score = Object.values(state.m5Checks).filter(Boolean).length;
+            updateDashboard();
+          });
+        });
+      }
+
+      /* =====================================================================
+         8. TABLEAU DE BORD & DIAGNOSTIC
+         ===================================================================== */
+      function updateDashboard() {
+        const m2 = state.m2aScore + state.m2bScore;
+        const total = state.m1Score + m2 + state.m3Score + state.m4Score + state.m5Score;
+        const max = 50;
+        const pct = Math.round((total / max) * 100);
+
+        document.getElementById('score-m1').textContent = `${state.m1Score} / 10 pts`;
+        document.getElementById('score-m2').textContent = `${m2} / 10 pts`;
+        document.getElementById('score-m3').textContent = `${state.m3Score} / 12 pts`;
+        document.getElementById('score-m4').textContent = `${state.m4Score} / 12 pts`;
+        document.getElementById('score-m5').textContent = `${state.m5Score} / 6 pts`;
+
+        document.getElementById('global-score-text').textContent = `${total} / ${max}`;
+        document.getElementById('global-percent-badge').textContent = `${pct}%`;
+        document.getElementById('global-progress-bar').style.width = `${pct}%`;
+
+        let done = 0;
+        if (state.m1Checked) done++;
+        if (state.m2aScore === 5 && state.m2bChecked) done++;
+        if (state.m3Checked) done++;
+        if (Object.keys(state.m4Answers).length === 12) done++;
+        if (state.m5Score > 0) done++;
+        document.getElementById('global-answered-text').textContent = `${done}/5 modules`;
+
+        const mods = [
+          { name: '1. Précipitations', s: state.m1Score, m: 10 },
+          { name: '2. Fronts/Pressions', s: m2, m: 10 },
+          { name: '3. Biomes & Liban', s: state.m3Score, m: 12 },
+          { name: '4. Vrai / Faux', s: state.m4Score, m: 12 },
+          { name: '5. Rédaction', s: state.m5Score, m: 6 }
+        ];
+        document.getElementById('bilan-module-cards').innerHTML = mods.map((x) => `
+          <div class="bg-slate-800 border border-slate-700 rounded-xl p-3.5">
+            <div class="text-xs font-semibold text-slate-300">${x.name}</div>
+            <div class="mt-1 text-lg font-extrabold text-white">${x.s} <span class="text-xs font-normal text-slate-400">/ ${x.m}</span></div>
+            <div class="mt-2 w-full h-1.5 bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full bg-clim-500 rounded-full transition-all duration-300" style="width: ${Math.round((x.s / x.m) * 100)}%"></div>
+            </div>
+          </div>
+        `).join('');
+
+        const badge = document.getElementById('bilan-level-badge');
+        document.getElementById('bilan-total-label').textContent = `${total} / ${max} points validés (${pct}%)`;
+        if (pct >= 85) {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-emerald-600 text-white';
+          badge.textContent = 'Prêt pour l\'examen (Excellente maîtrise)';
+        } else if (pct >= 60) {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-clim-600 text-white';
+          badge.textContent = 'Bonne progression — Consolidez vos points faibles';
+        } else if (total > 0) {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-amber-600 text-white';
+          badge.textContent = 'En apprentissage — Poursuivez l\'entraînement';
+        } else {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-slate-700 text-slate-200';
+          badge.textContent = 'En cours d\'évaluation';
+        }
+
+        const rec = document.getElementById('bilan-recommendations');
+        const arr = Array.from(state.weakTopics);
+        if (arr.length === 0 && total > 0) {
+          rec.innerHTML = '<li class="text-emerald-300 font-medium">Aucune erreur détectée pour le moment ! Vous maîtrisez très bien le Chapitre 4.</li>';
+        } else if (arr.length > 0) {
+          rec.innerHTML = arr.slice(0, 8).map((w) => `<li>${w}</li>`).join('');
+        } else {
+          rec.innerHTML = '<li>Complétez les modules ci-dessus pour générer automatiquement votre diagnostic personnalisé.</li>';
+        }
+      }
+
+      /* =====================================================================
+         9. RÉINITIALISATION & INITIALISATION
+         ===================================================================== */
+      function resetAll() {
+        state = {
+          m1StateChoices: {}, m1Checked: false, m1Score: 0,
+          m2aSelected: null, m2aMatches: {}, m2aScore: 0,
+          m2bChoices: {}, m2bChecked: false, m2bScore: 0,
+          m3Checked: false, m3Score: 0,
+          m4Answers: {}, m4Score: 0,
+          m5Checks: {}, m5Score: 0,
+          weakTopics: new Set()
+        };
+        m2aShuffled = shuffleArray(M2A_PAIRS);
+
+        Object.keys(M1B_ANSWERS).forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.value = '';
+            el.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-400', 'bg-rose-50', 'text-rose-800');
+          }
+        });
+        ['feedback-m1', 'm2a-feedback', 'feedback-m2b', 'feedback-m3'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
+
+        renderModule1States();
+        renderModule2A();
+        renderModule2B();
+        renderSelectCards('m3-lebanon-grid', M3A_LEBANON);
+        renderSelectCards('m3-biomes-grid', M3B_BIOMES);
+        renderModule4();
+        renderModule5();
+        updateDashboard();
+        showToast('Fiche du Chapitre 4 réinitialisée !', 'info');
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderModule1States();
+        renderModule2A();
+        renderModule2B();
+        renderSelectCards('m3-lebanon-grid', M3A_LEBANON);
+        renderSelectCards('m3-biomes-grid', M3B_BIOMES);
+        renderModule4();
+        renderModule5();
+        updateDashboard();
+
+        document.getElementById('btn-check-m1').addEventListener('click', checkModule1);
+        document.getElementById('btn-check-m2b').addEventListener('click', checkModule2B);
+        document.getElementById('btn-check-m3').addEventListener('click', checkModule3);
+        document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+        const modal = document.getElementById('reset-modal');
+        document.getElementById('btn-reset-request').addEventListener('click', () => { modal.classList.remove('hidden'); modal.classList.add('flex'); });
+        document.getElementById('btn-reset-cancel').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); });
+        document.getElementById('btn-reset-confirm').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); resetAll(); });
+      });
+    })();
+  </script>
+</body>
+</html>

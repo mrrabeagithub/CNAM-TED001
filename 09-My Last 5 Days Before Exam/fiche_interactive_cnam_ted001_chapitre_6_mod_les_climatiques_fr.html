@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cnam TED001 — Fiche Interactive Chapitre 6 : Modèles climatiques mondiaux</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            mod: {
+              50: '#f0f5fa',
+              100: '#dce7f4',
+              200: '#b8d0e8',
+              500: '#35679b',
+              600: '#26507d',
+              700: '#1d4065',
+              800: '#163250',
+              900: '#0f243b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      section { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== EN-TÊTE COLLANT & SUIVI DE SCORE ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-mod-800 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
+            CH6
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+              Cnam Liban — TED001 <span class="hidden sm:inline font-normal text-slate-500">| Chapitre 6</span>
+            </h1>
+            <p class="text-xs text-slate-500">Modèles Climatiques, SSP/RCP/CMIP7, Budget Carbone, CDR &amp; Eau au Liban</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="bg-mod-50 border border-mod-200 rounded-xl px-3 py-1.5 flex items-center gap-2">
+            <span class="text-xs font-medium text-mod-800">Score :</span>
+            <span id="global-score-text" class="text-sm font-extrabold text-mod-900">0 / 50</span>
+            <span id="global-percent-badge" class="text-xs font-bold px-2 py-0.5 rounded-lg bg-mod-700 text-white">0%</span>
+          </div>
+          <button id="btn-print" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
+            Imprimer / PDF
+          </button>
+          <button id="btn-reset-request" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition cursor-pointer">
+            Réinitialiser
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre de progression globale -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="global-progress-bar" class="h-full bg-gradient-to-r from-mod-600 to-teal-500 transition-all duration-500 rounded-full" style="width: 0%;"></div>
+        </div>
+        <span id="global-answered-text" class="text-xs font-medium text-slate-500 whitespace-nowrap">0/5 modules</span>
+      </div>
+
+      <!-- Navigation rapide -->
+      <nav class="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1 text-xs" aria-label="Modules Chapitre 6">
+        <a href="#module-1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-mod-100 hover:text-mod-800 font-medium text-slate-700 whitespace-nowrap transition">1. GCM &amp; Scénarios</a>
+        <a href="#module-2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-mod-100 hover:text-mod-800 font-medium text-slate-700 whitespace-nowrap transition">2. Budget &amp; CDR</a>
+        <a href="#module-3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-mod-100 hover:text-mod-800 font-medium text-slate-700 whitespace-nowrap transition">3. Action &amp; Eau (Liban)</a>
+        <a href="#module-4" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-mod-100 hover:text-mod-800 font-medium text-slate-700 whitespace-nowrap transition">4. Vrai / Faux</a>
+        <a href="#module-5" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-mod-100 hover:text-mod-800 font-medium text-slate-700 whitespace-nowrap transition">5. Rédaction</a>
+        <a href="#bilan-section" class="px-3 py-1.5 rounded-lg bg-mod-50 hover:bg-mod-100 font-semibold text-mod-800 whitespace-nowrap transition">Bilan Final</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== NOTIFICATIONS TOAST ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print" aria-live="polite"></div>
+
+  <!-- ==================== MODALE DE RÉINITIALISATION (SANS CONFIRM) ==================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6">
+      <h2 id="reset-modal-title" class="text-lg font-bold text-slate-900">Réinitialiser la fiche du Chapitre 6 ?</h2>
+      <p class="mt-2 text-sm text-slate-600">Toutes vos réponses, associations et votre score seront remis à zéro pour recommencer l'entraînement.</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="btn-reset-cancel" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition cursor-pointer">Annuler</button>
+        <button id="btn-reset-confirm" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl bg-rose-600 text-white hover:bg-rose-700 transition cursor-pointer">Oui, réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONTENU PRINCIPAL ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8 flex-1">
+
+    <!-- BANNIÈRE D'INTRODUCTION -->
+    <section class="bg-gradient-to-br from-mod-900 via-mod-800 to-teal-900 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full text-mod-100">
+            Préparation Examen — Cnam TED001 (Chapitre 6)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Fiche Interactive : Modèles Climatiques, Budget Carbone &amp; Adaptation
+          </h2>
+          <p class="text-sm sm:text-base text-mod-100/95 leading-relaxed">
+            Testez votre maîtrise des <strong>GCM</strong>, du croisement <strong>SSP--RCP &amp; CMIP7</strong>, des <strong>budgets carbone (avec simulateur interactif)</strong>, des <strong>3 technologies CDR</strong> (Boisement, BECCS, DAC), de la distinction <strong>Atténuation vs. Adaptation</strong> et des <strong>normes hydriques LIBNOR au Liban</strong>.
+          </p>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 shrink-0">
+          <p class="font-semibold text-white">Barème (50 points) :</p>
+          <p class="text-mod-100">• Module 1 : GCM, SSP/RCP &amp; CMIP7 (<strong>10 pts</strong>)</p>
+          <p class="text-mod-100">• Module 2 : Budget Carbone &amp; CDR (<strong>10 pts</strong>)</p>
+          <p class="text-mod-100">• Module 3 : Atténuation/Adapt. &amp; Eau Liban (<strong>12 pts</strong>)</p>
+          <p class="text-mod-100">• Module 4 : Vrai / Faux d'examen (<strong>12 pts</strong>)</p>
+          <p class="text-mod-100">• Module 5 : Questions rédigées (<strong>6 pts</strong>)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 1 : GCM, SSP, RCP & CMIP7                                       -->
+    <!-- ====================================================================== -->
+    <section id="module-1" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-mod-700">Module 1 • Modélisation &amp; Trajectoires</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Les 5 familles de SSP, GCM &amp; nouveaux scénarios CMIP7 (AR7)</h3>
+        </div>
+        <span id="score-m1" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 10 pts</span>
+      </div>
+
+      <!-- 1A : Appariement SSP1 à SSP5 (5 pts) -->
+      <div class="mt-4">
+        <p class="text-sm font-bold text-slate-900 mb-1">1A. Associez chaque trajectoire socio-économique (SSP) à sa description et à son niveau de défis (5 pts) :</p>
+        <p class="text-xs text-slate-500 mb-3">Cliquez sur un scénario à gauche, puis sur la description correspondante à droite.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div id="m1a-terms" class="space-y-2.5"></div>
+          <div id="m1a-defs" class="space-y-2.5"></div>
+        </div>
+        <div id="m1a-feedback" class="mt-3 text-sm font-medium hidden"></div>
+      </div>
+
+      <!-- 1B : Texte à trous GCM, RCP & CMIP7 (5 pts) -->
+      <div class="mt-6 pt-5 border-t border-slate-100">
+        <p class="text-sm font-bold text-slate-900 mb-3">1B. Complétez les notions essentielles sur les modèles GCM, les RCP et CMIP7 (5 pts) :</p>
+        <div class="space-y-3 text-sm leading-7 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <p>
+            <strong>1. Maillage GCM :</strong> Dans le modèle climatique français <strong>LMDZ</strong> (CNRS), le <em>cœur dynamique</em> calcule les vents et températures sur la sphère, tandis que les transferts verticaux (nuages, pluie, rayonnement) dans chaque colonne relèvent des
+            <select id="q1-1" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-mod-500">
+              <option value="">-- choisir --</option>
+              <option value="param">paramétrisations physiques</option>
+              <option value="ssp">scénarios SSP</option>
+              <option value="libnor">normes LIBNOR</option>
+            </select>.
+          </p>
+          <p>
+            <strong>2. Unité des RCP :</strong> Les trajectoires <strong>RCP</strong> (dimension physique) mesurent le <em>forçage radiatif additionnel</em> à l'horizon 2100 par rapport à l'ère préindustrielle en
+            <select id="q1-2" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-mod-500">
+              <option value="">-- choisir --</option>
+              <option value="wm2">Watts par mètre carré (W/m²)</option>
+              <option value="gtco2">Gigatonnes de CO₂</option>
+              <option value="mm">Millimètres de mercure (mm Hg)</option>
+            </select>.
+          </p>
+          <p>
+            <strong>3. Trajectoire actuelle :</strong> Selon le cours, les politiques climatiques actuellement en place orientent la planète vers un réchauffement d'ici 2100 de
+            <select id="q1-3" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-mod-500">
+              <option value="">-- choisir --</option>
+              <option value="2226">2,2 à 2,6 °C (par rapport à 1850–1900)</option>
+              <option value="05">0,5 °C seulement</option>
+              <option value="85">8,5 °C</option>
+            </select>.
+          </p>
+          <p>
+            <strong>4. CMIP7 (AR7) — VL vs. LN :</strong> Parmi les nouveaux scénarios visant 1,5 °C d'ici la fin du siècle, lequel implique un <strong>dépassement plus élevé</strong> suivi d'émissions négatives plus importantes ?
+            <select id="q1-4" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-mod-500">
+              <option value="">-- choisir --</option>
+              <option value="ln">LN (Low-to-Negative)</option>
+              <option value="vl">VL (Very Low)</option>
+              <option value="h">H (High)</option>
+            </select>.
+          </p>
+          <p>
+            <strong>5. Innovation technique CMIP7 :</strong> Pour mieux représenter les rétroactions du cycle du carbone, CMIP7 donne la priorité aux simulations
+            <select id="q1-5" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-mod-500">
+              <option value="">-- choisir --</option>
+              <option value="emissions">pilotées par les émissions de CO₂ (emissions-driven)</option>
+              <option value="meteo">météorologiques à 24 heures uniquement</option>
+              <option value="statiques">sans océans ni glaces de mer</option>
+            </select>.
+          </p>
+        </div>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button id="btn-check-m1b" type="button" class="px-5 py-2.5 rounded-xl bg-mod-700 hover:bg-mod-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+            Vérifier la partie 1B
+          </button>
+          <div id="feedback-m1b" class="text-sm font-medium hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 2 : BUDGET CARBONE, NET ZÉRO & TECHNOLOGIES CDR                 -->
+    <!-- ====================================================================== -->
+    <section id="module-2" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Module 2 • Limites Physiques &amp; Retrait du CO₂</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Budget carbone, Neutralité / Net Zéro &amp; Technologies CDR</h3>
+        </div>
+        <span id="score-m2" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 10 pts</span>
+      </div>
+
+      <!-- 2A : Quiz budget carbone & définitions (5 pts) -->
+      <div class="mt-5">
+        <p class="text-sm font-bold text-slate-900 mb-3">2A. Budget carbone, persistance et objectifs Net Zéro (5 pts) :</p>
+        <div id="m2a-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- 2B : Quiz comparatif des 3 technologies CDR (5 pts) -->
+      <div class="mt-6 pt-5 border-t border-slate-100">
+        <p class="text-sm font-bold text-slate-900 mb-3">2B. Identifiez la technologie CDR (Boisement, BECCS ou DAC) ou la caractéristique exacte (5 pts) :</p>
+        <div id="m2b-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <button id="btn-check-m2" type="button" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Vérifier le Module 2
+        </button>
+        <div id="feedback-m2" class="text-sm font-medium hidden"></div>
+      </div>
+
+      <!-- Simulateur libre d'épuisement du budget carbone -->
+      <div class="mt-6 pt-5 border-t border-slate-100">
+        <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h4 class="text-sm font-bold text-teal-300">Simulateur libre : Temps restant avant épuisement du budget carbone</h4>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300">Chiffres du cours (1 Gt = 1 milliard t)</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <div>
+              <label for="sim-budget" class="block text-xs text-slate-300 mb-1">Budget restant choisi (Gt CO₂)</label>
+              <select id="sim-budget" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <option value="170">170 Gt CO₂ (1,5 °C — prob. 50 %, diapo 18)</option>
+                <option value="310">310 Gt CO₂ (1,5 °C — Great Plains, diapo 17)</option>
+                <option value="400" selected>400 Gt CO₂ (1,5 °C — solde 2800−2400, diapo 17)</option>
+                <option value="1055">1 055 Gt CO₂ (2,0 °C — prob. 50 %, diapo 18)</option>
+              </select>
+            </div>
+            <div>
+              <label for="sim-rate" class="block text-xs text-slate-300 mb-1">Rythme mondial (Gt CO₂ / an)</label>
+              <input id="sim-rate" type="number" min="1" max="100" step="1" value="40" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+            <button id="btn-sim-budget" type="button" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-bold transition cursor-pointer">
+              Estimer l'échéance
+            </button>
+          </div>
+          <div id="sim-budget-result" class="mt-3 text-xs sm:text-sm text-teal-200 bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+            Avec un budget de <strong>400 Gt CO₂</strong> et des émissions constantes de <strong>40 Gt CO₂/an</strong>, le budget est épuisé en <strong>10,0 ans</strong> !
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 3 : ATTÉNUATION VS. ADAPTATION & EAU AU LIBAN (LIBNOR / ZAHLÉ)  -->
+    <!-- ====================================================================== -->
+    <section id="module-3" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-mod-700">Module 3 • Solutions &amp; Cas du Liban</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Atténuation vs. Adaptation &amp; Gestion de l'eau au Liban</h3>
+        </div>
+        <span id="score-m3" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 12 pts</span>
+      </div>
+
+      <!-- 3A : Tri Atténuation vs Adaptation (6 pts) -->
+      <div class="mt-5">
+        <p class="text-sm font-bold text-slate-900 mb-2">
+          3A. Classez chaque mesure en <span class="text-mod-700">Atténuation (« éviter l'ingérable »)</span> ou <span class="text-amber-700">Adaptation (« gérer l'inévitable »)</span> (6 pts) :
+        </p>
+        <div id="m3-actions-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- 3B : Gestion de l'eau au Liban, LIBNOR & Zahlé (6 pts) -->
+      <div class="mt-6 pt-5 border-t border-slate-100">
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 mb-4 text-xs sm:text-sm text-sky-950">
+          <strong>Contexte Liban (2022–2026) :</strong> 50 barrages, 289 sources, 62 lacs collinaires, 53 réservoirs, 3 000 km² irrigués — mais une ressource hydrique sous le seuil de pénurie (1 000 m³/hab/an) et de fortes pertes dans les réseaux.
+        </div>
+        <p class="text-sm font-bold text-slate-900 mb-3">3B. Répondez aux questions sur les indicateurs hydriques du Liban, les normes LIBNOR et la station de Zahlé (6 pts) :</p>
+        <div id="m3-water-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <button id="btn-check-m3" type="button" class="px-5 py-2.5 rounded-xl bg-mod-700 hover:bg-mod-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Vérifier le Module 3
+        </button>
+        <div id="feedback-m3" class="text-sm font-medium hidden"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 4 : VRAI / FAUX — PIÈGES D'EXAMEN                               -->
+    <!-- ====================================================================== -->
+    <section id="module-4" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-mod-700">Module 4 • Entraînement Examen</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Vrai ou Faux : Pièges classiques du Chapitre 6</h3>
+        </div>
+        <span id="score-m4" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 12 pts</span>
+      </div>
+
+      <p class="mt-4 text-sm text-slate-600">
+        Cliquez sur <strong>VRAI</strong> ou <strong>FAUX</strong>. Chaque réponse affiche immédiatement l'explication exacte du cours.
+      </p>
+
+      <div id="m4-questions-list" class="mt-5 space-y-3"></div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- MODULE 5 : QUESTIONS RÉDACTIONNELLES D'EXAMEN                          -->
+    <!-- ====================================================================== -->
+    <section id="module-5" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 scroll-mt-36">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-mod-700">Module 5 • Rédaction Type Examen</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Questions ouvertes à fort potentiel d'examen (auto-évaluation)</h3>
+        </div>
+        <span id="score-m5" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 6 pts</span>
+      </div>
+
+      <p class="mt-4 text-sm text-slate-600">
+        Rédigez votre réponse structurée, consultez le corrigé type Cnam TED001, puis cochez les critères validés.
+      </p>
+
+      <div id="m5-open-questions" class="mt-5 space-y-5"></div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- BILAN FINAL & DIAGNOSTIC                                               -->
+    <!-- ====================================================================== -->
+    <section id="bilan-section" class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md scroll-mt-36">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-700">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-400">Tableau de bord — Chapitre 6</span>
+          <h3 class="text-2xl font-extrabold mt-1">Bilan de maîtrise : Modèles Climatiques &amp; Action</h3>
+        </div>
+        <div class="text-left md:text-right">
+          <div id="bilan-level-badge" class="inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-slate-700 text-slate-200">
+            En cours d'évaluation
+          </div>
+          <p id="bilan-total-label" class="text-xs text-slate-400 mt-1">0 / 50 points validés (0%)</p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-5 gap-3" id="bilan-module-cards"></div>
+
+      <div class="mt-6 bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+        <h4 class="text-sm font-bold text-teal-300 mb-2">Notions prioritaires à revoir avant l'examen :</h4>
+        <ul id="bilan-recommendations" class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+          <li>Complétez les modules ci-dessus pour générer automatiquement votre diagnostic personnalisé.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center text-xs text-slate-400 py-6 border-t border-slate-200 bg-white no-print">
+    Cnam Liban — TED001 (Chapitre 6 : Modèles climatiques mondiaux) • Fiche interactive de révision en français
+  </footer>
+
+  <!-- ==================== SCRIPT INTERACTIF ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. DONNÉES PÉDAGOGIQUES (100% conformes au PDF Chapitre 6)
+         ===================================================================== */
+
+      // Module 1A : Les 5 familles de SSP (5 pts)
+      const M1A_PAIRS = [
+        { id: 's1', term: 'SSP1 — Développement durable', def: '« La voie verte » : sobriété, fortes politiques environnementales, baisse des inégalités. Défis faibles en atténuation et adaptation.' },
+        { id: 's2', term: 'SSP2 — Milieu de la route', def: 'Poursuite des tendances historiques actuelles, progrès lents et inégaux. Défis moyens partout.' },
+        { id: 's3', term: 'SSP3 — Rivalités régionales', def: 'Monde fragmenté, nationalisme et faible coopération internationale. Défis très forts en atténuation et en adaptation.' },
+        { id: 's4', term: 'SSP4 — Les inégalités', def: 'Un monde divisé entre une élite aisée et des populations très vulnérables. Défis forts pour l\'adaptation.' },
+        { id: 's5', term: 'SSP5 — Énergies fossiles', def: 'Croissance économique rapide alimentée par une consommation massive de fossiles. Défis très forts pour l\'atténuation.' }
+      ];
+
+      // Module 1B : GCM, RCP & CMIP7 (5 pts)
+      const M1B_ANSWERS = {
+        'q1-1': { expected: 'param', label: 'Modèle LMDZ : paramétrisations physiques (transferts verticaux)' },
+        'q1-2': { expected: 'wm2', label: 'Unité du forçage radiatif RCP : W/m²' },
+        'q1-3': { expected: '2226', label: 'Trajectoire politiques actuelles : 2,2 à 2,6 °C' },
+        'q1-4': { expected: 'ln', label: 'CMIP7 : LN (dépassement plus élevé) vs VL (dépassement limité)' },
+        'q1-5': { expected: 'emissions', label: 'Innovation CMIP7 : simulations pilotées par les émissions de CO₂' }
+      };
+
+      // Module 2A : Budget carbone & Net Zéro (5 pts)
+      const M2A_ITEMS = [
+        {
+          id: 'bc1',
+          clue: 'Budget carbone : Selon l\'estimation actualisée (diapo 18, prob. 50 %), combien reste-t-il pour 1,5 °C contre 2 °C ?',
+          expected: '170 Gt CO₂ pour 1,5 °C | 1 055 Gt CO₂ pour 2 °C',
+          options: [
+            '170 Gt CO₂ pour 1,5 °C | 1 055 Gt CO₂ pour 2 °C',
+            '2 800 Gt CO₂ pour 1,5 °C | 400 Gt CO₂ pour 2 °C',
+            '40 Gt CO₂ pour 1,5 °C | 80 Gt CO₂ pour 2 °C'
+          ]
+        },
+        {
+          id: 'bc2',
+          clue: 'Quelle est la relation physique entre la hausse de température globale et le cumul des émissions de CO₂ depuis 1850 ?',
+          expected: 'Quasi-linéaire (et persistante pendant des millénaires)',
+          options: [
+            'Quasi-linéaire (et persistante pendant des millénaires)',
+            'Nulle au-dessus de 300 ppm',
+            'Entièrement effacée en 5 ans dès qu\'on ralentit'
+          ]
+        },
+        {
+          id: 'bc3',
+          clue: 'Quelle est la différence clé entre simple « Neutralité carbone » et « Net Zéro » (référentiels ISO 14068-1, SBTi) ?',
+          expected: 'Net Zéro exige de réduire fortement d\'abord puis neutraliser le résiduel',
+          options: [
+            'Net Zéro exige de réduire fortement d\'abord puis neutraliser le résiduel',
+            'Net Zéro interdit toute réduction sur la chaîne de valeur',
+            'Ce sont deux synonymes absolus sans aucune nuance'
+          ]
+        },
+        {
+          id: 'bc4',
+          clue: 'Un pays émet 100 t de CO₂ et en retire durablement 120 t (solde = −20 t). Quel terme désigne cette situation ?',
+          expected: 'Carbone négatif (Net Négatif)',
+          options: [
+            'Carbone négatif (Net Négatif)',
+            'Dépassement climatique (Overshoot)',
+            'Forçage radiatif positif'
+          ]
+        },
+        {
+          id: 'bc5',
+          clue: 'Dès +1 °C (GIEC SR1.5), quel écosystème subit déjà des risques très élevés et irréversibles ?',
+          expected: 'Les récifs coralliens d\'eaux chaudes',
+          options: [
+            'Les récifs coralliens d\'eaux chaudes',
+            'Uniquement les cultures de blé tempérées',
+            'Aucun écosystème sur Terre'
+          ]
+        }
+      ];
+
+      // Module 2B : Technologies CDR (5 pts)
+      const M2B_ITEMS = [
+        {
+          id: 'cd1',
+          clue: 'Quelle est la méthode CDR la moins coûteuse (< 50 $/t CO₂), avec un potentiel de 1,1 à 3,3 Gt/an en 2050 (ex. Grande Muraille Verte) ?',
+          expected: 'Le boisement (Afforestation)',
+          options: ['Le boisement (Afforestation)', 'Le captage direct L-DAC', 'La BECCS industrielle']
+        },
+        {
+          id: 'cd2',
+          clue: 'Quelle technologie combine production d\'énergie renouvelable pilotable (biomasse) et stockage géologique permanent du CO₂ capté ?',
+          expected: 'BECCS / BECSC (Bioénergie avec captage et stockage)',
+          options: ['BECCS / BECSC (Bioénergie avec captage et stockage)', 'S-DAC', 'Boisement urbain']
+        },
+        {
+          id: 'cd3',
+          clue: 'Dans le captage direct dans l\'air (DAC), quelle température de régénération distingue L-DAC (liquide) et S-DAC (solide) ?',
+          expected: 'L-DAC ≈ 900 °C | S-DAC ≈ 100 °C',
+          options: ['L-DAC ≈ 900 °C | S-DAC ≈ 100 °C', 'L-DAC ≈ 20 °C | S-DAC ≈ 1 500 °C', 'Les deux fonctionnent à 0 °C']
+        },
+        {
+          id: 'cd4',
+          clue: 'Quel est l\'ordre de grandeur du coût commercial actuel du captage direct dans l\'air (DAC) ?',
+          expected: '200 $ à plus de 800 $ / tonne de CO₂',
+          options: ['200 $ à plus de 800 $ / tonne de CO₂', 'Moins de 10 $ / tonne de CO₂', 'Totalement gratuit']
+        },
+        {
+          id: 'cd5',
+          clue: 'Quelle est la limite majeure du boisement à grande échelle face au changement climatique ?',
+          expected: 'Concurrence foncière et risque de relargage (feux, sécheresses, dépérissement)',
+          options: [
+            'Concurrence foncière et risque de relargage (feux, sécheresses, dépérissement)',
+            'Les arbres ne réalisent pas la photosynthèse',
+            'Absence totale de CO₂ dans l\'air ambiant'
+          ]
+        }
+      ];
+
+      // Module 3A : Atténuation vs Adaptation (6 pts)
+      const M3A_ACTIONS = [
+        { id: 'ac1', label: 'Remplacer le charbon par des panneaux solaires et des éoliennes', answer: 'att', info: 'Agit sur les causes en réduisant les émissions de GES.' },
+        { id: 'ac2', label: 'Construire des digues côtières et des toitures blanches/végétalisées contre la chaleur', answer: 'ada', info: 'Protège les sociétés et infrastructures face aux aléas climatiques.' },
+        { id: 'ac3', label: 'Isoler les bâtiments, passer aux LED et aux transports en commun / vélo', answer: 'att', info: 'Réduit la consommation énergétique et l\'empreinte carbone.' },
+        { id: 'ac4', label: 'Cultiver des variétés agricoles résistantes à la sécheresse', answer: 'ada', info: 'Adapte la production alimentaire aux nouvelles conditions climatiques.' },
+        { id: 'ac5', label: 'Réduire les fuites de méthane et restaurer les puits de carbone (forêts, sols)', answer: 'att', info: 'Diminue la concentration atmosphérique de GES.' },
+        { id: 'ac6', label: 'Déployer des alertes canicule et une surveillance entomologique', answer: 'ada', info: 'Anticipe et gère les risques sanitaires liés au réchauffement.' }
+      ];
+
+      // Module 3B : Gestion de l'eau au Liban, LIBNOR & Zahlé (6 pts)
+      const M3B_WATER = [
+        {
+          id: 'wa1',
+          clue: 'Ressources renouvelables d\'eau douce par habitant au Liban (seuil de pénurie = 1 000 m³/hab/an) :',
+          expected: '780 m³ / habitant / an',
+          options: ['780 m³ / habitant / an', '2 500 m³ / habitant / an', '50 m³ / habitant / an']
+        },
+        {
+          id: 'wa2',
+          clue: 'Niveau de stress hydrique au Liban (ODD 6.4.2) et part d\'eau perdue dans les réseaux par fuites/inefficacités :',
+          expected: 'Stress ~59 % | Pertes réseau ~50 %',
+          options: ['Stress ~59 % | Pertes réseau ~50 %', 'Stress ~5 % | Pertes réseau ~2 %', 'Stress ~100 % | Pertes réseau 0 %']
+        },
+        {
+          id: 'wa3',
+          clue: 'Part des eaux usées libanaises actuellement traitées selon des normes sûres permettant la réutilisation :',
+          expected: 'Moins de 10 % (< 10 %)',
+          options: ['Moins de 10 % (< 10 %)', 'Environ 60 %', 'Environ 95 %']
+        },
+        {
+          id: 'wa4',
+          clue: 'Norme LIBNOR — Classe I (traitement tertiaire + désinfection UV/chimique) : quel usage est autorisé ?',
+          expected: 'Légumes consommés crus (sans contact direct) et parcs publics',
+          options: [
+            'Légumes consommés crus (sans contact direct) et parcs publics',
+            'Uniquement cultures industrielles interdites au public',
+            'Rejet direct sans traitement dans les rivières'
+          ]
+        },
+        {
+          id: 'wa5',
+          clue: 'Norme LIBNOR — Quelle classe correspond au traitement secondaire (boues activées, bioréacteurs) pour cultures cuites/transformées (blé, maïs, pommes de terre) ?',
+          expected: 'Classe II (qualité moyenne)',
+          options: ['Classe I', 'Classe II (qualité moyenne)', 'Classe III']
+        },
+        {
+          id: 'wa6',
+          clue: 'Station d\'épuration de Zahlé (Békaa) : quel niveau de traitement et quelle étape de désinfection finale sont utilisés ?',
+          expected: 'Traitement tertiaire avec filtration / désinfection par UV',
+          options: [
+            'Traitement tertiaire avec filtration / désinfection par UV',
+            'Décantation primaire simple sans aération',
+            'Aucun traitement avant rejet'
+          ]
+        }
+      ];
+
+      // Module 4 : 12 Vrai / Faux du Chapitre 6 (12 pts)
+      const M4_QUESTIONS = [
+        {
+          id: 'vf1', tag: 'Piège classique',
+          statement: 'Les climatologues font des prédictions exactes indiquant précisément quel temps il fera à une date future donnée.',
+          answer: false,
+          explanation: 'FAUX. Ils établissent des PROJECTIONS basées sur des scénarios plausibles, car le climat futur dépend de choix humains qui n\'ont pas encore été faits.'
+        },
+        {
+          id: 'vf2', tag: 'Annale / Cours',
+          statement: 'Dans le cadre CMIP6, les SSP décrivent les choix socio-économiques de société tandis que les RCP mesurent le forçage radiatif physique en W/m².',
+          answer: true,
+          explanation: 'VRAI. Le croisement SSP–RCP (ex. SSP1-2.6, SSP2-4.5, SSP5-8.5) relie choix humains et excédent d\'énergie piégé en 2100.'
+        },
+        {
+          id: 'vf3', tag: 'Cours Ch. 6',
+          statement: 'Le scénario SSP3 (« rivalités régionales ») présente des défis très forts à la fois pour l\'atténuation et pour l\'adaptation.',
+          answer: true,
+          explanation: 'VRAI. La fragmentation du monde et la faible coopération internationale freinent à la fois la baisse des GES et la capacité à s\'adapter.'
+        },
+        {
+          id: 'vf4', tag: 'Cours Ch. 6',
+          statement: 'Les nouveaux scénarios CMIP7 (AR7) conservent exactement les anciens noms du type SSPx-y.z et s\'arrêtent strictement en 2100.',
+          answer: false,
+          explanation: 'FAUX. CMIP7 introduit des étiquettes simples (H, HL, M, ML, L, VL, LN) et se prolonge de 2100 à 2150 (extensions jusqu\'en 2500).'
+        },
+        {
+          id: 'vf5', tag: 'Piège classique',
+          statement: 'Le budget carbone correspond au maximum d\'émissions de CO₂ autorisées sur une seule année.',
+          answer: false,
+          explanation: 'FAUX. C\'est une quantité CUMULÉE dans le temps (depuis 1850) ; chaque tonne émise consomme définitivement une part du budget.'
+        },
+        {
+          id: 'vf6', tag: 'Cours Ch. 6',
+          statement: 'Même si la température redescend après un dépassement climatique (overshoot), certains dommages comme les extinctions d\'espèces restent irréversibles.',
+          answer: true,
+          explanation: 'VRAI. C\'est tout le danger d\'un retard d\'action de 15 ans : dépasser temporairement 1,5 °C provoque des pertes irréversibles.'
+        },
+        {
+          id: 'vf7', tag: 'Cours Ch. 6',
+          statement: 'L\'agriculture, la forêt et les autres utilisations des terres (AFAUT) ainsi que la BECSC permettent de générer des émissions négatives.',
+          answer: true,
+          explanation: 'VRAI. Presque tous les scénarios compatibles avec +1,5 °C recourent à ces méthodes de retrait du CO₂ (CDR).'
+        },
+        {
+          id: 'vf8', tag: 'Piège technique',
+          statement: 'Dans le captage direct dans l\'air (DAC), le procédé à adsorbant solide (S-DAC) nécessite 900 °C pour être régénéré.',
+          answer: false,
+          explanation: 'FAUX. S-DAC (solide) est régénéré vers ~100 °C ; c\'est le solvant liquide L-DAC qui exige environ 900 °C.'
+        },
+        {
+          id: 'vf9', tag: 'Cours Ch. 6',
+          statement: 'Le captage classique sur une cheminée industrielle et le CDR (Carbon Dioxide Removal) désignent exactement la même chose.',
+          answer: false,
+          explanation: 'FAUX. Le captage traditionnel intercepte le CO₂ à la source ; le CDR extrait le CO₂ déjà présent dans l\'atmosphère ambiante (~0,04 %).'
+        },
+        {
+          id: 'vf10', tag: 'Piège classique',
+          statement: 'L\'atténuation vise à « gérer l\'inévitable » et l\'adaptation vise à « éviter l\'ingérable ».',
+          answer: false,
+          explanation: 'FAUX. C\'est l\'inverse ! Atténuation = éviter l\'ingérable (agir sur les causes/GES) ; Adaptation = gérer l\'inévitable (réduire la vulnérabilité aux impacts).'
+        },
+        {
+          id: 'vf11', tag: 'Liban (Ch. 6)',
+          statement: 'Au Liban, 38 % des prélèvements totaux d\'eau douce vont à l\'agriculture irriguée, dont 60 % proviennent des eaux souterraines.',
+          answer: true,
+          explanation: 'VRAI. Ces deux chiffres exacts proviennent des données FAO / Stratégie nationale de l\'eau du Liban 2024–2035.'
+        },
+        {
+          id: 'vf12', tag: 'Liban (Ch. 6)',
+          statement: 'Selon la norme libanaise LIBNOR, l\'eau de Classe III (décantation primaire) est sûre pour irriguer les légumes consommés crus.',
+          answer: false,
+          explanation: 'FAUX. La Classe III sert uniquement aux cultures industrielles, énergétiques ou ornementales (sans accès public). Les légumes crus exigent la Classe I (traitement tertiaire + désinfection).'
+        }
+      ];
+
+      // Module 5 : 3 Questions rédactionnelles d'examen (6 pts)
+      const M5_QUESTIONS = [
+        {
+          id: 'open1',
+          title: 'Question 1 : Pourquoi les climatologues parlent-ils de « projections » plutôt que de « prédictions » ? Expliquez l\'articulation SSP--RCP (CMIP6) et citez une nouveauté de CMIP7.',
+          modelAnswer: 'Le climat futur dépend des choix politiques, démographiques, économiques et technologiques que l\'humanité n\'a pas encore faits ; on ne peut donc pas prédire une date exacte, mais établir des projections selon des scénarios plausibles. Dans CMIP6, on croise deux dimensions : les SSP (5 trajectoires socio-économiques répondant à « quels choix de société ? » — de SSP1 durable à SSP5 fossile) et les RCP (forçage radiatif physique additionnel en W/m² à l\'horizon 2100, de 1,9 à 8,5 W/m²). Exemples : SSP1-2.6, SSP2-4.5, SSP5-8.5. CMIP7 (AR7) simplifie la nomenclature (H, HL, M, ML, L, VL, LN), privilégie les simulations pilotées par les émissions de CO₂ (emissions-driven) et prolonge les scénarios jusqu\'en 2150/2500.',
+          criteria: [
+            { id: 'o1c1', text: 'J\'ai justifié la différence projection vs prédiction et distingué SSP (société) et RCP (forçage radiatif en W/m²).' },
+            { id: 'o1c2', text: 'J\'ai cité un croisement SSP-RCP (ex. SSP1-2.6 / SSP5-8.5) et au moins une innovation de CMIP7 (noms H..LN, emissions-driven, post-2100).' }
+          ]
+        },
+        {
+          id: 'open2',
+          title: 'Question 2 : Comparez les 3 méthodes d\'élimination du CO₂ (CDR : Boisement, BECCS, DAC) en termes de mécanisme, coûts/avantages et limites majeures. Pourquoi éviter le dépassement (overshoot) ?',
+          modelAnswer: 'Le CDR extrait le CO₂ déjà présent dans l\'atmosphère : (1) Le boisement (afforestation) repose sur la photosynthèse de nouvelles forêts (peu cher, < 50 $/t, potentiel 1,1 à 3,3 Gt/an en 2050, ex. Grande Muraille Verte), mais concurrence les terres et reste vulnérable aux feux et sécheresses (non-permanence). (2) La BECCS associe biomasse, production d\'énergie renouvelable et stockage géologique du CO₂ ; elle offre un retrait durable mais exige vastes surfaces, eau et bilan cycle de vie strict. (3) Le DAC aspire directement l\'air ambiant (~0,04 % CO₂) via solvant liquide (L-DAC, ~900 °C) ou adsorbant solide (S-DAC, ~100 °C) : indépendant des terres agricoles mais très énergivore et coûteux (200 à > 800 $/t). Éviter l\'overshoot (dépassement temporaire de 1,5 °C) est crucial car il entraîne une forte dépendance aux CDR et des pertes irréversibles (extinctions, écosystèmes).',
+          criteria: [
+            { id: 'o2c1', text: 'J\'ai comparé mécanisme, atout et limite principale des 3 méthodes CDR (Boisement, BECCS, DAC avec L/S-DAC ou coûts).' },
+            { id: 'o2c2', text: 'J\'ai expliqué le danger de l\'overshoot (irréversibilité de certains impacts même si la température redescend).' }
+          ]
+        },
+        {
+          id: 'open3',
+          title: 'Question 3 (Spécial Liban) : Distinguez Atténuation et Adaptation avec des exemples. Expliquez comment la réutilisation des eaux usées traitées (normes LIBNOR et station de Zahlé) aide le Liban à s\'adapter au stress hydrique.',
+          modelAnswer: 'L\'atténuation (« éviter l\'ingérable ») agit sur les causes en réduisant les émissions de GES ou en renforçant les puits de carbone (énergies renouvelables, isolation, transports électriques, taxe carbone). L\'adaptation (« gérer l\'inévitable ») réduit la vulnérabilité des sociétés aux impacts déjà présents ou futurs sans augmenter les GES (digues, toitures blanches, cultures résistantes à la sécheresse, gestion de l\'eau). Au Liban, l\'eau renouvelable tombe à 780 m³/hab/an (< 1 000 m³), le stress hydrique atteint ~59 %, les pertes réseau ~50 % et moins de 10 % des eaux usées sont traitées pour réutilisation. Traiter et réutiliser ces eaux (ex. station tertiaire à UV de Zahlé dans la Békaa) réduit la pression sur les nappes (60 % de l\'irrigation) et protège la santé grâce aux 3 classes LIBNOR : Classe I (tertiaire/UV → légumes crus, parcs publics), Classe II (secondaire → cultures cuites/fourrages) et Classe III (primaire → cultures industrielles/ornementales).',
+          criteria: [
+            { id: 'o3c1', text: 'J\'ai clairement opposé Atténuation (causes/GES) et Adaptation (effets/vulnérabilité) avec des exemples concrets.' },
+            { id: 'o3c2', text: 'J\'ai intégré des chiffres du Liban (780 m³, ~59 %, <10 %, ~50 %), la station de Zahlé (tertiaire/UV) et les 3 classes LIBNOR.' }
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         2. ÉTAT GLOBAL
+         ===================================================================== */
+      let state = {
+        m1aSelected: null, m1aMatches: {}, m1aScore: 0,
+        m1bChecked: false, m1bScore: 0,
+        m2Checked: false, m2Score: 0,
+        m3ActionChoices: {}, m3Checked: false, m3Score: 0,
+        m4Answers: {}, m4Score: 0,
+        m5Checks: {}, m5Score: 0,
+        weakTopics: new Set()
+      };
+
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function showToast(msg, type = 'info') {
+        try {
+          const c = document.getElementById('toast-container');
+          const styles = {
+            success: 'bg-teal-800 text-white border-teal-700',
+            error: 'bg-rose-700 text-white border-rose-600',
+            info: 'bg-slate-800 text-white border-slate-700'
+          };
+          const el = document.createElement('div');
+          el.className = `px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-opacity duration-300 ${styles[type] || styles.info}`;
+          el.textContent = msg;
+          c.appendChild(el);
+          setTimeout(() => {
+            el.style.opacity = '0';
+            setTimeout(() => el.remove(), 300);
+          }, 2600);
+        } catch (e) { console.error(e); }
+      }
+
+      /* =====================================================================
+         3. MODULE 1 : SSP (APPARIEMENT) & GCM/RCP/CMIP7
+         ===================================================================== */
+      let m1aShuffled = shuffleArray(M1A_PAIRS);
+
+      function renderModule1A() {
+        const termsEl = document.getElementById('m1a-terms');
+        const defsEl = document.getElementById('m1a-defs');
+        termsEl.innerHTML = '';
+        defsEl.innerHTML = '';
+
+        M1A_PAIRS.forEach((p) => {
+          const matched = Boolean(state.m1aMatches[p.id]);
+          const isSel = state.m1aSelected === p.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = matched;
+          btn.className = `w-full text-left p-3.5 rounded-xl border text-sm font-bold transition cursor-pointer ${
+            matched
+              ? 'bg-teal-50 border-teal-400 text-teal-900 cursor-default'
+              : isSel
+                ? 'bg-mod-700 border-mod-800 text-white shadow-md ring-2 ring-mod-300'
+                : 'bg-white border-slate-200 text-slate-800 hover:border-mod-400 hover:bg-mod-50/40'
+          }`;
+          btn.innerHTML = `<div class="flex items-center justify-between gap-2"><span>${p.term}</span>${matched ? '<span class="text-xs px-2 py-0.5 rounded-full bg-teal-700 text-white">✓</span>' : ''}</div>`;
+          btn.addEventListener('click', () => {
+            state.m1aSelected = p.id;
+            renderModule1A();
+          });
+          termsEl.appendChild(btn);
+        });
+
+        m1aShuffled.forEach((p) => {
+          const matched = Boolean(state.m1aMatches[p.id]);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = matched;
+          btn.className = `w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm leading-snug transition cursor-pointer ${
+            matched
+              ? 'bg-teal-50 border-teal-400 text-teal-900 cursor-default'
+              : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-mod-500 hover:bg-white'
+          }`;
+          btn.innerHTML = `<div>${p.def}</div>${matched ? `<div class="mt-1.5 text-xs font-bold text-teal-800">→ ${p.term}</div>` : ''}`;
+          btn.addEventListener('click', () => {
+            const fb = document.getElementById('m1a-feedback');
+            if (!state.m1aSelected) {
+              showToast('Sélectionnez d\'abord un scénario SSP dans la colonne de gauche.', 'info');
+              return;
+            }
+            if (state.m1aSelected === p.id) {
+              state.m1aMatches[p.id] = true;
+              state.m1aSelected = null;
+              state.m1aScore = Object.keys(state.m1aMatches).length;
+              fb.classList.remove('hidden');
+              fb.className = 'mt-3 text-sm font-semibold text-teal-700';
+              fb.textContent = `✓ Exact ! « ${p.term} » est correctement associé.`;
+              renderModule1A();
+              updateDashboard();
+            } else {
+              const wrong = M1A_PAIRS.find((x) => x.id === state.m1aSelected);
+              fb.classList.remove('hidden');
+              fb.className = 'mt-3 text-sm font-semibold text-rose-700';
+              fb.textContent = `✗ Définition incorrecte pour « ${wrong.term} ». Réessayez !`;
+              state.weakTopics.add(`Familles de scénarios : ${wrong.term}`);
+              showToast('Association incorrecte — réessayez !', 'error');
+              updateDashboard();
+            }
+          });
+          defsEl.appendChild(btn);
+        });
+      }
+
+      function checkModule1B() {
+        try {
+          let pts = 0;
+          Object.entries(M1B_ANSWERS).forEach(([id, obj]) => {
+            const sel = document.getElementById(id);
+            sel.classList.remove('border-teal-500', 'bg-teal-50', 'text-teal-900', 'border-rose-400', 'bg-rose-50', 'text-rose-800');
+            if (sel.value === obj.expected) {
+              pts += 1;
+              sel.classList.add('border-teal-500', 'bg-teal-50', 'text-teal-900');
+            } else {
+              sel.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-800');
+              state.weakTopics.add(obj.label);
+            }
+          });
+          state.m1bChecked = true;
+          state.m1bScore = pts;
+          const fb = document.getElementById('feedback-m1b');
+          fb.classList.remove('hidden');
+          fb.className = pts === 5 ? 'text-sm font-semibold text-teal-700' : 'text-sm font-semibold text-amber-700';
+          fb.textContent = pts === 5
+            ? 'Parfait ! 5/5 sur les modèles GCM, RCP et CMIP7.'
+            : `Score partie 1B : ${pts}/5. Corrigez les champs en rouge.`;
+          if (pts === 5) showToast('Partie 1B validée : 5/5 !', 'success');
+          updateDashboard();
+        } catch (err) { console.error(err); }
+      }
+
+      /* =====================================================================
+         4. MODULE 2 : BUDGET CARBONE, CDR & SIMULATEUR
+         ===================================================================== */
+      function renderSelectCards(containerId, items, ringClass) {
+        const grid = document.getElementById(containerId);
+        grid.innerHTML = '';
+        items.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.id = `card-${item.id}`;
+          card.className = 'rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2 transition';
+          const select = document.createElement('select');
+          select.id = `sel-${item.id}`;
+          select.className = `w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 ${ringClass}`;
+          const defOpt = document.createElement('option');
+          defOpt.value = '';
+          defOpt.textContent = '-- Choisir la bonne réponse --';
+          select.appendChild(defOpt);
+          item.options.forEach((optText) => {
+            const opt = document.createElement('option');
+            opt.value = optText;
+            opt.textContent = optText;
+            select.appendChild(opt);
+          });
+
+          const p = document.createElement('p');
+          p.className = 'text-xs sm:text-sm font-medium text-slate-800 leading-snug';
+          const strong = document.createElement('strong');
+          strong.textContent = `${idx + 1}. `;
+          p.appendChild(strong);
+          p.appendChild(document.createTextNode(item.clue));
+
+          const res = document.createElement('p');
+          res.id = `res-${item.id}`;
+          res.className = 'hidden text-xs font-semibold';
+
+          card.appendChild(p);
+          card.appendChild(select);
+          card.appendChild(res);
+          grid.appendChild(card);
+        });
+      }
+
+      function checkModule2() {
+        try {
+          let pts = 0;
+          [...M2A_ITEMS, ...M2B_ITEMS].forEach((item) => {
+            const sel = document.getElementById(`sel-${item.id}`);
+            const card = document.getElementById(`card-${item.id}`);
+            const res = document.getElementById(`res-${item.id}`);
+            card.classList.remove('border-slate-200', 'bg-slate-50/70', 'border-teal-400', 'bg-teal-50', 'border-rose-300', 'bg-rose-50');
+            res.classList.remove('hidden', 'text-teal-800', 'text-rose-700');
+            if (sel.value === item.expected) {
+              pts += 1;
+              card.classList.add('border-teal-400', 'bg-teal-50');
+              res.classList.add('text-teal-800');
+              res.textContent = `✓ Exact : ${item.expected}`;
+            } else {
+              card.classList.add('border-rose-300', 'bg-rose-50');
+              res.classList.add('text-rose-700');
+              res.textContent = `✗ Attendu : ${item.expected}`;
+              state.weakTopics.add(`Budget carbone / CDR : ${item.expected}`);
+            }
+          });
+          state.m2Checked = true;
+          state.m2Score = pts;
+          const fb = document.getElementById('feedback-m2');
+          fb.classList.remove('hidden');
+          fb.className = pts === 10 ? 'text-sm font-semibold text-teal-700' : 'text-sm font-semibold text-amber-700';
+          fb.textContent = pts === 10
+            ? 'Bravo ! 10/10 — Budget carbone, Net Zéro et technologies CDR maîtrisés.'
+            : `Score : ${pts}/10. Consultez les corrections en rouge ci-dessus.`;
+          if (pts === 10) showToast('Module 2 validé : 10/10 !', 'success');
+          updateDashboard();
+        } catch (err) { console.error(err); }
+      }
+
+      function runBudgetSimulator() {
+        try {
+          const budget = parseFloat(document.getElementById('sim-budget').value);
+          const rate = parseFloat(document.getElementById('sim-rate').value);
+          const out = document.getElementById('sim-budget-result');
+          if (Number.isNaN(budget) || Number.isNaN(rate) || rate <= 0) {
+            out.textContent = 'Veuillez saisir un rythme annuel d\'émissions strictement positif (ex. 40 Gt CO₂/an).';
+            return;
+          }
+          const years = budget / rate;
+          let urgency = 'marges très serrées — transformation immédiate requise !';
+          if (years <= 5) urgency = 'alerte critique : épuisement quasi immédiat !';
+          else if (years >= 20) urgency = 'délai plus large mais nécessite tout de même une baisse continue jusqu\'au Net Zéro.';
+          out.innerHTML = `Avec un budget restant de <strong>${budget.toLocaleString('fr-FR')} Gt CO₂</strong> et un rythme constant de <strong>${rate} Gt CO₂/an</strong>, le budget serait entièrement épuisé en <strong>${years.toFixed(1).replace('.', ',')} ans</strong> (${urgency})`;
+        } catch (err) { console.error(err); }
+      }
+
+      /* =====================================================================
+         5. MODULE 3 : ATTÉNUATION VS ADAPTATION & EAU AU LIBAN
+         ===================================================================== */
+      function renderModule3Actions() {
+        const grid = document.getElementById('m3-actions-grid');
+        grid.innerHTML = '';
+        M3A_ACTIONS.forEach((item) => {
+          const ch = state.m3ActionChoices[item.id];
+          const checked = state.m3Checked;
+          const ok = checked && ch === item.answer;
+          const bad = checked && ch !== item.answer;
+
+          const card = document.createElement('div');
+          card.className = `rounded-xl border p-3.5 transition ${ok ? 'border-teal-400 bg-teal-50' : bad ? 'border-rose-300 bg-rose-50' : 'border-slate-200 bg-slate-50/70'}`;
+          card.innerHTML = `
+            <p class="text-xs sm:text-sm font-semibold text-slate-900 mb-2.5">${item.label}</p>
+            <div class="flex gap-2">
+              <button type="button" data-id="${item.id}" data-val="att"
+                class="m3-act-btn flex-1 py-2 px-2 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                  ch === 'att' ? 'bg-mod-700 text-white border-mod-800' : 'bg-white text-slate-700 border-slate-300 hover:bg-mod-50'
+                }">Atténuation</button>
+              <button type="button" data-id="${item.id}" data-val="ada"
+                class="m3-act-btn flex-1 py-2 px-2 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                  ch === 'ada' ? 'bg-amber-600 text-white border-amber-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-amber-50'
+                }">Adaptation</button>
+            </div>
+            ${checked ? `<p class="mt-2 text-xs font-medium ${ok ? 'text-teal-800' : 'text-rose-700'}">${ok ? '✓ Exact :' : `✗ Attendu : ${item.answer === 'att' ? 'Atténuation' : 'Adaptation'} —`} ${item.info}</p>` : ''}
+          `;
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll('.m3-act-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.m3ActionChoices[btn.getAttribute('data-id')] = btn.getAttribute('data-val');
+            state.m3Checked = false;
+            renderModule3Actions();
+          });
+        });
+      }
+
+      function checkModule3() {
+        try {
+          let pts = 0;
+          let actErr = false;
+          M3A_ACTIONS.forEach((it) => {
+            if (state.m3ActionChoices[it.id] === it.answer) pts += 1;
+            else actErr = true;
+          });
+          if (actErr) state.weakTopics.add('Distinction Atténuation (causes/GES) vs. Adaptation (effets/vulnérabilité)');
+
+          M3B_WATER.forEach((item) => {
+            const sel = document.getElementById(`sel-${item.id}`);
+            const card = document.getElementById(`card-${item.id}`);
+            const res = document.getElementById(`res-${item.id}`);
+            card.classList.remove('border-slate-200', 'bg-slate-50/70', 'border-teal-400', 'bg-teal-50', 'border-rose-300', 'bg-rose-50');
+            res.classList.remove('hidden', 'text-teal-800', 'text-rose-700');
+            if (sel.value === item.expected) {
+              pts += 1;
+              card.classList.add('border-teal-400', 'bg-teal-50');
+              res.classList.add('text-teal-800');
+              res.textContent = `✓ Exact : ${item.expected}`;
+            } else {
+              card.classList.add('border-rose-300', 'bg-rose-50');
+              res.classList.add('text-rose-700');
+              res.textContent = `✗ Attendu : ${item.expected}`;
+              state.weakTopics.add(`Eau au Liban / LIBNOR : ${item.expected}`);
+            }
+          });
+
+          state.m3Checked = true;
+          state.m3Score = pts;
+          renderModule3Actions();
+          const fb = document.getElementById('feedback-m3');
+          fb.classList.remove('hidden');
+          fb.className = pts === 12 ? 'text-sm font-semibold text-teal-700' : 'text-sm font-semibold text-amber-700';
+          fb.textContent = pts === 12
+            ? 'Excellent ! 12/12 — Atténuation/Adaptation et gestion de l\'eau au Liban maîtrisées.'
+            : `Score : ${pts}/12. Vérifiez les corrections en rouge ci-dessus.`;
+          if (pts === 12) showToast('Module 3 validé : 12/12 !', 'success');
+          updateDashboard();
+        } catch (err) { console.error(err); }
+      }
+
+      /* =====================================================================
+         6. MODULE 4 : VRAI / FAUX
+         ===================================================================== */
+      function renderModule4() {
+        const list = document.getElementById('m4-questions-list');
+        list.innerHTML = '';
+        M4_QUESTIONS.forEach((q, idx) => {
+          const userAns = state.m4Answers[q.id];
+          const answered = typeof userAns === 'boolean';
+          const ok = answered && userAns === q.answer;
+          const style = answered ? (ok ? 'border-teal-300 bg-teal-50/60' : 'border-rose-300 bg-rose-50/60') : 'border-slate-200 bg-white';
+
+          const div = document.createElement('div');
+          div.className = `rounded-xl border p-4 transition ${style}`;
+          div.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-md ${q.tag.includes('Piège') || q.tag.includes('Liban') ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-700'}">${q.tag}</span>
+                  <span class="text-xs text-slate-400 font-semibold">Q${idx + 1}</span>
+                </div>
+                <p class="text-sm font-semibold text-slate-900">${q.statement}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-qid="${q.id}" data-val="true"
+                  class="m4-btn px-4 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                    userAns === true ? (q.answer === true ? 'bg-teal-700 text-white border-teal-800' : 'bg-rose-600 text-white border-rose-700') : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                  }">VRAI</button>
+                <button type="button" data-qid="${q.id}" data-val="false"
+                  class="m4-btn px-4 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                    userAns === false ? (q.answer === false ? 'bg-teal-700 text-white border-teal-800' : 'bg-rose-600 text-white border-rose-700') : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                  }">FAUX</button>
+              </div>
+            </div>
+            ${answered ? `<div class="mt-3 pt-2.5 border-t ${ok ? 'border-teal-200 text-teal-900' : 'border-rose-200 text-rose-900'} text-xs sm:text-sm leading-relaxed"><strong>${ok ? '✓ Bonne réponse !' : '✗ Piège repéré !'}</strong> ${q.explanation}</div>` : ''}
+          `;
+          list.appendChild(div);
+        });
+
+        list.querySelectorAll('.m4-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const qid = btn.getAttribute('data-qid');
+            const val = btn.getAttribute('data-val') === 'true';
+            state.m4Answers[qid] = val;
+            const qObj = M4_QUESTIONS.find((x) => x.id === qid);
+            if (qObj && val !== qObj.answer) {
+              state.weakTopics.add(`Vrai/Faux : ${qObj.statement.slice(0, 65)}…`);
+            }
+            state.m4Score = M4_QUESTIONS.filter((x) => state.m4Answers[x.id] === x.answer).length;
+            renderModule4();
+            updateDashboard();
+          });
+        });
+      }
+
+      /* =====================================================================
+         7. MODULE 5 : QUESTIONS RÉDACTIONNELLES
+         ===================================================================== */
+      function renderModule5() {
+        const box = document.getElementById('m5-open-questions');
+        box.innerHTML = '';
+        M5_QUESTIONS.forEach((q) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-3';
+          card.innerHTML = `
+            <h4 class="text-sm sm:text-base font-bold text-slate-900">${q.title}</h4>
+            <textarea rows="3" placeholder="Rédigez votre réponse structurée ici..." class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-mod-500"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" data-open="${q.id}" class="m5-toggle px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer">
+                Afficher / Masquer le corrigé type
+              </button>
+              <span class="text-xs text-slate-500">Auto-évaluation : 1 pt par critère</span>
+            </div>
+            <div id="corr-${q.id}" class="hidden bg-white border border-mod-200 rounded-xl p-4 space-y-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-mod-700">Corrigé type Cnam TED001</span>
+                <p class="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">${q.modelAnswer}</p>
+              </div>
+              <div class="pt-2 border-t border-slate-100 space-y-2">
+                <p class="text-xs font-bold text-slate-800">Cochez les critères réussis dans votre réponse :</p>
+                ${q.criteria.map((c) => `
+                  <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+                    <input type="checkbox" data-crit="${c.id}" ${state.m5Checks[c.id] ? 'checked' : ''} class="m5-cb mt-0.5 rounded text-mod-700 focus:ring-mod-500" />
+                    <span>${c.text}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          box.appendChild(card);
+        });
+
+        box.querySelectorAll('.m5-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const el = document.getElementById(`corr-${btn.getAttribute('data-open')}`);
+            if (el) el.classList.toggle('hidden');
+          });
+        });
+
+        box.querySelectorAll('.m5-cb').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            state.m5Checks[cb.getAttribute('data-crit')] = cb.checked;
+            state.m5Score = Object.values(state.m5Checks).filter(Boolean).length;
+            updateDashboard();
+          });
+        });
+      }
+
+      /* =====================================================================
+         8. TABLEAU DE BORD & DIAGNOSTIC
+         ===================================================================== */
+      function updateDashboard() {
+        const m1 = state.m1aScore + state.m1bScore;
+        const total = m1 + state.m2Score + state.m3Score + state.m4Score + state.m5Score;
+        const max = 50;
+        const pct = Math.round((total / max) * 100);
+
+        document.getElementById('score-m1').textContent = `${m1} / 10 pts`;
+        document.getElementById('score-m2').textContent = `${state.m2Score} / 10 pts`;
+        document.getElementById('score-m3').textContent = `${state.m3Score} / 12 pts`;
+        document.getElementById('score-m4').textContent = `${state.m4Score} / 12 pts`;
+        document.getElementById('score-m5').textContent = `${state.m5Score} / 6 pts`;
+
+        document.getElementById('global-score-text').textContent = `${total} / ${max}`;
+        document.getElementById('global-percent-badge').textContent = `${pct}%`;
+        document.getElementById('global-progress-bar').style.width = `${pct}%`;
+
+        let done = 0;
+        if (state.m1aScore === 5 && state.m1bChecked) done++;
+        if (state.m2Checked) done++;
+        if (state.m3Checked) done++;
+        if (Object.keys(state.m4Answers).length === 12) done++;
+        if (state.m5Score > 0) done++;
+        document.getElementById('global-answered-text').textContent = `${done}/5 modules`;
+
+        const mods = [
+          { name: '1. GCM & Scénarios', s: m1, m: 10 },
+          { name: '2. Budget & CDR', s: state.m2Score, m: 10 },
+          { name: '3. Action & Eau', s: state.m3Score, m: 12 },
+          { name: '4. Vrai / Faux', s: state.m4Score, m: 12 },
+          { name: '5. Rédaction', s: state.m5Score, m: 6 }
+        ];
+        document.getElementById('bilan-module-cards').innerHTML = mods.map((x) => `
+          <div class="bg-slate-800 border border-slate-700 rounded-xl p-3.5">
+            <div class="text-xs font-semibold text-slate-300">${x.name}</div>
+            <div class="mt-1 text-lg font-extrabold text-white">${x.s} <span class="text-xs font-normal text-slate-400">/ ${x.m}</span></div>
+            <div class="mt-2 w-full h-1.5 bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full bg-teal-500 rounded-full transition-all duration-300" style="width: ${Math.round((x.s / x.m) * 100)}%"></div>
+            </div>
+          </div>
+        `).join('');
+
+        const badge = document.getElementById('bilan-level-badge');
+        document.getElementById('bilan-total-label').textContent = `${total} / ${max} points validés (${pct}%)`;
+        if (pct >= 85) {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-teal-600 text-white';
+          badge.textContent = 'Prêt pour l\'examen (Excellente maîtrise)';
+        } else if (pct >= 60) {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-mod-600 text-white';
+          badge.textContent = 'Bonne progression — Consolidez vos repères';
+        } else if (total > 0) {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-amber-600 text-white';
+          badge.textContent = 'En apprentissage — Poursuivez l\'entraînement';
+        } else {
+          badge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-slate-700 text-slate-200';
+          badge.textContent = 'En cours d\'évaluation';
+        }
+
+        const rec = document.getElementById('bilan-recommendations');
+        const arr = Array.from(state.weakTopics);
+        if (arr.length === 0 && total > 0) {
+          rec.innerHTML = '<li class="text-teal-300 font-medium">Aucune erreur détectée pour le moment ! Vous maîtrisez très bien le Chapitre 6.</li>';
+        } else if (arr.length > 0) {
+          rec.innerHTML = arr.slice(0, 8).map((w) => `<li>${w}</li>`).join('');
+        } else {
+          rec.innerHTML = '<li>Complétez les modules ci-dessus pour générer automatiquement votre diagnostic personnalisé.</li>';
+        }
+      }
+
+      /* =====================================================================
+         9. RÉINITIALISATION & INITIALISATION
+         ===================================================================== */
+      function resetAll() {
+        state = {
+          m1aSelected: null, m1aMatches: {}, m1aScore: 0,
+          m1bChecked: false, m1bScore: 0,
+          m2Checked: false, m2Score: 0,
+          m3ActionChoices: {}, m3Checked: false, m3Score: 0,
+          m4Answers: {}, m4Score: 0,
+          m5Checks: {}, m5Score: 0,
+          weakTopics: new Set()
+        };
+        m1aShuffled = shuffleArray(M1A_PAIRS);
+
+        Object.keys(M1B_ANSWERS).forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.value = '';
+            el.classList.remove('border-teal-500', 'bg-teal-50', 'text-teal-900', 'border-rose-400', 'bg-rose-50', 'text-rose-800');
+          }
+        });
+        ['m1a-feedback', 'feedback-m1b', 'feedback-m2', 'feedback-m3'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
+
+        renderModule1A();
+        renderSelectCards('m2a-grid', M2A_ITEMS, 'focus:ring-teal-500');
+        renderSelectCards('m2b-grid', M2B_ITEMS, 'focus:ring-teal-500');
+        renderModule3Actions();
+        renderSelectCards('m3-water-grid', M3B_WATER, 'focus:ring-mod-500');
+        renderModule4();
+        renderModule5();
+        updateDashboard();
+        showToast('Fiche du Chapitre 6 réinitialisée !', 'info');
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        try {
+          renderModule1A();
+          renderSelectCards('m2a-grid', M2A_ITEMS, 'focus:ring-teal-500');
+          renderSelectCards('m2b-grid', M2B_ITEMS, 'focus:ring-teal-500');
+          renderModule3Actions();
+          renderSelectCards('m3-water-grid', M3B_WATER, 'focus:ring-mod-500');
+          renderModule4();
+          renderModule5();
+          updateDashboard();
+
+          document.getElementById('btn-check-m1b').addEventListener('click', checkModule1B);
+          document.getElementById('btn-check-m2').addEventListener('click', checkModule2);
+          document.getElementById('btn-sim-budget').addEventListener('click', runBudgetSimulator);
+          document.getElementById('btn-check-m3').addEventListener('click', checkModule3);
+          document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+          const modal = document.getElementById('reset-modal');
+          document.getElementById('btn-reset-request').addEventListener('click', () => { modal.classList.remove('hidden'); modal.classList.add('flex'); });
+          document.getElementById('btn-reset-cancel').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); });
+          document.getElementById('btn-reset-confirm').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); resetAll(); });
+        } catch (err) {
+          console.error('Erreur initialisation Chapitre 6:', err);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
